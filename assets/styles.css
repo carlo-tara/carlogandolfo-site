@@ -497,11 +497,11 @@
     .esg-card p:last-child { margin-bottom: 0; }
 
     .esg-card.surf {
-      background: linear-gradient(180deg, var(--aqua-soft), var(--cloud-dancer) 78%);
+      background: var(--aqua-mist);
     }
 
     .esg-card.turf {
-      background: linear-gradient(180deg, rgba(230, 218, 196, 0.65), var(--cloud-dancer) 78%);
+      background: var(--seed-pearl);
     }
 
     .esg-card.turf h3 { color: var(--turf-ink); }
@@ -644,10 +644,8 @@
     body.lay-big .hero {
       padding-top: clamp(6.5rem, 14vw, 10.5rem);
       padding-bottom: clamp(5rem, 11vw, 8rem);
-      background:
-        radial-gradient(110% 85% at 12% -10%, var(--aqua-soft) 0%, rgba(132, 206, 209, 0) 55%),
-        radial-gradient(80% 60% at 96% 108%, rgba(180, 198, 156, 0.20) 0%, rgba(180, 198, 156, 0) 60%),
-        var(--surface);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
     body.lay-big .hero h1 { font-size: clamp(3.1rem, 7.4vw, 5.4rem); line-height: .99; letter-spacing: -.026em; max-width: 15ch; margin: .9rem 0 1.6rem; }
     body.lay-big h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
@@ -664,7 +662,7 @@
     /* --- SPLIT (statiche) --- */
     body.lay-split section { background: transparent; }
     body.lay-split {
-      background: linear-gradient(168deg, rgba(182, 233, 239, 0.38) 0%, var(--bg) 46%, var(--cloud-dancer) 100%);
+      background: var(--bg);
     }
     body.lay-split .page-head { padding-top: clamp(3.5rem, 9vw, 6rem); }
     body.lay-split .hero-split { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 5vw, 3.75rem); align-items: center; }
@@ -687,10 +685,7 @@
     /* --- ASIMMETRICO (articolo) --- */
     body.lay-asym section { background: transparent; }
     body.lay-asym {
-      background:
-        radial-gradient(115% 85% at 10% -8%, var(--aqua-soft) 0%, rgba(132, 206, 209, 0) 55%),
-        radial-gradient(80% 55% at 96% 104%, rgba(235, 208, 187, 0.35) 0%, rgba(235, 208, 187, 0) 60%),
-        var(--bg);
+      background: var(--bg);
     }
     body.lay-asym .pillars > :nth-child(2), body.lay-asym .steps > :nth-child(2) { transform: translateY(24px); }
     body.lay-asym .pillars > :nth-child(4), body.lay-asym .steps > :nth-child(4) { transform: translateY(28px); }
