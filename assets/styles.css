@@ -1011,4 +1011,9 @@
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
     }
 
+    @media (max-width: 640px) {
+      body.lay-big .hero-grid { grid-template-columns: 1fr; align-items: start; }
+      body.lay-big .hero-grid .cta-row { justify-content: flex-start; margin-top: 1rem; }
+    }
+
     
