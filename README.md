@@ -11,7 +11,10 @@ content/*.json ──scripts/build.py──▶ site.db + dist/ + sitemap.xml + l
 site.db        ──app/server.py (Flask/gunicorn)──▶ HTML (template Jinja)
 ```
 
-- `content/`: **unica fonte dei contenuti**. `settings.global.json` (identità,
+- `content/`: **unica fonte dei contenuti**: ogni pagina e un elenco di sezioni
+  `{cls,id,aria,container,inner}`; la struttura e la sequenza di sezioni (template),
+  il contenuto e l'inner HTML (wrapper e classi composite conservati: layout fedele
+  al baseline, verifica struttura `diff = 0` su 5/7 pagine, 2 diverse by-design). `settings.global.json` (identità,
   nav, footer, booking_url, analytics), `pages/*.json` (home, approccio, carlo,
   contatto, scritti, sostenibilita), `articles/*.json` (gli scritti, con
   `published_at` e `meta.series`), `_ld/*.json` (JSON-LD delle pagine statiche).
