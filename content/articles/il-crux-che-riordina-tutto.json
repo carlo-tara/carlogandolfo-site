@@ -1,0 +1,60 @@
+{
+  "kind": "article",
+  "slug": "il-crux-che-riordina-tutto",
+  "status": "published",
+  "sort": 3,
+  "body_class": "lay-asym",
+  "stub": true,
+  "published_at": "2026-12-25",
+  "meta": {
+    "title": "Il crux, la domanda che riordina tutto | Carlo Gandolfo",
+    "description": "Perché il problema di molti team non è la velocità, ma il non sapere perché stanno costruendo una certa cosa.",
+    "keyword": "il crux, la domanda che riordina tutto",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Il crux, la domanda che riordina tutto"
+    },
+    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "twitter": {
+      "card": "summary",
+      "title": "Il crux, la domanda che riordina tutto",
+      "description": "Perché il problema di molti team non è la velocità, ma il non sapere perché stanno costruendo una certa cosa."
+    },
+    "series": {
+      "name": "Strategia non è uno slogan",
+      "code": "K3",
+      "total": 4
+    },
+    "author": "Carlo Gandolfo"
+  },
+  "blocks": [
+    {
+      "type": "head",
+      "id": "art-title",
+      "cls": "page-head",
+      "container": "wrap",
+      "kicker": "Scritti · Kernel strategico",
+      "kicker_cls": "art-kicker",
+      "h1": "Il crux, la domanda che riordina tutto",
+      "splash": null,
+      "figure": null,
+      "groups": [
+        {
+          "h2": null,
+          "h2_id": null,
+          "els": [
+            {
+              "p": "Perché il problema di molti team non è la velocità, ma il non sapere perché stanno costruendo una certa cosa.",
+              "cls": "m3-lead"
+            },
+            {
+              "p": "Questo episodio è in redazione: la struttura è definita e il testo completo è in arrivo. Nel frattempo puoi leggere gli altri episodi della serie.",
+              "cls": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

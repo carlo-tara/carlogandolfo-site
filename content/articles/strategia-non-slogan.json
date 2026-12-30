@@ -1,0 +1,228 @@
+{
+  "kind": "article",
+  "slug": "strategia-non-slogan",
+  "status": "published",
+  "sort": null,
+  "body_class": "lay-asym",
+  "meta": {
+    "title": "Strategia non è uno slogan: 3 segnali | Carlo Gandolfo",
+    "description": "Un piano che elenca 40 punti non è una strategia: 3 segnali per riconoscerlo, e un caso reale di semplificazione con +60% di fatturato.",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": ""
+    },
+    "robots": "index,follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Strategia non è uno slogan: 3 segnali | Carlo Gandolfo",
+      "description": "3 segnali per riconoscere una strategia-slogan, e un caso reale: +60% di fatturato in meno di 6 mesi."
+    },
+    "schema": "_ld/strategia-non-slogan.json",
+    "series": {
+      "name": "Strategia non è uno slogan",
+      "code": "K1",
+      "total": 4
+    },
+    "author": "Carlo Gandolfo",
+    "keyword": "strategia"
+  },
+  "blocks": [
+    {
+      "type": "head",
+      "id": "art-title",
+      "aria": "art-title",
+      "cls": "page-head",
+      "container": "wrap",
+      "grid": null,
+      "kicker": "Scritti · Kernel strategico",
+      "kicker_cls": "art-kicker",
+      "h1": "Strategia non è uno slogan: 3 segnali per capirlo",
+      "splash": "3 segnali per capirlo",
+      "figure": null,
+      "groups": [
+        {
+          "h2": null,
+          "h2_id": null,
+          "els": [
+            {
+              "p": "Una strategia vera decide cosa fare e cosa non fare, regge le scelte dei prossimi 90 giorni e produce numeri verificabili. Questo episodio legge 3 segnali concreti, con un caso reale: +60% di fatturato in meno di 6 mesi.",
+              "cls": "m3-supp"
+            },
+            {
+              "p": "<span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>4 min di lettura</span>",
+              "cls": "art-meta sans"
+            },
+            {
+              "answer": "<strong>Una strategia è una scelta con trade-off:</strong> cosa fare, cosa non fare, come verificare che stia funzionando. Diventa uno slogan quando non nomina rinunce né proprietari. Tre segnali: nessuna rinuncia esplicita, priorità tutte urgenti, obiettivi senza un owner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "segnali",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Come capisci se hai uno slogan?",
+          "h2_id": "segnali",
+          "els": [
+            {
+              "list": [
+                "<span class=\"m3-lead\">01</span> <div><h3 class=\"m3-title\">Non dice cosa si smette di fare</h3><p class=\"m3-supp\">Una strategia operativa nomina almeno una rinuncia. Le scelte vere hanno un prezzo: clienti che smetti di servire, funzionalità rinviate, mercati lasciati ad altri.</p></div> <span class=\"m3-trail\">→</span>",
+                "<span class=\"m3-lead\">02</span> <div><h3 class=\"m3-title\">Le priorità sono troppe</h3><p class=\"m3-supp\">Un piano con quattordici priorità segnala che i trade-off restano da fare. La prova sta nelle riunioni: le stesse decisioni si riaprono ogni trimestre.</p></div> <span class=\"m3-trail\">→</span>",
+                "<span class=\"m3-lead\">03</span> <div><h3 class=\"m3-title\">Nessuno risponde dei risultati</h3><p class=\"m3-supp\">Ogni obiettivo ha bisogno di un owner, di una scadenza e di una prova. La domanda che porta la strategia nel lavoro quotidiano è: chi cambia cosa, entro quando, con quale risultato verificabile?</p></div> <span class=\"m3-trail\">→</span>"
+              ],
+              "cls": "m3-list",
+              "ordered": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "cura",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Cosa la rende strategia",
+          "h2_id": "cura",
+          "els": [
+            {
+              "pillars": [
+                {
+                  "tag": "div",
+                  "num": "01",
+                  "h3": "Diagnosi",
+                  "paras": [
+                    "Il problema concreto su cui intervenire, verificato con dati e osservazione sul campo."
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "num": "02",
+                  "h3": "Crux",
+                  "paras": [
+                    "Il nodo su cui concentrare per prime le energie, scelto tra i molti problemi possibili."
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "num": "03",
+                  "h3": "Politiche guida",
+                  "paras": [
+                    "Criteri espliciti: cosa scartiamo, chi ha l'ultima parola, cosa deve essere vero per dire che ha funzionato."
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "num": "04",
+                  "h3": "Quotidiano",
+                  "paras": [
+                    "Owner veri, sequenza reale: il calendario è la prova della strategia."
+                  ]
+                }
+              ]
+            },
+            {
+              "quote": {
+                "text": "<p>Un piano che non dice cosa si smette di fare è un poster: i poster non reggono le stagioni difficili.</p> <span class=\"q-src sans\">Serie kernel strategico</span>",
+                "src": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "esempio",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Un esempio: la rinuncia che fa crescere",
+          "h2_id": "esempio",
+          "els": [
+            {
+              "p": "Un servizio nato da un'idea della proprietà faticava a decollare. La versione premium aveva un prezzo superiore al mercato, mentre le interviste ai clienti mostravano una domanda diversa: una soluzione essenziale, “no frills”, a un prezzo inferiore.",
+              "cls": "sec-p"
+            },
+            {
+              "p": "La scelta strategica ha reso esplicite le rinunce: meno complessità nell'offerta, meno funzionalità accessorie e meno ore di evoluzione e manutenzione. In cambio, un servizio più aderente al bisogno reale e più sostenibile da gestire.",
+              "cls": "sec-p"
+            },
+            {
+              "p": "<strong>Il risultato è stato un +60% di fatturato in meno di sei mesi, poi mantenuto nell'anno successivo.</strong> Il trade-off non era scritto in una slide: è diventato una decisione verificabile sul mercato.",
+              "cls": "sec-p"
+            },
+            {
+              "p": "Il perimetro del caso: un'azienda, un mercato specifico, un team che ha eseguito la rinuncia. Il +60% è la prova che il metodo ha funzionato lì, non la promessa che funzioni altrove.",
+              "cls": "sec-p"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "domande",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Tre domande per ripartire",
+          "h2_id": "domande",
+          "els": [
+            {
+              "list": [
+                "<span class=\"m3-lead\">Q1</span> <div><h3 class=\"m3-title\">Qual è il crux di quest'anno?</h3><p class=\"m3-supp\">E cosa scartiamo per affrontarlo. Il crux diventa operativo quando la risposta rende esplicito il prezzo della scelta.</p></div> <span class=\"m3-trail\">→</span>",
+                "<span class=\"m3-lead\">Q2</span> <div><h3 class=\"m3-title\">Chi possiede ogni priorità?</h3><p class=\"m3-supp\">E come si vede nel backlog. Calendario e backlog mostrano se la strategia sta orientando il lavoro.</p></div> <span class=\"m3-trail\">→</span>",
+                "<span class=\"m3-lead\">Q3</span> <div><h3 class=\"m3-title\">Cosa deve essere vero fra 90 giorni?</h3><p class=\"m3-supp\">Dai all'obiettivo una data e una misura: scegli il dato che dimostrerà il cambiamento e chi lo controllerà.</p></div> <span class=\"m3-trail\">→</span>"
+              ],
+              "cls": "m3-list",
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "serie",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Un inizio snello: la prima call di strategia",
+          "h2_id": "serie",
+          "els": [
+            {
+              "p": "Se vuoi un metodo applicato al tuo caso, la prima call serve a capire dove incastrare la strategia e quale esperimento far partire subito."
+            },
+            {
+              "ctas": [
+                {
+                  "cls": "btn-primary",
+                  "href": "/contatto/?ref=strategia-non-slogan",
+                  "label": "Raccontami dove si incastra oggi &rarr;"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "published_at": "2026-12-21"
+}

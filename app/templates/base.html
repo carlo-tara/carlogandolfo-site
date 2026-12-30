@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="{{ site.favicon_data_uri }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="{{ site.color_scheme }}">
+  <meta name="theme-color" content="{{ site.theme_color }}">
+  <title>{{ meta.title }}</title>
+  <meta name="description" content="{{ meta.description }}">
+  <link rel="canonical" href="{{ base }}">
+  <meta name="robots" content="{{ meta.robots }}">
+  <meta property="og:type" content="{{ meta.og.type }}">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ meta.title }}">
+  <meta property="og:description" content="{{ meta.description }}">
+  <meta property="og:url" content="{{ base }}">
+  {% if meta.og.image %}
+  <meta property="og:image" content="{{ site.url }}{{ meta.og.image }}">
+  <meta property="og:image:alt" content="{{ meta.og.image_alt }}">
+  {% endif %}
+  <meta name="twitter:card" content="{{ meta.twitter.card }}">
+  <meta name="twitter:title" content="{{ meta.twitter.title }}">
+  {% if meta.twitter.description %}<meta name="twitter:description" content="{{ meta.twitter.description }}">{% endif %}
+  {% if meta.og.image %}<meta name="twitter:image" content="{{ site.url }}{{ meta.og.image }}">{% endif %}
+  {% if doc.kind == 'article' and doc.published_at %}<meta property="article:published_time" content="{{ doc.published_at }}">{% endif %}
+  <link rel="stylesheet" href="{{ asset('styles.css') }}">
+  {% if doc.ld %}
+  <script type="application/ld+json">{{ doc.ld|tojson }}</script>
+  {% endif %}
+</head>
+<body{% if body_class %} class="{{ body_class }}"{% endif %}>
+  <a class="skip-link sans" href="#contenuto">Vai al contenuto</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">Carlo Gandolfo</a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <ul>
+          {% for n in nav %}
+          <li><a class="nav-link{% if n.cta %} nav-cta{% endif %}" href="{{ n.href }}"{% if n.href == path %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <details class="m-menu">
+        <summary aria-label="Apri il menu"><span class="m-menu-icon" aria-hidden="true"></span></summary>
+        <div class="m-menu-panel" aria-label="Menu">
+          {% for n in nav %}
+          <a class="m-{% if n.cta %}cta{% else %}link{% endif %}" href="{{ n.href }}"{% if n.href == path %} aria-current="page"{% endif %}>{{ n.label }}</a>
+          {% endfor %}
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>{{ footer.testo }}</p>
+    <nav aria-label="Navigazione di fondo pagina">
+      <ul>
+        {% for f in footer.links %}<li><a href="{{ f.href }}"{% if f.href == path %} aria-current="page"{% endif %}>{{ f.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </footer>
+
+  {% if use_app_js %}<script src="{{ asset('app.js') }}" defer data-booking="{{ site.booking_url }}"></script>{% endif %}
+</body>
+</html>

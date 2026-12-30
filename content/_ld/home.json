@@ -1,0 +1,62 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://carlogandolfo.it/#person",
+      "name": "Carlo Gandolfo",
+      "url": "https://carlogandolfo.it/",
+      "email": "ciao@carlogandolfo.it",
+      "jobTitle": "Fractional Strategist",
+      "description": "Fractional Strategist per PMI. Ascolta clienti e team, semplifica processi e offerte, verifica ipotesi di mercato e realizza prototipi digitali funzionanti.",
+      "knowsAbout": [
+        "Strategia aziendale",
+        "Crescita PMI",
+        "Audit di processi e soluzioni",
+        "Prototipazione digitale",
+        "Test di mercato",
+        "Employee experience",
+        "Agile coaching",
+        "Liberating Structures",
+        "Facilitazione strategica",
+        "ESG execution",
+        "Agenda 2030 per PMI",
+        "Rendicontazione volontaria VS (già VSME)",
+        "Sostenibilità organizzativa"
+      ],
+      "sameAs": [
+        "https://giocostrategico.com/",
+        "https://liberating.it/",
+        "https://www.linkedin.com/in/carlogandolfo/"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://carlogandolfo.it/#service",
+      "name": "Carlo Gandolfo | Fractional Strategist",
+      "url": "https://carlogandolfo.it/",
+      "description": "Consulenza strategica fractional per PMI: ascolto di clienti e team, audit, semplificazione del lavoro, test di mercato e prototipazione digitale.",
+      "provider": {
+        "@id": "https://carlogandolfo.it/#person"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Italia"
+      },
+      "serviceType": [
+        "Consulenza strategica",
+        "Execution di prodotto e servizi",
+        "Audit di processi e soluzioni",
+        "Prototipazione digitale e test di mercato",
+        "Employee experience",
+        "Agile coaching",
+        "Facilitazione strategica",
+        "Supporto all'esecuzione ESG"
+      ],
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "PMI in crescita con management team"
+      }
+    }
+  ]
+}

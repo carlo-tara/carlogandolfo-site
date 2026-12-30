@@ -1,0 +1,87 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://carlogandolfo.it/carlo/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quando ha senso un consulente strategico per una PMI in crescita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quando la direzione fatica a reggere il quotidiano: priorità in conflitto, processi che non scalano, persone capaci ma disallineate. Servono un management team, obiettivi concreti di crescita e il mandato per cambiare come si decide. Il risultato atteso è un modo più efficace di decidere ed eseguire, con strumenti scelti in funzione del contesto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "In cosa differisce un Fractional Strategist da un consulente classico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un mandato fractional comprende strategia, ascolto e verifica operativa. Intervisto clienti e persone, osservo i team e produco un audit imparziale. Quando serve, realizzo direttamente un prototipo digitale funzionante: il team interno non deve sostenere un progetto aggiuntivo per sapere se un'ipotesi funziona."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per vedere cambiamenti?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nei primi quindici giorni interviste e shadowing producono un assessment con poche modifiche ad alto rendimento. Nei novanta giorni successivi i segnali concreti possono essere decisioni chiuse, meno lavoro in corso, progetti interrotti con criteri espliciti e team capaci di valutare un prototipo in autonomia. I cambiamenti strutturali richiedono un percorso più lungo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Serve adottare Scrum, OKR o Liberating Structures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Scrum, OKR e Liberating Structures entrano nel lavoro quando aggiungono chiarezza e ritmo; li scartiamo quando creerebbero solo movimento. L'obiettivo resta una direzione che si esegue, con persone che stanno bene."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lavori solo con PMI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oggi il mio focus sono le PMI con un management team e obiettivi concreti di crescita. L'esperienza nelle grandi organizzazioni, anche in stabilimenti industriali, mi aiuta a riconoscere pratiche utili e ad adattarle a contesti più snelli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si struttura un mandato fractional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Retainer mensile con giornate concordate, presenza in sede e da remoto, partecipazione alla direzione e al lavoro operativo. Il perimetro può comprendere audit, affiancamento dei team e prototipazione per verificare un'ipotesi. Definiamo insieme durata, esiti e modalità di collaborazione."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto costa un mandato fractional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il prezzo segue il mandato: perimetro, durata e profondità. Dopo la sessione di diagnosi ti propongo un intervento dimensionato sugli esiti da raggiungere. Se l'investimento necessario supera le possibilità dell'azienda, concordiamo un primo taglio più contenuto e sostenibile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cosa succede nella prima conversazione?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La prima call serve ad ascoltare e capire. Racconti come state lavorando oggi tra direzione ed esecuzione. Al termine ricevi un'analisi ragionata. Se c'è affinità e le condizioni ci sono, decidiamo insieme come procedere: sessione di diagnosi, sprint o retainer. Se mancano le condizioni, te lo segnalo con altrettanta chiarezza."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lavori anche su ESG e sostenibilità?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ascolto chi riceve le richieste ESG e chi produce i dati, poi semplifico flussi e responsabilità. Se serve, posso prototipare uno strumento digitale per ridurre il lavoro manuale. Misurazione, rating e report restano con partner specializzati; io aiuto l'organizzazione a usare quei dati per decidere e migliorare."
+          }
+        }
+      ],
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://carlogandolfo.it/carlo/"
+      }
+    }
+  ]
+}

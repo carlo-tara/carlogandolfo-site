@@ -1,0 +1,124 @@
+{
+  "kind": "listing",
+  "slug": "scritti",
+  "status": "published",
+  "sort": null,
+  "body_class": "lay-split",
+  "meta": {
+    "title": "Scritti · Il kernel strategico | Carlo Gandolfo",
+    "description": "Gli scritti di Carlo Gandolfo: strategia operativa, metodo e casi reali da leggere in pochi minuti, con la serie Strategia non è uno slogan.",
+    "og": {
+      "type": "website",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Gli scritti di strategia operativa di Carlo Gandolfo"
+    },
+    "robots": "index,follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Scritti: il kernel strategico | Carlo Gandolfo",
+      "description": "Gli scritti di Carlo Gandolfo: strategia operativa, metodo e casi reali."
+    },
+    "schema": "_ld/scritti.json",
+    "keyword": "scritti"
+  },
+  "blocks": [
+    {
+      "type": "head",
+      "id": "scritti-title",
+      "aria": "scritti-title",
+      "cls": "page-head",
+      "container": "wrap hero-split",
+      "grid": null,
+      "kicker": null,
+      "kicker_cls": null,
+      "h1": "Scritti. Il kernel strategico",
+      "splash": "Il kernel strategico",
+      "figure": {
+        "src": "/assets/panel-scritti.jpg",
+        "alt": "Scultura di cartapesta: un foglio manoscritto con linee in rilievo e angoli strappati che si sollevano dalla cornice.",
+        "w": "1024",
+        "h": "1216",
+        "loading": "eager",
+        "caption": null,
+        "cls": "hero-panel"
+      },
+      "groups": [
+        {
+          "h2": null,
+          "h2_id": null,
+          "els": [
+            {
+              "p": "La serie Strategia non è uno slogan conta {n_serie} episodi ({n_pubblicati} con il testo completo, {n_redazione} in redazione). Ogni scritto è autonomo, con numeri e fonti: apri il titolo per leggere come si applica nel lavoro reale.",
+              "cls": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "pubblicati",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Scritti pubblicati",
+          "h2_id": "pubblicati",
+          "els": [
+            {
+              "list": [
+                "<span class=\"m3-lead\">K1</span> <div><h3 class=\"m3-title\"><a href=\"../strategia-non-slogan/\">Strategia non è uno slogan: 3 segnali per capirlo</a></h3><p class=\"m3-supp\">Tre segnali per riconoscere una strategia-slogan e un caso reale: semplificare un servizio ha portato a un +60% di fatturato.</p></div> <span class=\"m3-trail\">→</span>"
+              ],
+              "cls": "m3-list",
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "preparazione",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "In preparazione",
+          "h2_id": "preparazione",
+          "els": [
+            {
+              "list": [
+                "<span class=\"m3-lead\">K2</span> <div><h3 class=\"m3-title\">Diagnosi prima della roadmap</h3><p class=\"m3-supp\">Interviste, shadowing e audit: cosa osservare prima di aggiungere strumenti o cambiare processi.</p></div> <span class=\"tag-soon\">in arrivo</span>",
+                "<span class=\"m3-lead\">K3</span> <div><h3 class=\"m3-title\">Il crux: la domanda che riordina tutto</h3><p class=\"m3-supp\">Come scegliere il nodo su cui concentrare le energie e quali attività fermare per liberare capacità.</p></div> <span class=\"tag-soon\">in arrivo</span>",
+                "<span class=\"m3-lead\">K4</span> <div><h3 class=\"m3-title\">Politiche guida</h3><p class=\"m3-supp\">Criteri decisionali costruiti sul contesto, con verifiche operative e prototipi invece di ricette predefinite.</p></div> <span class=\"tag-soon\">in arrivo</span>"
+              ],
+              "cls": "m3-list",
+              "ordered": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": null,
+      "aria": "come-legge",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Come leggere la serie",
+          "h2_id": "come-legge",
+          "els": [
+            {
+              "p": "Il kernel è il nucleo minimo di una strategia: diagnosi, crux, politiche guida e collegamento al quotidiano. La serie segue l'ordine del lavoro reale: ascolto, scelta, verifica. Quando è possibile, i concetti vengono collegati a casi, misure e decisioni osservate nei mandati.",
+              "cls": "sec-p"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

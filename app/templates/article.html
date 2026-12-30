@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "blocks.html" import head, section %}
+{% block content %}
+{% for b in doc.blocks %}
+  {%- if b.type == 'head' %}{{ head(b) }}
+  {%- elif b.type == 'section' %}{{ section(b) }}
+  {%- endif %}
+{% endfor %}
+{% if serie %}
+<section class="serie" aria-labelledby="serie-title">
+  <div class="wrap">
+    <h2 id="serie-title">Nella stessa serie</h2>
+    <ul class="m3-list">
+      {% for s in serie %}
+      <li>
+        {%- if s.code %}<span class="m3-lead">{{ s.code }}</span>{% endif %}
+        <div>
+          <h3 class="m3-title"><a href="/{{ s.slug }}/">{{ s.title }}</a></h3>
+          <p class="m3-supp">{{ s.description }}</p>
+        </div>
+        {%- if s.stub %}<span class="tag-soon">in redazione</span>
+        {%- else %}<span class="m3-trail">&rarr;</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,83 @@
+{
+  "site": {
+    "name": "Carlo Gandolfo",
+    "url": "https://carlogandolfo.it",
+    "host_canonico": "carlogandolfo.it",
+    "lang": "it",
+    "locale": "it_IT",
+    "favicon_data_uri": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FBF7EE'/%3E%3Cpath d='M3 16 Q8 10 13 16 T23 16 T33 16' fill='none' stroke='%230F5E6E' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M3 23 Q8 17 13 23 T23 23 T33 23' fill='none' stroke='%2384CED1' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E",
+    "color_scheme": "light",
+    "theme_color": "#f6f2ea",
+    "email": "ciao@carlogandolfo.it",
+    "company": "Milano | Roma · da remoto",
+    "tagline": "Strategia verificata sul campo, non slogan.",
+    "og_image": "/assets/mare-panel.jpg",
+    "og_image_alt": "Carlo Gandolfo — Fractional Strategist",
+    "booking_url": "",
+    "umami_website_id": "",
+    "cloudflare_analytics": false,
+    "description_default": "Carlo Gandolfo, consulente strategico per PMI: strategia verificata sul campo, non slogan. Ascolto, metodo e risultati misurabili."
+  },
+  "person": {
+    "name": "Carlo Gandolfo",
+    "jobTitle": "Fractional Strategist & Product Owner",
+    "linkedin": "https://www.linkedin.com/in/carlogandolfo/",
+    "city": "Milano"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Approccio",
+      "href": "/approccio/"
+    },
+    {
+      "label": "Sostenibilità",
+      "href": "/sostenibilita/"
+    },
+    {
+      "label": "Carlo",
+      "href": "/carlo/"
+    },
+    {
+      "label": "Scritti",
+      "href": "/scritti/"
+    },
+    {
+      "label": "Parliamone",
+      "href": "/contatto/",
+      "cta": true
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Approccio",
+        "href": "/approccio/"
+      },
+      {
+        "label": "Sostenibilità",
+        "href": "/sostenibilita/"
+      },
+      {
+        "label": "Carlo",
+        "href": "/carlo/"
+      },
+      {
+        "label": "Scritti",
+        "href": "/scritti/"
+      },
+      {
+        "label": "Parliamone",
+        "href": "/contatto/"
+      }
+    ],
+    "testo": "© 2026 Carlo Gandolfo · Fractional Strategist"
+  }
+}

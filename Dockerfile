@@ -1,19 +1,24 @@
-FROM nginx:1.27-alpine
+# carlogandolfo.it — renderer dinamico Flask+SQLite. Nessun nginx: l'edge
+# (TLS, HTTP/2, brotli, cache) e' del CDN; qui solo l'app.
+# Build: python scripts/build.py rigenera site.db + dist/ + sitemap/llms.
 
-LABEL org.opencontainers.image.title="carlogandolfo.it" \
-      org.opencontainers.image.description="Sito statico multipage di Carlo Gandolfo (Fractional Strategist & PO) · nginx alpine"
+FROM python:3.13-slim AS build
+WORKDIR /src
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+COPY . .
+RUN python scripts/build.py
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html robots.txt sitemap.xml /usr/share/nginx/html/
-COPY approccio/ /usr/share/nginx/html/approccio/
-COPY sostenibilita/ /usr/share/nginx/html/sostenibilita/
-COPY carlo/ /usr/share/nginx/html/carlo/
-COPY contatto/ /usr/share/nginx/html/contatto/
-COPY scritti/ /usr/share/nginx/html/scritti/
-COPY strategia-non-slogan/ /usr/share/nginx/html/strategia-non-slogan/
-COPY assets/ /usr/share/nginx/html/assets/
-
-EXPOSE 80
-
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -q --spider http://127.0.0.1/ || exit 1
+FROM python:3.13-slim
+RUN useradd -r -u 1001 -d /srv/site site
+WORKDIR /srv/site
+COPY --from=build /install /usr/local
+COPY --from=build --chown=site:site /src/app ./app
+COPY --from=build --chown=site:site /src/site.db ./site.db
+COPY --from=build --chown=site:site /src/dist ./dist
+COPY --from=build --chown=site:site /src/robots.txt /src/sitemap.xml /src/llms.txt ./
+COPY --from=build --chown=site:site /src/assets ./assets
+RUN chown -R site:site /srv/site
+USER site
+# PORT iniettata da Railway
+CMD gunicorn -w 2 -b 0.0.0.0:${PORT:-8080} --access-logfile - app.server:app

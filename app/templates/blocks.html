@@ -1,0 +1,138 @@
+{% macro figure(fig) -%}
+<figure{% if fig.cls %} class="{{ fig.cls }}"{% endif %}>
+  <img src="{{ fig.src }}" alt="{{ fig.alt }}"{% if fig.w %} width="{{ fig.w }}"{% endif %}{% if fig.h %} height="{{ fig.h }}"{% endif %}{% if fig.loading %} loading="{{ fig.loading }}"{% endif %} decoding="async">
+  {%- if fig.caption %}<figcaption>{{ fig.caption }}</figcaption>{% endif %}
+</figure>
+{%- endmacro %}
+
+{% macro kicker(b) -%}
+{%- if b.kicker %}<{{ 'p' if b.kicker_cls == 'hero-tag' else 'span' }} class="{{ b.kicker_cls }} sans">{{ b.kicker }}</{{ 'p' if b.kicker_cls == 'hero-tag' else 'span' }}>{% endif %}
+{%- endmacro %}
+
+{% macro h1(b) -%}
+<h1{% if b.id %} id="{{ b.id }}"{% endif %}>{{ b.h1 }}{% if b.splash %} <span class="splash">{{ b.splash }}</span>{% endif %}</h1>
+{%- endmacro %}
+
+{% macro els(list) -%}
+{%- for it in list %}
+  {%- if it.raw is defined %}{{ it.raw.open|safe }}{{ it.raw.html|safe }}</div>
+  {%- elif it.p is defined %}<p{% if it.cls %} class="{{ it.cls }}"{% endif %}>{{ it.p|safe }}</p>
+  {%- elif it.h3 is defined %}<h3>{{ it.h3 }}</h3>
+  {%- elif it.list is defined %}
+    <{{ 'ol' if it.ordered else 'ul' }}{% if it.cls %} class="{{ it.cls }}"{% endif %}>{% for li in it.list %}<li>{{ li|safe }}</li>{% endfor %}</{{ 'ol' if it.ordered else 'ul' }}>
+  {%- elif it.steps is defined %}
+    <div class="steps">
+      {%- for s in it.steps %}
+      <{{ s.tag }} class="step">
+        {%- if s.num %}<p class="step-num sans">{{ s.num }}</p>{% endif %}
+        {%- if s.h3 %}<h3>{{ s.h3 }}</h3>{% endif %}
+        {%- for p in s.paras %}<p>{{ p|safe }}</p>{% endfor %}
+      </{{ s.tag }}>
+      {%- endfor %}
+    </div>
+  {%- elif it.cards is defined %}
+    <div class="grid3">
+      {%- for c in it.cards %}
+      <div class="card">
+        {%- if c.label %}<span class="card-label sans">{{ c.label }}</span>{% endif %}
+        {%- if c.h3 %}<h3>{{ c.h3 }}</h3>{% endif %}
+        {%- for p in c.paras %}<p>{{ p|safe }}</p>{% endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+  {%- elif it.esg is defined %}
+    <div class="two-col">
+      {%- for e in it.esg %}
+      <div class="{{ e.cls }}">
+        {%- if e.label %}<span class="esg-label">{{ e.label }}</span>{% endif %}
+        {%- if e.h3 %}<h3>{{ e.h3 }}</h3>{% endif %}
+        {%- for p in e.paras %}<p>{{ p|safe }}</p>{% endfor %}
+      </div>
+      {%- endfor %}
+    </div>
+  {%- elif it.pillars is defined %}
+    <div class="pillars">
+      {%- for pi in it.pillars %}
+      <{{ pi.tag }} class="pillar">
+        {%- if pi.num %}<p class="pillar-num">{{ pi.num }}</p>{% endif %}
+        {%- if pi.h3 %}<h3>{{ pi.h3 }}</h3>{% endif %}
+        {%- for p in pi.paras %}<p>{{ p|safe }}</p>{% endfor %}
+      </{{ pi.tag }}>
+      {%- endfor %}
+    </div>
+  {%- elif it.ctas is defined %}
+    <div class="cta-row">
+      {%- for c in it.ctas %}<a class="btn {{ c.cls }}" href="{{ c.href }}">{{ c.label|safe }}</a>{% endfor %}
+    </div>
+  {%- elif it.quote is defined %}
+    <blockquote class="m3-quote">
+      <p>{{ it.quote.text|safe }}</p>
+      {%- if it.quote.src %}<span class="q-src">{{ it.quote.src }}</span>{% endif %}
+    </blockquote>
+  {%- elif it.faq is defined %}
+    <details>
+      <summary>{{ it.faq.q|safe }}</summary>
+      {%- for a in it.faq.a %}<p>{{ a|safe }}</p>{% endfor %}
+    </details>
+  {%- elif it.answer is defined %}<div class="answer">{{ it.answer|safe }}</div>
+  {%- elif it.callout is defined %}<div class="partner-callout">{{ it.callout|safe }}</div>
+  {%- elif it.teasers is defined %}
+    <div class="teasers">
+      {%- for t in it.teasers %}
+      <a class="teaser" href="{{ t.href }}">
+        {%- if t.h3 %}<h3>{{ t.h3 }}</h3>{% endif %}
+        {%- for p in t.paras %}<p>{{ p|safe }}</p>{% endfor %}
+      </a>
+      {%- endfor %}
+    </div>
+  {%- elif it.bio_card is defined %}
+    <div class="bio-card">
+      {%- if it.bio_card.role %}<p class="bio-role">{{ it.bio_card.role|safe }}</p>{% endif %}
+      {%- for p in it.bio_card.paras %}<p>{{ p|safe }}</p>{% endfor %}
+    </div>
+  {%- endif %}
+{%- endfor %}
+{%- endmacro %}
+
+{# layout di head:
+   splitwrap = container "wrap hero-split" (approccio/carlo/scritti/sostenibilita)
+   split     = grid hero-split dentro container "wrap" (contatto)
+   hero      = grid hero-grid, h1 fuori griglia (home)
+   plain     = tutto in colonna (strategia, stub) #}
+{% macro head(b) -%}
+{%- set split = b.grid == 'hero-split' -%}
+{%- set splitwrap = (not split) and ('hero-split' in (b.container or '')) -%}
+{%- set hgrid = b.grid == 'hero-grid' -%}
+{%- set inner_h1 = split or splitwrap -%}
+<section{% if b.cls %} class="{{ b.cls }}"{% endif %}{% if b.id and not b.aria %} id="{{ b.id }}"{% endif %}{% if b.aria %} aria-labelledby="{{ b.aria }}"{% endif %}>
+  {%- if splitwrap %}
+  <div class="wrap hero-split">
+    <div>{{ kicker(b) }}{{ h1(b) }}{{ els(b.groups[0].els) }}</div>
+    {%- if b.figure %}{{ figure(b.figure) }}{% endif %}
+  </div>
+  {%- else %}
+  <div class="{{ b.container }}">
+    {%- if not inner_h1 %}{{ kicker(b) }}{{ h1(b) }}{% endif %}
+    {%- if split or hgrid %}<div class="{{ 'hero-split' if split else 'hero-grid' }}">{% endif %}
+    {%- if inner_h1 %}
+    <div>{{ kicker(b) }}{{ h1(b) }}{{ els(b.groups[0].els) }}</div>
+    {%- else %}
+    {{ els(b.groups[0].els) }}
+    {%- endif %}
+    {%- if b.figure %}{{ figure(b.figure) }}{% endif %}
+    {%- if split or hgrid %}</div>{% endif %}
+  </div>
+  {%- endif %}
+</section>
+{%- endmacro %}
+
+{% macro section(b) -%}
+<section{% if b.cls %} class="{{ b.cls }}"{% endif %}{% if b.id %} id="{{ b.id }}"{% endif %}{% if b.aria %} aria-labelledby="{{ b.aria }}"{% endif %}>
+  <div class="{{ b.container }}">
+    {%- for g in b.groups %}
+      {%- if g.h2 %}<h2{% if g.h2_id %} id="{{ g.h2_id }}"{% endif %}>{{ g.h2|safe }}</h2>{% endif %}
+      {{ els(g.els) }}
+    {%- endfor %}
+  </div>
+</section>
+{%- endmacro %}

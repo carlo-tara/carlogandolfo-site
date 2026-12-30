@@ -1,0 +1,60 @@
+{
+  "kind": "article",
+  "slug": "diagnosi-prima-di-roadmap",
+  "status": "published",
+  "sort": 2,
+  "body_class": "lay-asym",
+  "stub": true,
+  "published_at": "2026-12-23",
+  "meta": {
+    "title": "Diagnosi prima della roadmap | Carlo Gandolfo",
+    "description": "Priorità vere, non elenchi infiniti: un modo semplice per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.",
+    "keyword": "diagnosi prima della roadmap",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Diagnosi prima della roadmap"
+    },
+    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "twitter": {
+      "card": "summary",
+      "title": "Diagnosi prima della roadmap",
+      "description": "Priorità vere, non elenchi infiniti: un modo semplice per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana."
+    },
+    "series": {
+      "name": "Strategia non è uno slogan",
+      "code": "K2",
+      "total": 4
+    },
+    "author": "Carlo Gandolfo"
+  },
+  "blocks": [
+    {
+      "type": "head",
+      "id": "art-title",
+      "cls": "page-head",
+      "container": "wrap",
+      "kicker": "Scritti · Kernel strategico",
+      "kicker_cls": "art-kicker",
+      "h1": "Diagnosi prima della roadmap",
+      "splash": null,
+      "figure": null,
+      "groups": [
+        {
+          "h2": null,
+          "h2_id": null,
+          "els": [
+            {
+              "p": "Priorità vere, non elenchi infiniti: un modo semplice per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.",
+              "cls": "m3-lead"
+            },
+            {
+              "p": "Questo episodio è in redazione: la struttura è definita e il testo completo è in arrivo. Nel frattempo puoi leggere gli altri episodi della serie.",
+              "cls": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

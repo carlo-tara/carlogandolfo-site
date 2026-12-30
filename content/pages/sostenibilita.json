@@ -1,0 +1,171 @@
+{
+  "kind": "page",
+  "slug": "sostenibilita",
+  "status": "published",
+  "sort": null,
+  "body_class": "lay-split",
+  "meta": {
+    "title": "Sostenibilità senza facciata: ESG per PMI | Carlo Gandolfo",
+    "description": "Sostenibilità senza facciata: cosa chiedono davvero le PMI oltre la Direttiva Omnibus (UE 2026/470). Dati, decisioni, miglioramento.",
+    "og": {
+      "type": "website",
+      "image": "",
+      "image_alt": ""
+    },
+    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "twitter": {
+      "card": "summary",
+      "title": "Sostenibilità senza facciata: ESG per PMI | Carlo Gandolfo",
+      "description": "Le richieste ESG dei clienti possono semplificare dati e processi: audit, raccolta essenziale, prototipi e decisioni misurabili per le PMI."
+    },
+    "schema": "_ld/sostenibilita.json",
+    "keyword": "PMI"
+  },
+  "blocks": [
+    {
+      "type": "head",
+      "id": "sostenibilita-title",
+      "aria": "sostenibilita-title",
+      "cls": "page-head",
+      "container": "wrap hero-split",
+      "grid": null,
+      "kicker": null,
+      "kicker_cls": null,
+      "h1": "Sostenibilità: dati che guidano il lavoro",
+      "splash": null,
+      "figure": {
+        "src": "/assets/panel-sostenibilita.jpg",
+        "alt": "Scultura di cartapesta: foglie e strati topografici di carta che si aprono verso l'esterno oltre i bordi della cornice.",
+        "w": "1024",
+        "h": "1216",
+        "loading": "eager",
+        "caption": null,
+        "cls": "hero-panel"
+      },
+      "groups": [
+        {
+          "h2": null,
+          "h2_id": null,
+          "els": [
+            {
+              "p": "Dal 1° gennaio 2027 la CSRD riguarda solo imprese con più di 1.000 dipendenti e oltre 450 milioni di euro di fatturato: la tua PMI è fuori dall'obbligo. I grandi clienti, però, continuano a chiedere dati ESG per la rendicontazione di filiera. Il Voluntary Standard (VS, già VSME) offre un formato proporzionato e fissa il tetto massimo di ciò che possono richiederti. Il lavoro utile viene dopo: usare richieste e dati per semplificare processi, decidere e misurare miglioramenti.",
+              "cls": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "sostenibilita",
+      "aria": "esg-content-title",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Dalla raccolta dati al miglioramento",
+          "h2_id": "esg-content-title",
+          "els": [
+            {
+              "p": "Il dataset è la base. Il risultato arriva quando le informazioni entrano nelle decisioni e i processi diventano più semplici da sostenere.",
+              "cls": null
+            },
+            {
+              "esg": [
+                {
+                  "cls": "esg-card surf",
+                  "label": null,
+                  "h3": "Misurare una volta sola",
+                  "paras": [
+                    "Questionari dei clienti, rating e report VS richiedono dati attendibili e fonti tracciate. Con partner specializzati definiamo il perimetro corretto, per preparare una base riutilizzabile invece di ricominciare da ogni questionario."
+                  ]
+                },
+                {
+                  "cls": "esg-card turf",
+                  "label": null,
+                  "h3": "Far lavorare meglio l'organizzazione",
+                  "paras": [
+                    "Ascolto chi riceve le richieste e chi produce i dati, osservo il flusso esistente e individuo duplicazioni e strumenti superflui. Da lì nascono owner, priorità, criteri di verifica e, quando serve, un prototipo per testare un processo più semplice."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "h2": "Cosa cambia dal 2027, in pratica",
+          "h2_id": null,
+          "els": [
+            {
+              "list": [
+                "<strong>Fuori dall'obbligo, dentro la filiera.</strong> La Direttiva Omnibus (UE 2026/470) restringe la CSRD alle imprese sopra 1.000 dipendenti e 450 milioni di fatturato. Per una PMI la leva commerciale è rispondere ai clienti una volta sola, bene, e usare quei dati per migliorare.",
+                "<strong>Un formato unico per rispondere a tutti.</strong> Il VS — Regolamento delegato (UE) 2026/1560, in vigore da settembre 2026 — dà un dataset riconosciuto: lo prepari una volta e lo usi con clienti, banche e investitori, invece di ricompilare questionari diversi ogni anno.",
+                "<strong>Un tetto a tua tutela.</strong> Per gli esercizi dal 1/1/2027, se sei un'impresa «protetta» (fino a 1.000 dipendenti), un cliente soggetto a CSRD non può pretendere più di quanto previsto dal VS: le richieste oltre quel tetto le puoi rifiutare. La tutela vale per la rendicontazione CSRD, non per due diligence o altre norme."
+              ],
+              "cls": "plain",
+              "ordered": false
+            }
+          ]
+        },
+        {
+          "h2": "Come posso esserti utile",
+          "h2_id": null,
+          "els": [
+            {
+              "steps": [
+                {
+                  "tag": "article",
+                  "num": "01",
+                  "h3": "Mappare richieste e dati",
+                  "paras": [
+                    "Ascolto clienti, amministrazione, operations e chi raccoglie le informazioni. L'audit mostra quali dati esistono già, dove si duplica il lavoro e quali richieste rientrano nel perimetro VS."
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "num": "02",
+                  "h3": "Semplificare la raccolta",
+                  "paras": [
+                    "Definiamo con la PMI il set minimo di dati, le fonti e le responsabilità. Se un flusso digitale può ridurre il lavoro manuale, posso realizzarne un prototipo funzionante e verificarlo con le persone che lo useranno."
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "num": "03",
+                  "h3": "Usare i dati per decidere",
+                  "paras": [
+                    "I numeri diventano priorità, owner e ritmi di review. Misurazione, rating e report restano con partner specializzati; io seguo la loro traduzione in comportamenti, processi e miglioramenti misurabili."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "h2": "Cinque obiettivi, collegati al lavoro reale",
+          "h2_id": null,
+          "els": [
+            {
+              "p": "Uso gli SDG come mappa di responsabilità solo quando posso collegarli a comportamenti e misure, senza attribuire loro risultati che non sono stati verificati.",
+              "cls": null
+            },
+            {
+              "list": [
+                "<p class=\"sdg-num\">SDG 8</p> <strong class=\"sdg-name\">Lavoro dignitoso e crescita economica</strong> <p>Ascolto e strumenti di dialogo disegnati con le persone: nel caso dello stabilimento, soddisfazione dal 72% all'89% e assenteismo ridotto del 30%.</p>",
+                "<p class=\"sdg-num\">SDG 9</p> <strong class=\"sdg-name\">Imprese, innovazione e infrastrutture</strong> <p>Prototipi digitali per verificare ipotesi e spazio per l'innovazione bottom-up, come il prodotto nato dal lavoro con operatori e operatrici.</p>",
+                "<p class=\"sdg-num\">SDG 12</p> <strong class=\"sdg-name\">Consumo e produzione responsabili</strong> <p>Meno complessità e sprechi operativi: nel caso del servizio “no frills”, la semplificazione ha ridotto anche le ore di evoluzione e manutenzione.</p>",
+                "<p class=\"sdg-num\">SDG 16</p> <strong class=\"sdg-name\">Pace, giustizia e istituzioni solide</strong> <p>Criteri espliciti, canali di feedback e decisioni discusse sulle evidenze, anche quando l'ipotesi iniziale arriva dalla proprietà o dal management.</p>",
+                "<p class=\"sdg-num\">SDG 17</p> <strong class=\"sdg-name\">Partnership per gli obiettivi</strong> <p>Collaborazione con chi porta standard, misurazione e strumenti, mantenendo chiari ruoli e responsabilità.</p>"
+              ],
+              "cls": "sdg-list",
+              "ordered": false
+            },
+            {
+              "callout": "<h3>Per i partner: piattaforme, rating, comitati scientifici</h3> <p>Il lavoro è complementare: voi portate standard, strumenti e misurazione; io aiuto le PMI a semplificare i processi e a trasformare i risultati in decisioni e comportamenti. Se serve questa competenza nei vostri progetti, <a href=\"mailto:ciao@carlogandolfo.it?subject=Partner%20ESG%20%E2%80%94%20esecuzione%20e%20sostenibilit%C3%A0\">parliamone</a>.</p>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+site.db
+site.db-wal
+site.db-shm
+
+dist/

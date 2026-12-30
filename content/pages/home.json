@@ -1,0 +1,249 @@
+{
+  "kind": "home",
+  "slug": "home",
+  "status": "published",
+  "sort": null,
+  "body_class": "lay-big",
+  "meta": {
+    "title": "Strategia che funziona per PMI in crescita | Carlo Gandolfo",
+    "description": "Carlo Gandolfo, consulente strategico per PMI: strategia verificata sul campo fino al prototipo, non slogan. Ascolto, metodo e risultati misurabili.",
+    "og": {
+      "type": "website",
+      "image": "/assets/mare-panel.jpg",
+      "image_alt": "Il lavoro incardinato come una boa: la direzione tiene nel quotidiano"
+    },
+    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "twitter": {
+      "card": "summary",
+      "title": "Strategia che funziona per PMI in crescita | Carlo Gandolfo",
+      "description": "Carlo Gandolfo, consulente strategico per PMI: strategia verificata sul campo, non slogan. Risultati misurabili."
+    },
+    "schema": "_ld/home.json",
+    "keyword": "strategia"
+  },
+  "blocks": [
+    {
+      "type": "head",
+      "id": "hero-title",
+      "aria": "hero-title",
+      "cls": "hero",
+      "container": "wrap",
+      "grid": "hero-grid",
+      "kicker": "Fractional Strategist",
+      "kicker_cls": "hero-tag",
+      "h1": "La direzione c'è. Il quotidiano può cambiare.",
+      "splash": "Il quotidiano può cambiare.",
+      "figure": null,
+      "groups": [
+        {
+          "h2": null,
+          "h2_id": null,
+          "els": [
+            {
+              "p": "Il lavoro quotidiano non segue la direzione perché la strategia non è mai diventata lavoro. Come consulente strategico per PMI entro nei team con un metodo in 4 passaggi — evidenze, scelte, strumenti, casi — e trasformo la strategia in decisioni chiuse, verificate sul campo fino al prototipo.",
+              "cls": "lead"
+            },
+            {
+              "p": "L'obiettivo è alleggerire i team: chiudere decisioni, ridurre il lavoro in corso e investire in ciò che dimostra valore, senza aggiungere attività portate avanti solo per abitudine.",
+              "cls": null
+            },
+            {
+              "ctas": [
+                {
+                  "cls": "btn-primary",
+                  "href": "/contatto/",
+                  "label": "Parliamone"
+                },
+                {
+                  "cls": "btn-secondary",
+                  "href": "#risultati",
+                  "label": "Vedi i risultati"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "quotidiano",
+      "aria": "quotidiano-title",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Il quotidiano che non torna",
+          "h2_id": "quotidiano-title",
+          "els": [
+            {
+              "p": "Lo riconosci? Il management ha energia, i team hanno competenza. Strategia, mercato e lavoro quotidiano però non parlano la stessa lingua.",
+              "cls": null
+            },
+            {
+              "h3": "Come si presenta"
+            },
+            {
+              "list": [
+                "Le decisioni restano aperte perché ogni priorità sembra urgente.",
+                "I progetti si accumulano e manca un criterio condiviso per fermarli.",
+                "Attività e strumenti continuano per abitudine, anche quando nessuno ne misura il valore.",
+                "Le ipotesi sul mercato restano nei documenti invece di essere verificate con clienti e prototipi.",
+                "I team compensano i colli di bottiglia con lavoro extra, mentre il carico operativo continua a crescere."
+              ],
+              "cls": "plain",
+              "ordered": false
+            },
+            {
+              "p": "Il primo passo è osservare dove si consumano energie senza produrre valore: interviste, shadowing e ascolto dei clienti rendono visibili problemi che i report interni spesso non mostrano.",
+              "cls": null
+            },
+            {
+              "p": "Da lì diventa possibile scegliere: cosa chiudere, cosa semplificare, cosa testare e cosa smettere di fare.",
+              "cls": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "dopo",
+      "aria": "dopo-title",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Il dopo possibile",
+          "h2_id": "dopo-title",
+          "els": [
+            {
+              "p": "L'identità dell'azienda resta intatta; cambiano il modo di scegliere e la quantità di lavoro che i team devono sostenere.",
+              "cls": null
+            },
+            {
+              "h3": "Cosa cambia nel quotidiano"
+            },
+            {
+              "p": "Le decisioni si chiudono con criteri espliciti. Il lavoro in corso si riduce. I team portano un'iniziativa dall'idea alla verifica del prototipo e imparano a valutarne autonomamente i risultati. Le ipotesi della proprietà e del management vengono discusse sulla base delle evidenze.",
+              "cls": null
+            },
+            {
+              "h3": "Cosa resta uguale"
+            },
+            {
+              "p": "La tua identità, le persone che hai scelto, la velocità che ti ha fatto crescere. Il lavoro si svolge dentro le attività reali, non in un progetto parallelo, e l'organigramma resta snello.",
+              "cls": null
+            },
+            {
+              "h3": "Quando il mandato ha senso"
+            },
+            {
+              "p": "Quando vuoi capire quali attività producono davvero valore, sei disposto a misurarle e cerchi una persona che possa anche dirti che una decisione va rivista. Il lavoro parte da un problema reale e arriva a una verifica operativa.",
+              "cls": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "risultati",
+      "aria": "risultati-title",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Risultati osservati nei mandati",
+          "h2_id": "risultati-title",
+          "els": [
+            {
+              "p": "Due esempi dello stesso modo di lavorare: ascoltare le persone, semplificare e misurare cosa cambia. Il perimetro sono due mandati precisi: mercati, team e strumenti di quelle aziende. I numeri che seguono sono misurazioni avvenute lì, non promesse replicabili: il metodo è trasferibile, i risultati restano loro.",
+              "cls": null
+            },
+            {
+              "steps": [
+                {
+                  "tag": "article",
+                  "num": "+60% di fatturato",
+                  "h3": "Dal premium a un servizio “no frills”",
+                  "paras": [
+                    "Un servizio caro alla proprietà faticava a decollare. Le interviste ai clienti hanno mostrato la preferenza per una soluzione più essenziale e meno costosa. Semplificazione dell'offerta e meno ore di evoluzione e manutenzione hanno portato a un +60% di fatturato in meno di sei mesi, poi mantenuto nell'anno successivo."
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "num": "Dal 72% all'89% di soddisfazione",
+                  "h3": "Ascolto e dialogo in stabilimento",
+                  "paras": [
+                    "Strumenti di comunicazione e feedback disegnati con operatori e operatrici hanno migliorato il dialogo con i livelli superiori. Risultati: assenteismo ridotto del 30%, un prodotto nato dal basso e l'abbandono di un sistema complesso, con un risparmio di diverse decine di migliaia di euro all'anno."
+                  ]
+                }
+              ]
+            },
+            {
+              "ctas": [
+                {
+                  "cls": "btn-secondary",
+                  "href": "/approccio/#casi",
+                  "label": "Leggi i due casi"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "id": "pagine",
+      "aria": "pagine-title",
+      "cls": null,
+      "container": "wrap",
+      "groups": [
+        {
+          "h2": "Se vuoi andare più a fondo",
+          "h2_id": "pagine-title",
+          "els": [
+            {
+              "p": "Quattro pagine per valutare prima di scrivermi: il metodo, un articolo della serie, la sostenibilità, il profilo.",
+              "cls": null
+            },
+            {
+              "teasers": [
+                {
+                  "href": "/approccio/",
+                  "h3": "Approccio e metodo",
+                  "paras": [
+                    "Interviste, shadowing, audit e prototipazione: come arriviamo a poche modifiche misurabili."
+                  ]
+                },
+                {
+                  "href": "/strategia-non-slogan/",
+                  "h3": "Strategia non è uno slogan",
+                  "paras": [
+                    "Tre segnali per riconoscere una strategia-slogan e un caso reale di semplificazione con +60% di fatturato."
+                  ]
+                },
+                {
+                  "href": "/sostenibilita/",
+                  "h3": "Sostenibilità senza facciata",
+                  "paras": [
+                    "Dal 2027 le PMI sono fuori dalla CSRD, ma i grandi clienti continuano a chiedere dati: il VS e il lavoro dopo il numero."
+                  ]
+                },
+                {
+                  "href": "/carlo/",
+                  "h3": "Profilo e FAQ",
+                  "paras": [
+                    "Decenni tra IT e marketing, esperienza operativa e risposte sul mandato fractional."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
