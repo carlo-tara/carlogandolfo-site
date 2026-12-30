@@ -3,22 +3,22 @@
   "slug": "perche-metodo-agile-fallisce",
   "status": "published",
   "sort": 4,
-  "body_class": "lay-asym",
   "stub": true,
+  "body_class": "lay-asym",
   "published_at": "2026-12-27",
   "meta": {
-    "title": "Politiche guida, non gabbie | Carlo Gandolfo",
-    "description": "Il metodo agile invecchia quando diventa rito: cosa serve davvero a un team per restare leggero mentre l'azienda cresce.",
-    "keyword": "politiche guida, non gabbie",
+    "title": "Perché il metodo agile fallisce | Carlo Gandolfo",
+    "description": "Perché il metodo agile fallisce: quando il rito diventa l'obiettivo servono politiche guida, non gabbie, per restare leggeri mentre l'azienda cresce.",
+    "keyword": "perché il metodo agile fallisce",
     "og": {
       "type": "article",
       "image": "/assets/panel-scritti.jpg",
-      "image_alt": "Politiche guida, non gabbie"
+      "image_alt": "Perché il metodo agile fallisce"
     },
-    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "robots": "index, follow",
     "twitter": {
       "card": "summary",
-      "title": "Politiche guida, non gabbie",
+      "title": "Perché il metodo agile fallisce",
       "description": "Il metodo agile invecchia quando diventa rito: cosa serve davvero a un team per restare leggero mentre l'azienda cresce."
     },
     "series": {
@@ -30,31 +30,11 @@
   },
   "blocks": [
     {
-      "type": "head",
-      "id": "art-title",
       "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
       "container": "wrap",
-      "kicker": "Scritti · Kernel strategico",
-      "kicker_cls": "art-kicker",
-      "h1": "Politiche guida, non gabbie",
-      "splash": null,
-      "figure": null,
-      "groups": [
-        {
-          "h2": null,
-          "h2_id": null,
-          "els": [
-            {
-              "p": "Il metodo agile invecchia quando diventa rito: cosa serve davvero a un team per restare leggero mentre l'azienda cresce.",
-              "cls": "m3-lead"
-            },
-            {
-              "p": "Questo episodio è in redazione: la struttura è definita e il testo completo è in arrivo. Nel frattempo puoi leggere gli altri episodi della serie.",
-              "cls": null
-            }
-          ]
-        }
-      ]
+      "inner": "<span class=\"art-kicker sans\">Scritti · Kernel strategico</span><h1 id=\"art-title\">Perché il metodo agile fallisce <span class=\"splash\">Politiche guida, non gabbie</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Perché il metodo agile fallisce: quando il rito diventa l'obiettivo servono politiche guida, non gabbie, per restare leggeri mentre l'azienda cresce.</p><p>Le pratiche agile sopravvivono solo se restano strumenti al servizio del flusso di valore. Quando il rito diventa l'obiettivo, il metodo è diventato una gabbia: servono politiche guida, non cerimonie.</p>"
     }
   ]
 }

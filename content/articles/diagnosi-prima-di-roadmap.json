@@ -3,19 +3,19 @@
   "slug": "diagnosi-prima-di-roadmap",
   "status": "published",
   "sort": 2,
-  "body_class": "lay-asym",
   "stub": true,
-  "published_at": "2026-12-23",
+  "body_class": "lay-asym",
+  "published_at": "2026-12-24",
   "meta": {
     "title": "Diagnosi prima della roadmap | Carlo Gandolfo",
-    "description": "Priorità vere, non elenchi infiniti: un modo semplice per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.",
+    "description": "La diagnosi prima della roadmap: priorità vere, non elenchi infiniti, per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.",
     "keyword": "diagnosi prima della roadmap",
     "og": {
       "type": "article",
       "image": "/assets/panel-scritti.jpg",
       "image_alt": "Diagnosi prima della roadmap"
     },
-    "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+    "robots": "index, follow",
     "twitter": {
       "card": "summary",
       "title": "Diagnosi prima della roadmap",
@@ -30,31 +30,11 @@
   },
   "blocks": [
     {
-      "type": "head",
-      "id": "art-title",
       "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
       "container": "wrap",
-      "kicker": "Scritti · Kernel strategico",
-      "kicker_cls": "art-kicker",
-      "h1": "Diagnosi prima della roadmap",
-      "splash": null,
-      "figure": null,
-      "groups": [
-        {
-          "h2": null,
-          "h2_id": null,
-          "els": [
-            {
-              "p": "Priorità vere, non elenchi infiniti: un modo semplice per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.",
-              "cls": "m3-lead"
-            },
-            {
-              "p": "Questo episodio è in redazione: la struttura è definita e il testo completo è in arrivo. Nel frattempo puoi leggere gli altri episodi della serie.",
-              "cls": null
-            }
-          ]
-        }
-      ]
+      "inner": "<span class=\"art-kicker sans\">Scritti · Kernel strategico</span><h1 id=\"art-title\">Diagnosi prima della roadmap <span class=\"splash\">Come scegliere le cose giuste da fare</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">La diagnosi prima della roadmap: priorità vere, non elenchi infiniti, per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.</p><p>La diagnosi viene prima della roadmap: senza un punto di partenza onesto (cassa, clienti, colli di bottiglia) ogni priorità è un'ipotesi travestita da piano. Prima si misura, poi si sceglie.</p>"
     }
   ]
 }

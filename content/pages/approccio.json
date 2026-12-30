@@ -23,320 +23,53 @@
   },
   "blocks": [
     {
-      "type": "head",
-      "id": "approccio-h1",
-      "aria": "approccio-h1",
       "cls": "page-head",
+      "id": null,
+      "aria": "approccio-h1",
       "container": "wrap hero-split",
-      "grid": null,
-      "kicker": null,
-      "kicker_cls": null,
-      "h1": "Approccio e metodo",
-      "splash": null,
-      "figure": {
-        "src": "/assets/panel-approccio.jpg",
-        "alt": "Scultura di cartapesta: una scala di strati di carta strappata che sale e sfonda il bordo superiore della cornice.",
-        "w": "1024",
-        "h": "1216",
-        "loading": "eager",
-        "caption": null,
-        "cls": "hero-panel"
-      },
-      "groups": [
-        {
-          "h2": null,
-          "h2_id": null,
-          "els": [
-            {
-              "p": "La strategia che funziona è quella che il team può svolgere ogni giorno: il metodo si compie in 4 passaggi — evidenze, scelte, strumenti, casi — e ogni passaggio del metodo produce scelte chiuse e verifiche misurabili.",
-              "cls": null
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <div>\n          <h1 id=\"approccio-h1\">Approccio e metodo</h1>\n          <p>La strategia che funziona è quella che il team può svolgere ogni giorno: il metodo si compie in 4 passaggi — evidenze, scelte, strumenti, casi — e ogni passaggio del metodo produce scelte chiuse e verifiche misurabili.</p>\n        </div>\n        <figure class=\"hero-panel\"><img src=\"/assets/panel-approccio.jpg\" alt=\"Scultura di cartapesta: una scala di strati di carta strappata che sale e sfonda il bordo superiore della cornice.\" width=\"1024\" height=\"1216\" loading=\"eager\"></figure>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "realistico",
       "aria": "realistico-title",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Prima le evidenze, poi le soluzioni",
-          "h2_id": "realistico-title",
-          "els": [
-            {
-              "p": "Il punto di partenza è ciò che accade davvero tra clienti, processi e persone. Le soluzioni vengono scelte dopo aver ascoltato e misurato.",
-              "cls": null
-            },
-            {
-              "pillars": [
-                {
-                  "tag": "article",
-                  "num": null,
-                  "h3": "Mercato ascoltato direttamente",
-                  "paras": [
-                    "Le interviste ai clienti e il contatto con il mercato permettono di verificare le ipotesi prima di investire nello sviluppo completo."
-                  ]
-                },
-                {
-                  "tag": "article",
-                  "num": null,
-                  "h3": "Processi che alleggeriscono",
-                  "paras": [
-                    "L'audit di processi e soluzioni fa emergere duplicazioni, strumenti superflui e attività mantenute per abitudine. Si interviene su poche modifiche ad alto rendimento."
-                  ]
-                },
-                {
-                  "tag": "article",
-                  "num": null,
-                  "h3": "Persone che diventano autonome",
-                  "paras": [
-                    "Gli strumenti di lavoro vengono disegnati con chi li usa. I team imparano a chiudere decisioni, verificare prototipi e valutare i risultati senza dipendere dal consulente."
-                  ]
-                }
-              ]
-            },
-            {
-              "p": "Decenni di esperienza in IT e marketing mi permettono sia di produrre un audit imparziale sia di realizzare direttamente un prototipo digitale funzionante, quando è il modo più rapido per verificare un'ipotesi.",
-              "cls": null
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"realistico-title\">Prima le evidenze, poi le soluzioni</h2>\n        <p>Il punto di partenza è ciò che accade davvero tra clienti, processi e persone. Le soluzioni vengono scelte dopo aver ascoltato e misurato.</p>\n\n        <div class=\"pillars\">\n          <article class=\"pillar\">\n            <h3>Mercato ascoltato direttamente</h3>\n            <p>Le interviste ai clienti e il contatto con il mercato permettono di verificare le ipotesi prima di investire nello sviluppo completo.</p>\n          </article>\n          <article class=\"pillar\">\n            <h3>Processi che alleggeriscono</h3>\n            <p>L'audit di processi e soluzioni fa emergere duplicazioni, strumenti superflui e attività mantenute per abitudine. Si interviene su poche modifiche ad alto rendimento.</p>\n          </article>\n          <article class=\"pillar\">\n            <h3>Persone che diventano autonome</h3>\n            <p>Gli strumenti di lavoro vengono disegnati con chi li usa. I team imparano a chiudere decisioni, verificare prototipi e valutare i risultati senza dipendere dal consulente.</p>\n          </article>\n        </div>\n\n        <p style=\"margin-top: 1.5rem;\">Decenni di esperienza in IT e marketing mi permettono sia di produrre un audit imparziale sia di realizzare direttamente un prototipo digitale funzionante, quando è il modo più rapido per verificare un'ipotesi.</p>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "passaggi",
       "aria": "passaggi-title",
-      "cls": null,
       "container": "wrap-wide",
-      "groups": [
-        {
-          "h2": "Quattro passaggi, un filo continuo",
-          "h2_id": "passaggi-title",
-          "els": [
-            {
-              "p": "Dall'ascolto alla verifica: ogni passaggio produce evidenze per quello successivo.",
-              "cls": null
-            },
-            {
-              "steps": [
-                {
-                  "tag": "article",
-                  "num": "Passo 1",
-                  "h3": "Ascoltare e osservare",
-                  "paras": [
-                    "Intervisto persone in tutta l'azienda, parlo con i clienti e osservo i team al lavoro in shadowing. Processi, soluzioni e dati già disponibili entrano nell'audit."
-                  ]
-                },
-                {
-                  "tag": "article",
-                  "num": "Passo 2",
-                  "h3": "Scegliere cosa cambiare e cosa fermare",
-                  "paras": [
-                    "L'assessment si chiude con una lista breve: modifiche a basso sforzo e risultati misurabili, progetti da interrompere, metriche da introdurre e colli di bottiglia da sciogliere."
-                  ]
-                },
-                {
-                  "tag": "article",
-                  "num": "Passo 3",
-                  "h3": "Verificare e realizzare",
-                  "paras": [
-                    "Entro nell'operatività insieme ai team. Quando serve, trasformo un'ipotesi di mercato in un prototipo digitale funzionante, senza scaricare il test sul lavoro quotidiano delle persone."
-                  ]
-                },
-                {
-                  "tag": "article",
-                  "num": "Passo 4",
-                  "h3": "Restituire autonomia",
-                  "paras": [
-                    "Owner, criteri di stop e ritmi di review rendono il lavoro ripetibile. Il team segue il percorso dall'idea alla realizzazione e all'autovalutazione dei risultati."
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"passaggi-title\">Quattro passaggi, un filo continuo</h2>\n        <p>Dall'ascolto alla verifica: ogni passaggio produce evidenze per quello successivo.</p>\n\n        <div class=\"steps\">\n          <article class=\"step\">\n            <p class=\"step-num sans\">Passo 1</p>\n            <h3>Ascoltare e osservare</h3>\n            <p>Intervisto persone in tutta l'azienda, parlo con i clienti e osservo i team al lavoro in shadowing. Processi, soluzioni e dati già disponibili entrano nell'audit.</p>\n          </article>\n          <article class=\"step\">\n            <p class=\"step-num sans\">Passo 2</p>\n            <h3>Scegliere cosa cambiare e cosa fermare</h3>\n            <p>L'assessment si chiude con una lista breve: modifiche a basso sforzo e risultati misurabili, progetti da interrompere, metriche da introdurre e colli di bottiglia da sciogliere.</p>\n          </article>\n          <article class=\"step\">\n            <p class=\"step-num sans\">Passo 3</p>\n            <h3>Verificare e realizzare</h3>\n            <p>Entro nell'operatività insieme ai team. Quando serve, trasformo un'ipotesi di mercato in un prototipo digitale funzionante, senza scaricare il test sul lavoro quotidiano delle persone.</p>\n          </article>\n          <article class=\"step\">\n            <p class=\"step-num sans\">Passo 4</p>\n            <h3>Restituire autonomia</h3>\n            <p>Owner, criteri di stop e ritmi di review rendono il lavoro ripetibile. Il team segue il percorso dall'idea alla realizzazione e all'autovalutazione dei risultati.</p>\n          </article>\n        </div>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "primo-trimestre",
       "aria": "trimestre-title",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Come si vive, in pratica",
-          "h2_id": "trimestre-title",
-          "els": [
-            {
-              "p": "La forma tipica di un primo trimestre. Perimetro e tempi vengono adattati al mandato.",
-              "cls": null
-            },
-            {
-              "esg": [
-                {
-                  "cls": "fit-card",
-                  "label": null,
-                  "h3": "Settimane 1–2 · Ascolto e assessment",
-                  "paras": [
-                    "Interviste in tutta l'azienda, shadowing dei team e analisi di processi, strumenti e dati. Esito: una breve lista di modifiche sostenibili, con risultati attesi e misure di verifica."
-                  ]
-                },
-                {
-                  "cls": "fit-card",
-                  "label": null,
-                  "h3": "Settimane 3–6 · Scelte e sfoltimento",
-                  "paras": [
-                    "Le priorità diventano decisioni con owner e criteri di stop. Si riduce il lavoro in corso e si interrompono progetti o strumenti che non producono valore misurabile."
-                  ]
-                },
-                {
-                  "cls": "fit-card",
-                  "label": null,
-                  "h3": "Mesi 2–3 · Verifica operativa",
-                  "paras": [
-                    "Le soluzioni vengono testate nel lavoro reale e con il mercato. Se serve, realizzo un prototipo digitale funzionante e affianco il team nella lettura dei risultati."
-                  ]
-                },
-                {
-                  "cls": "fit-card",
-                  "label": null,
-                  "h3": "Fine del primo giro · Autonomia",
-                  "paras": [
-                    "Verifichiamo cosa il team riesce a ripetere da solo: decidere, misurare, fermare un progetto e valutare un prototipo. Da lì scegliamo se continuare, cambiare perimetro o chiudere."
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"trimestre-title\">Come si vive, in pratica</h2>\n        <p>La forma tipica di un primo trimestre. Perimetro e tempi vengono adattati al mandato.</p>\n        <div class=\"two-col\">\n          <div class=\"fit-card\">\n            <h3>Settimane 1–2 · Ascolto e assessment</h3>\n            <p>Interviste in tutta l'azienda, shadowing dei team e analisi di processi, strumenti e dati. Esito: una breve lista di modifiche sostenibili, con risultati attesi e misure di verifica.</p>\n          </div>\n          <div class=\"fit-card\">\n            <h3>Settimane 3–6 · Scelte e sfoltimento</h3>\n            <p>Le priorità diventano decisioni con owner e criteri di stop. Si riduce il lavoro in corso e si interrompono progetti o strumenti che non producono valore misurabile.</p>\n          </div>\n          <div class=\"fit-card\">\n            <h3>Mesi 2–3 · Verifica operativa</h3>\n            <p>Le soluzioni vengono testate nel lavoro reale e con il mercato. Se serve, realizzo un prototipo digitale funzionante e affianco il team nella lettura dei risultati.</p>\n          </div>\n          <div class=\"fit-card\">\n            <h3>Fine del primo giro · Autonomia</h3>\n            <p>Verifichiamo cosa il team riesce a ripetere da solo: decidere, misurare, fermare un progetto e valutare un prototipo. Da lì scegliamo se continuare, cambiare perimetro o chiudere.</p>\n          </div>\n        </div>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "casi",
       "aria": "casi-title",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Due casi, due modi di produrre valore",
-          "h2_id": "casi-title",
-          "els": [
-            {
-              "p": "Il metodo è lo stesso: ascoltare, mettere in discussione l'ipotesi iniziale e semplificare fino a ottenere un risultato verificabile.",
-              "cls": null
-            },
-            {
-              "p": "Il perimetro di questi casi: due clienti concreti, mercati e team ben definiti, numeri verificati nei bilanci e nei sondaggi di quelle aziende. Documentano cosa può accadere quando ascolto, scelte e verifica stanno nello stesso mandato; non sono una garanzia replicabile altrove. I risultati li hanno prodotti quei team, con me sul filo delle decisioni.",
-              "cls": null
-            },
-            {
-              "steps": [
-                {
-                  "tag": "article",
-                  "num": "+60% di fatturato in meno di sei mesi",
-                  "h3": "Il servizio che i clienti volevano davvero",
-                  "paras": [
-                    "Un servizio nato da un'idea della proprietà faticava a decollare: la versione premium aveva un prezzo superiore al mercato e non rispondeva al bisogno principale degli utenti. Dalle interviste è emersa la preferenza per una soluzione “no frills”, più essenziale e meno costosa.",
-                    "Abbiamo semplificato il servizio e ridotto le ore necessarie per evoluzione e manutenzione. Il fatturato è cresciuto del 60% in meno di sei mesi e il risultato si è stabilizzato nell'anno successivo."
-                  ]
-                },
-                {
-                  "tag": "article",
-                  "num": "Soddisfazione dal 72% all'89%",
-                  "h3": "Strumenti di dialogo disegnati con le persone",
-                  "paras": [
-                    "In un grande stabilimento industriale, l'ascolto capillare di operatori e operatrici ha corretto l'ipotesi iniziale: più che un aumento di stipendio, le persone chiedevano strumenti efficaci di ascolto e dialogo con i livelli superiori.",
-                    "Abbiamo disegnato con i diretti interessati strumenti semplici di comunicazione e feedback. L'assenteismo si è ridotto del 30% e dal lavoro è nato dal basso un prodotto che ha avuto successo sul mercato. L'azienda ha inoltre abbandonato un complesso sistema di comunicazione e feedback, risparmiando diverse decine di migliaia di euro all'anno."
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"casi-title\">Due casi, due modi di produrre valore</h2>\n        <p>Il metodo è lo stesso: ascoltare, mettere in discussione l'ipotesi iniziale e semplificare fino a ottenere un risultato verificabile.</p>\n        <p>Il perimetro di questi casi: due clienti concreti, mercati e team ben definiti, numeri verificati nei bilanci e nei sondaggi di quelle aziende. Documentano cosa può accadere quando ascolto, scelte e verifica stanno nello stesso mandato; non sono una garanzia replicabile altrove. I risultati li hanno prodotti quei team, con me sul filo delle decisioni.</p>\n        <div class=\"steps\">\n          <article class=\"step\">\n            <p class=\"step-num sans\">+60% di fatturato in meno di sei mesi</p>\n            <h3>Il servizio che i clienti volevano davvero</h3>\n            <p>Un servizio nato da un'idea della proprietà faticava a decollare: la versione premium aveva un prezzo superiore al mercato e non rispondeva al bisogno principale degli utenti. Dalle interviste è emersa la preferenza per una soluzione “no frills”, più essenziale e meno costosa.</p>\n            <p>Abbiamo semplificato il servizio e ridotto le ore necessarie per evoluzione e manutenzione. Il fatturato è cresciuto del 60% in meno di sei mesi e il risultato si è stabilizzato nell'anno successivo.</p>\n          </article>\n          <article class=\"step\">\n            <p class=\"step-num sans\">Soddisfazione dal 72% all'89%</p>\n            <h3>Strumenti di dialogo disegnati con le persone</h3>\n            <p>In un grande stabilimento industriale, l'ascolto capillare di operatori e operatrici ha corretto l'ipotesi iniziale: più che un aumento di stipendio, le persone chiedevano strumenti efficaci di ascolto e dialogo con i livelli superiori.</p>\n            <p>Abbiamo disegnato con i diretti interessati strumenti semplici di comunicazione e feedback. L'assenteismo si è ridotto del 30% e dal lavoro è nato dal basso un prodotto che ha avuto successo sul mercato. L'azienda ha inoltre abbandonato un complesso sistema di comunicazione e feedback, risparmiando diverse decine di migliaia di euro all'anno.</p>\n          </article>\n        </div>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "per-chi",
       "aria": "per-chi-title",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Per chi è pensato",
-          "h2_id": "per-chi-title",
-          "els": [
-            {
-              "esg": [
-                {
-                  "cls": "fit-card",
-                  "label": null,
-                  "h3": "Se ti riconosci qui",
-                  "paras": [
-                    "PMI italiane, o con radice italiana, con un management team e obiettivi concreti di crescita. Vuoi superare un plateau, verificare una nuova offerta o rendere più chiaro il modo di decidere. Hai persone capaci ma troppo lavoro in corso, strumenti duplicati o progetti che nessuno riesce a fermare. Sei disposto ad ascoltare clienti e team e a rivedere anche decisioni già prese."
-                  ]
-                },
-                {
-                  "cls": "fit-card",
-                  "label": null,
-                  "h3": "Probabilmente non fa per te se",
-                  "paras": [
-                    "Cerchi soltanto un corso, una certificazione o una validazione delle decisioni già prese. Vuoi aggiungere strumenti senza misurare quali attività eliminare. Non hai il mandato per discutere priorità, fermare progetti o verificare ipotesi con clienti e team."
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"per-chi-title\">Per chi è pensato</h2>\n        <div class=\"two-col\">\n          <div class=\"fit-card\">\n            <h3>Se ti riconosci qui</h3>\n            <p>PMI italiane, o con radice italiana, con un management team e obiettivi concreti di crescita. Vuoi superare un plateau, verificare una nuova offerta o rendere più chiaro il modo di decidere. Hai persone capaci ma troppo lavoro in corso, strumenti duplicati o progetti che nessuno riesce a fermare. Sei disposto ad ascoltare clienti e team e a rivedere anche decisioni già prese.</p>\n          </div>\n          <div class=\"fit-card no-fit\">\n            <h3>Probabilmente non fa per te se</h3>\n            <p>Cerchi soltanto un corso, una certificazione o una validazione delle decisioni già prese. Vuoi aggiungere strumenti senza misurare quali attività eliminare. Non hai il mandato per discutere priorità, fermare progetti o verificare ipotesi con clienti e team.</p>\n          </div>\n        </div>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "lavoro",
       "aria": "lavoro-title",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Come lavoriamo insieme",
-          "h2_id": "lavoro-title",
-          "els": [
-            {
-              "p": "Mandato <strong>fractional</strong>: presenza continuativa nella direzione e nell'operatività, con un perimetro definito sugli esiti.",
-              "cls": null
-            },
-            {
-              "h3": "Un inizio snello"
-            },
-            {
-              "p": "Il primo passo può essere una sessione di diagnosi con chi decide. Se serve un quadro più completo, il mandato inizia con interviste e shadowing nelle prime due settimane. In entrambi i casi l'esito è concreto: pochi nodi, le misure disponibili e una raccomandazione su come procedere.",
-              "cls": null
-            },
-            {
-              "h3": "Cosa aspettarti"
-            },
-            {
-              "p": "Ascolto diretto, audit imparziale e lavoro operativo con i team. Quando serve, un prototipo per verificare un'ipotesi. Indipendenza nel segnalare ciò che non funziona, anche quando riguarda la proprietà o il management. Prezzo definito su perimetro, durata e profondità del mandato.",
-              "cls": null
-            },
-            {
-              "ctas": [
-                {
-                  "cls": "btn-secondary",
-                  "href": "/contatto/",
-                  "label": "Raccontami la tua situazione"
-                }
-              ]
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"lavoro-title\">Come lavoriamo insieme</h2>\n        <p>Mandato <strong>fractional</strong>: presenza continuativa nella direzione e nell'operatività, con un perimetro definito sugli esiti.</p>\n\n        <h3>Un inizio snello</h3>\n        <p>Il primo passo può essere una sessione di diagnosi con chi decide. Se serve un quadro più completo, il mandato inizia con interviste e shadowing nelle prime due settimane. In entrambi i casi l'esito è concreto: pochi nodi, le misure disponibili e una raccomandazione su come procedere.</p>\n\n        <h3>Cosa aspettarti</h3>\n        <p>Ascolto diretto, audit imparziale e lavoro operativo con i team. Quando serve, un prototipo per verificare un'ipotesi. Indipendenza nel segnalare ciò che non funziona, anche quando riguarda la proprietà o il management. Prezzo definito su perimetro, durata e profondità del mandato.</p>\n\n        <div class=\"cta-row sans\">\n          <a class=\"btn btn-secondary\" href=\"//../contatto/\">Raccontami la tua situazione</a>\n        </div>\n      "
     }
   ]
 }

@@ -31,6 +31,11 @@ _db = None
 _cache = {}
 
 
+def fmt_data(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m]} {y}"
+
+
 def get_db():
     global _db
     if _db is None:
@@ -96,7 +101,10 @@ def articles_listed():
                   json_extract(meta,'$.series.code') AS code
            FROM docs WHERE kind='article' AND status='published'
            ORDER BY published_at DESC""").fetchall()
-    return [dict(r) for r in rows]
+    out = [dict(r) for r in rows]
+    for d in out:
+        d["data_fmt"] = fmt_data(d["published_at"])
+    return out
 
 
 def serie_for(doc):
@@ -104,7 +112,7 @@ def serie_for(doc):
     if not name:
         return []
     rows = get_db().execute(
-        """SELECT slug, stub,
+        """SELECT slug, published_at, stub,
                   json_extract(meta,'$.series.code') AS code,
                   replace(json_extract(meta,'$.title'), ' | Carlo Gandolfo', '') AS title,
                   json_extract(meta,'$.description') AS description
@@ -116,6 +124,7 @@ def serie_for(doc):
     for r in rows:
         d = dict(r)
         d["stub"] = bool(d["stub"])
+        d["data_fmt"] = fmt_data(d["published_at"])
         out.append(d)
     return out
 
@@ -127,11 +136,12 @@ def render_doc(slug):
     st = settings()
     arts = articles_listed()
     y, m, d = (int(x) for x in (doc["published_at"] or "2026-01-01").split("-"))
-    ctx = {"n_pubblicati": str(sum(1 for a in arts if not a["stub"])),
+    ctx = {"n_pubblicati": str(len(arts)),
            "n_serie": str(sum(1 for a in arts if a["code"])),
-           "n_redazione": str(sum(1 for a in arts if a["stub"])),
+           "data_ultimo": (arts[0]["data_fmt"] if arts else ""),
            "data_pub": f"{d} {MONTHS[m]} {y}"}
     doc = _sub_tokens(doc, ctx)
+    arts = _sub_tokens(arts, ctx)
     meta = doc["meta"]
     path = "/" if doc["kind"] == "home" or not slug else f"/{slug}/"
     return render_template(
@@ -140,8 +150,8 @@ def render_doc(slug):
         doc=doc, meta=meta, path=path, base=st["site"]["url"] + path,
         body_class=doc.get("body_class") or "",
         use_app_js=slug == "contatto",
-        serie=serie_for(doc) if doc["kind"] == "article" else [],
-        arts=arts)
+        serie=_sub_tokens(serie_for(doc), ctx) if doc["kind"] == "article" else [],
+        articles=arts)
 
 
 @app.route("/")

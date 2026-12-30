@@ -23,185 +23,32 @@
   },
   "blocks": [
     {
-      "type": "head",
-      "id": "carlo-title",
-      "aria": "carlo-title",
       "cls": "page-head",
+      "id": null,
+      "aria": "carlo-title",
       "container": "wrap hero-split",
-      "grid": null,
-      "kicker": null,
-      "kicker_cls": null,
-      "h1": "Chi lavora con te",
-      "splash": null,
-      "figure": {
-        "src": "/assets/panel-carlo.jpg",
-        "alt": "Scultura di cartapesta: un grande arco di carta inchiostrata, come una pennellata tridimensionale che esce dalla cornice verso chi guarda.",
-        "w": "1024",
-        "h": "1216",
-        "loading": "eager",
-        "caption": null,
-        "cls": "hero-panel"
-      },
-      "groups": [
-        {
-          "h2": null,
-          "h2_id": null,
-          "els": [
-            {
-              "p": "Mi chiamo Carlo Gandolfo: 31 anni tra IT, marketing e impresa, 4 esperienze imprenditoriali e una community di oltre 300 lettori su Scrum e Kanban. Ecco chi è Carlo Gandolfo e come lavora, senza filtri.",
-              "cls": null
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <div>\n          <h1 id=\"carlo-title\">Chi lavora con te</h1>\n          <p>Mi chiamo Carlo Gandolfo: 31 anni tra IT, marketing e impresa, 4 esperienze imprenditoriali e una community di oltre 300 lettori su Scrum e Kanban. Ecco chi è Carlo Gandolfo e come lavora, senza filtri.</p>\n        </div>\n        <figure class=\"hero-panel\"><img src=\"/assets/panel-carlo.jpg\" alt=\"Scultura di cartapesta: un grande arco di carta inchiostrata, come una pennellata tridimensionale che esce dalla cornice verso chi guarda.\" width=\"1024\" height=\"1216\" loading=\"eager\"></figure>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "carlo",
       "aria": "carlo-bio",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Il profilo di Carlo Gandolfo",
-          "h2_id": "carlo-bio",
-          "els": [
-            {
-              "bio_card": {
-                "img": "",
-                "alt": "",
-                "role": "<strong>Carlo Gandolfo</strong> · Fractional Strategist",
-                "paras": [
-                  "Aiuto le PMI in crescita a trasformare la strategia in risultati misurabili. Nei mandati fractional entro anche nell'operatività: ascolto clienti e team, osservo il lavoro reale e produco audit imparziali su processi e soluzioni. Quando serve, porto un'ipotesi di mercato dall'idea al prototipo digitale funzionante. In 31 anni ho lavorato dentro grandi organizzazioni e PMI, accumulando decenni di esperienza in IT e marketing, quattro esperienze imprenditoriali e community da oltre 300 persone su Scrum e Kanban. Facilito anche con <a href=\"https://tarafacilitazione.com/\" rel=\"noopener noreferrer\">Tara</a>, curo la localizzazione italiana di Liberating Structures su <a href=\"https://liberating.it/\" rel=\"noopener noreferrer\">liberating.it</a> e scrivo di strategia su <a href=\"https://giocostrategico.com/\" rel=\"noopener noreferrer\">giocostrategico.com</a>.",
-                  "<a href=\"https://giocostrategico.com/\" rel=\"noopener noreferrer\">Newsletter</a> <a href=\"https://liberating.it/\" rel=\"noopener noreferrer\">Liberating.it</a> <a href=\"https://www.linkedin.com/in/carlogandolfo/\" rel=\"noopener noreferrer\">LinkedIn</a>"
-                ]
-              }
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"carlo-bio\">Il profilo di Carlo Gandolfo</h2>\n        <div class=\"bio-card\">\n          <p class=\"bio-role sans\"><strong>Carlo Gandolfo</strong> · Fractional Strategist</p>\n          <p>Aiuto le PMI in crescita a trasformare la strategia in risultati misurabili. Nei mandati fractional entro anche nell'operatività: ascolto clienti e team, osservo il lavoro reale e produco audit imparziali su processi e soluzioni. Quando serve, porto un'ipotesi di mercato dall'idea al prototipo digitale funzionante. In 31 anni ho lavorato dentro grandi organizzazioni e PMI, accumulando decenni di esperienza in IT e marketing, quattro esperienze imprenditoriali e community da oltre 300 persone su Scrum e Kanban. Facilito anche con <a href=\"https://tarafacilitazione.com/\" rel=\"noopener noreferrer\">Tara</a>, curo la localizzazione italiana di Liberating Structures su <a href=\"https://liberating.it/\" rel=\"noopener noreferrer\">liberating.it</a> e scrivo di strategia su <a href=\"https://giocostrategico.com/\" rel=\"noopener noreferrer\">giocostrategico.com</a>.</p>\n          <p class=\"bio-links\">\n            <a href=\"https://giocostrategico.com/\" rel=\"noopener noreferrer\">Newsletter</a>\n            <a href=\"https://liberating.it/\" rel=\"noopener noreferrer\">Liberating.it</a>\n            <a href=\"https://www.linkedin.com/in/carlogandolfo/\" rel=\"noopener noreferrer\">LinkedIn</a>\n          </p>\n        </div>\n      "
     },
     {
-      "type": "section",
+      "cls": null,
       "id": "risultati",
       "aria": "risultati-title",
-      "cls": null,
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Alcuni risultati",
-          "h2_id": "risultati-title",
-          "els": [
-            {
-              "p": "Due esempi di cosa può accadere quando ascolto, semplificazione e verifica operativa entrano nello stesso mandato.",
-              "cls": null
-            },
-            {
-              "list": [
-                "<strong>Servizio “no frills”:</strong> +60% di fatturato in meno di sei mesi, poi mantenuto nell'anno successivo, con meno ore di evoluzione e manutenzione.",
-                "<strong>Employee experience in stabilimento:</strong> soddisfazione dal 72% all'89%, assenteismo ridotto del 30% e diverse decine di migliaia di euro risparmiati ogni anno."
-              ],
-              "cls": "plain",
-              "ordered": false
-            },
-            {
-              "p": "Perimetro: due mandati specifici, risultati prodotti insieme ai team di quelle aziende e misurati nei loro strumenti. Non sono promesse per altri contesti.",
-              "cls": null
-            },
-            {
-              "p": "<a href=\"../approccio/#casi\">Leggi come sono stati ottenuti questi risultati</a>.",
-              "cls": null
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"risultati-title\">Alcuni risultati</h2>\n        <p>Due esempi di cosa può accadere quando ascolto, semplificazione e verifica operativa entrano nello stesso mandato.</p>\n        <ul class=\"plain\">\n          <li><strong>Servizio “no frills”:</strong> +60% di fatturato in meno di sei mesi, poi mantenuto nell'anno successivo, con meno ore di evoluzione e manutenzione.</li>\n          <li><strong>Employee experience in stabilimento:</strong> soddisfazione dal 72% all'89%, assenteismo ridotto del 30% e diverse decine di migliaia di euro risparmiati ogni anno.</li>\n        </ul>\n        <p>Perimetro: due mandati specifici, risultati prodotti insieme ai team di quelle aziende e misurati nei loro strumenti. Non sono promesse per altri contesti.</p>\n        <p><a href=\"//../approccio/#casi\">Leggi come sono stati ottenuti questi risultati</a>.</p>\n      "
     },
     {
-      "type": "section",
+      "cls": "faq",
       "id": "faq",
       "aria": "faq-title",
-      "cls": "faq",
       "container": "wrap",
-      "groups": [
-        {
-          "h2": "Domande frequenti",
-          "h2_id": "faq-title",
-          "els": [
-            {
-              "faq": {
-                "q": "Quando ha senso un consulente strategico per una PMI in crescita?",
-                "a": [
-                  "Quando la direzione fatica a reggere il quotidiano: priorità in conflitto, processi che non scalano, persone capaci ma disallineate. Servono un management team, obiettivi concreti di crescita e il mandato per cambiare come si decide. Il risultato atteso è un modo più efficace di decidere ed eseguire, con strumenti scelti in funzione del contesto."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "In cosa differisce un Fractional Strategist da un consulente classico?",
-                "a": [
-                  "Un mandato fractional comprende strategia, ascolto e verifica operativa. Intervisto clienti e persone, osservo i team e produco un audit imparziale. Quando serve, realizzo direttamente un prototipo digitale funzionante: il team interno non deve sostenere un progetto aggiuntivo per sapere se un'ipotesi funziona."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Quanto tempo serve per vedere cambiamenti?",
-                "a": [
-                  "Nei primi quindici giorni interviste e shadowing producono un assessment con poche modifiche ad alto rendimento. Nei novanta giorni successivi i segnali concreti possono essere decisioni chiuse, meno lavoro in corso, progetti interrotti con criteri espliciti e team capaci di valutare un prototipo in autonomia. I cambiamenti strutturali richiedono un percorso più lungo."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Serve adottare Scrum, OKR o Liberating Structures?",
-                "a": [
-                  "No. Scrum, OKR e Liberating Structures entrano nel lavoro quando aggiungono chiarezza e ritmo; li scartiamo quando creerebbero solo movimento. L'obiettivo resta una direzione che si esegue, con persone che stanno bene."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Lavori solo con PMI?",
-                "a": [
-                  "Oggi il mio focus sono le PMI con un management team e obiettivi concreti di crescita. L'esperienza nelle grandi organizzazioni, anche in stabilimenti industriali, mi aiuta a riconoscere pratiche utili e ad adattarle a contesti più snelli."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Come si struttura un mandato fractional?",
-                "a": [
-                  "Retainer mensile con giornate concordate, presenza in sede e da remoto, partecipazione alla direzione e al lavoro operativo. Il perimetro può comprendere audit, affiancamento dei team e prototipazione per verificare un'ipotesi. Definiamo insieme durata, esiti e modalità di collaborazione."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Quanto costa un mandato fractional?",
-                "a": [
-                  "Il prezzo segue il mandato: perimetro, durata e profondità. Dopo la sessione di diagnosi ti propongo un intervento dimensionato sugli esiti da raggiungere. Se l'investimento necessario supera le possibilità dell'azienda, concordiamo un primo taglio più contenuto e sostenibile."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Cosa succede nella prima conversazione?",
-                "a": [
-                  "La prima call serve ad ascoltare e capire. Racconti come state lavorando oggi tra direzione ed esecuzione. Al termine ricevi un'analisi ragionata. Se c'è affinità e le condizioni ci sono, decidiamo insieme come procedere: sessione di diagnosi, sprint o retainer. Se mancano le condizioni, te lo segnalo con altrettanta chiarezza."
-                ]
-              }
-            },
-            {
-              "faq": {
-                "q": "Lavori anche su ESG e sostenibilità?",
-                "a": [
-                  "Ascolto chi riceve le richieste ESG e chi produce i dati, poi semplifico flussi e responsabilità. Se serve, posso prototipare uno strumento digitale per ridurre il lavoro manuale. Misurazione, rating e report restano con partner specializzati; io aiuto l'organizzazione a usare quei dati per decidere e migliorare."
-                ]
-              }
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <h2 id=\"faq-title\">Domande frequenti</h2>\n\n        <details>\n          <summary>Quando ha senso un consulente strategico per una PMI in crescita?</summary>\n          <div class=\"answer\">\n            <p>Quando la direzione fatica a reggere il quotidiano: priorità in conflitto, processi che non scalano, persone capaci ma disallineate. Servono un management team, obiettivi concreti di crescita e il mandato per cambiare come si decide. Il risultato atteso è un modo più efficace di decidere ed eseguire, con strumenti scelti in funzione del contesto.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>In cosa differisce un Fractional Strategist da un consulente classico?</summary>\n          <div class=\"answer\">\n            <p>Un mandato fractional comprende strategia, ascolto e verifica operativa. Intervisto clienti e persone, osservo i team e produco un audit imparziale. Quando serve, realizzo direttamente un prototipo digitale funzionante: il team interno non deve sostenere un progetto aggiuntivo per sapere se un'ipotesi funziona.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Quanto tempo serve per vedere cambiamenti?</summary>\n          <div class=\"answer\">\n            <p>Nei primi quindici giorni interviste e shadowing producono un assessment con poche modifiche ad alto rendimento. Nei novanta giorni successivi i segnali concreti possono essere decisioni chiuse, meno lavoro in corso, progetti interrotti con criteri espliciti e team capaci di valutare un prototipo in autonomia. I cambiamenti strutturali richiedono un percorso più lungo.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Serve adottare Scrum, OKR o Liberating Structures?</summary>\n          <div class=\"answer\">\n            <p>No. Scrum, OKR e Liberating Structures entrano nel lavoro quando aggiungono chiarezza e ritmo; li scartiamo quando creerebbero solo movimento. L'obiettivo resta una direzione che si esegue, con persone che stanno bene.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Lavori solo con PMI?</summary>\n          <div class=\"answer\">\n            <p>Oggi il mio focus sono le PMI con un management team e obiettivi concreti di crescita. L'esperienza nelle grandi organizzazioni, anche in stabilimenti industriali, mi aiuta a riconoscere pratiche utili e ad adattarle a contesti più snelli.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Come si struttura un mandato fractional?</summary>\n          <div class=\"answer\">\n            <p>Retainer mensile con giornate concordate, presenza in sede e da remoto, partecipazione alla direzione e al lavoro operativo. Il perimetro può comprendere audit, affiancamento dei team e prototipazione per verificare un'ipotesi. Definiamo insieme durata, esiti e modalità di collaborazione.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Quanto costa un mandato fractional?</summary>\n          <div class=\"answer\">\n            <p>Il prezzo segue il mandato: perimetro, durata e profondità. Dopo la sessione di diagnosi ti propongo un intervento dimensionato sugli esiti da raggiungere. Se l'investimento necessario supera le possibilità dell'azienda, concordiamo un primo taglio più contenuto e sostenibile.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Cosa succede nella prima conversazione?</summary>\n          <div class=\"answer\">\n            <p>La prima call serve ad ascoltare e capire. Racconti come state lavorando oggi tra direzione ed esecuzione. Al termine ricevi un'analisi ragionata. Se c'è affinità e le condizioni ci sono, decidiamo insieme come procedere: sessione di diagnosi, sprint o retainer. Se mancano le condizioni, te lo segnalo con altrettanta chiarezza.</p>\n          </div>\n        </details>\n\n        <details>\n          <summary>Lavori anche su ESG e sostenibilità?</summary>\n          <div class=\"answer\">\n            <p>Ascolto chi riceve le richieste ESG e chi produce i dati, poi semplifico flussi e responsabilità. Se serve, posso prototipare uno strumento digitale per ridurre il lavoro manuale. Misurazione, rating e report restano con partner specializzati; io aiuto l'organizzazione a usare quei dati per decidere e migliorare.</p>\n          </div>\n        </details>\n      "
     }
   ]
 }

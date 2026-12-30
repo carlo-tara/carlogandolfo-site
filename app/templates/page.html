@@ -1,9 +1,4 @@
 {% extends "base.html" %}
-{% from "blocks.html" import head, section %}
-{% block content %}
-{% for b in doc.blocks %}
-  {%- if b.type == 'head' %}{{ head(b) }}
-  {%- elif b.type == 'section' %}{{ section(b) }}
-  {%- endif %}
-{% endfor %}
-{% endblock %}
+{% from "blocks.html" import sec %}
+{% block content %}{% for b in doc.blocks %}{{ sec(b) }}
+{% endfor %}{% endblock %}

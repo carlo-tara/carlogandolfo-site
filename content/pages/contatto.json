@@ -23,83 +23,11 @@
   },
   "blocks": [
     {
-      "type": "head",
-      "id": "contatto-title",
-      "aria": "contatto-title",
       "cls": null,
+      "id": "contatto",
+      "aria": "contatto-title",
       "container": "wrap",
-      "grid": "hero-split",
-      "kicker": null,
-      "kicker_cls": null,
-      "h1": "Raccontami dove si incastra oggi",
-      "splash": null,
-      "figure": {
-        "src": "/assets/panel-contatto.jpg",
-        "alt": "Scultura di cartapesta: una sfera aqua e un disco di carta sabbia che si scontrano e si incastrano, con frammenti che escono dalla cornice.",
-        "w": "1024",
-        "h": "1216",
-        "loading": "eager",
-        "caption": null,
-        "cls": "hero-panel"
-      },
-      "groups": [
-        {
-          "h2": null,
-          "h2_id": null,
-          "els": [
-            {
-              "p": "Una conversazione breve serve a capire il contesto e se posso esserti utile: il contatto diretto, senza filtri, si articola in 3 passaggi — racconto, call con chi decide, analisi ragionata. Il contatto più utile parte da una decisione che resta aperta o da un progetto che nessuno riesce a fermare.",
-              "cls": null
-            },
-            {
-              "steps": [
-                {
-                  "tag": "div",
-                  "num": "01",
-                  "h3": "Due righe di contesto",
-                  "paras": [
-                    "Scrivi quale attività pesa di più, quale decisione continua a riaprirsi o quale risultato non riesci a misurare. Bastano due righe, senza preparare documenti."
-                  ]
-                },
-                {
-                  "tag": "div",
-                  "num": "02",
-                  "h3": "Una call con chi decide",
-                  "paras": [
-                    "Quaranta minuti circa, con chi tiene la direzione e chi conosce l'operatività. Ascolto come lavorate oggi e faccio domande per capire evidenze, vincoli e criteri di decisione."
-                  ]
-                },
-                {
-                  "tag": "div",
-                  "num": "03",
-                  "h3": "Un'analisi ragionata, sempre",
-                  "paras": [
-                    "Dopo la call ricevi una sintesi dei nodi emersi e delle prime ipotesi di lavoro. La sintesi arriva anche se non proseguiamo: puoi usarla per scegliere il primo passo in autonomia."
-                  ]
-                }
-              ]
-            },
-            {
-              "p": "Se emerge un mandato sensato, definiamo insieme perimetro ed esiti: una sessione di diagnosi, un assessment con interviste e shadowing oppure un retainer fractional. Se mancano le condizioni, te lo segnalo con chiarezza.",
-              "cls": null
-            },
-            {
-              "p": "Prima di scrivere puoi vedere <a href=\"../approccio/#casi\">due casi con risultati misurati</a>, leggere <a href=\"../approccio/\">l'approccio</a> o approfondire la pagina sulla <a href=\"../sostenibilita/\">sostenibilità</a>.",
-              "cls": null
-            },
-            {
-              "p": "<a class=\"btn btn-primary\" href=\"mailto:ciao@carlogandolfo.it\">Scrivi a ciao@carlogandolfo.it</a>",
-              "cls": null
-            },
-            {
-              "raw": {
-                "open": "<div class=\"contact-box sans\" id=\"prenota\">",
-                "html": "\n          <p>Se preferisci saltare avanti: guarda le mie aperture e proponi tu l'orario dei primi quaranta minuti. La conferma arriva via mail.</p>\n          <p><a class=\"btn btn-secondary\" href=\"#\" id=\"btn-prenota\" rel=\"noopener\">Vedi le disponibilità</a></p>\n        "
-              }
-            }
-          ]
-        }
-      ]
+      "inner": "\n        <div class=\"hero-split\">\n          <div>\n            <h1 id=\"contatto-title\">Raccontami dove si incastra oggi</h1>\n            <p>Una conversazione breve serve a capire il contesto e se posso esserti utile: il contatto diretto, senza filtri, si articola in 3 passaggi — racconto, call con chi decide, analisi ragionata. Il contatto più utile parte da una decisione che resta aperta o da un progetto che nessuno riesce a fermare.</p>\n          </div>\n          <figure class=\"hero-panel\"><img src=\"/assets/panel-contatto.jpg\" alt=\"Scultura di cartapesta: una sfera aqua e un disco di carta sabbia che si scontrano e si incastrano, con frammenti che escono dalla cornice.\" width=\"1024\" height=\"1216\" loading=\"eager\"></figure>\n        </div>\n        <div class=\"steps\">\n          <div class=\"step\">\n            <p class=\"step-num\">01</p>\n            <h3>Due righe di contesto</h3>\n            <p>Scrivi quale attività pesa di più, quale decisione continua a riaprirsi o quale risultato non riesci a misurare. Bastano due righe, senza preparare documenti.</p>\n          </div>\n          <div class=\"step\">\n            <p class=\"step-num\">02</p>\n            <h3>Una call con chi decide</h3>\n            <p>Quaranta minuti circa, con chi tiene la direzione e chi conosce l'operatività. Ascolto come lavorate oggi e faccio domande per capire evidenze, vincoli e criteri di decisione.</p>\n          </div>\n          <div class=\"step\">\n            <p class=\"step-num\">03</p>\n            <h3>Un'analisi ragionata, sempre</h3>\n            <p>Dopo la call ricevi una sintesi dei nodi emersi e delle prime ipotesi di lavoro. La sintesi arriva anche se non proseguiamo: puoi usarla per scegliere il primo passo in autonomia.</p>\n          </div>\n        </div>\n        <p>Se emerge un mandato sensato, definiamo insieme perimetro ed esiti: una sessione di diagnosi, un assessment con interviste e shadowing oppure un retainer fractional. Se mancano le condizioni, te lo segnalo con chiarezza.</p>\n        <p>Prima di scrivere puoi vedere <a href=\"//../approccio/#casi\">due casi con risultati misurati</a>, leggere <a href=\"//../approccio/\">l'approccio</a> o approfondire la pagina sulla <a href=\"//../sostenibilita/\">sostenibilità</a>.</p>\n        <div class=\"contact-box sans\">\n          <p><a class=\"btn btn-primary\" href=\"mailto:ciao@carlogandolfo.it\">Scrivi a ciao@carlogandolfo.it</a></p>\n        </div>\n\n        <div class=\"contact-box sans\" id=\"prenota\">\n          <p>Se preferisci saltare avanti: guarda le mie aperture e proponi tu l'orario dei primi quaranta minuti. La conferma arriva via mail.</p>\n          <p><a class=\"btn btn-secondary\" href=\"#\" id=\"btn-prenota\" rel=\"noopener\">Vedi le disponibilità</a></p>\n        </div>\n      "
     }
   ]
 }

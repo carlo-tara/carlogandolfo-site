@@ -1,31 +1,9 @@
 {% extends "base.html" %}
-{% from "blocks.html" import head, section %}
-{% block content %}
-{% for b in doc.blocks %}
-  {%- if b.type == 'head' %}{{ head(b) }}
-  {%- endif %}
+{% from "blocks.html" import sec %}
+{% block content %}{% for b in doc.blocks[:1] %}{{ sec(b) }}
 {% endfor %}
-<section id="scritti-list" aria-labelledby="scritti-list-title">
-  <div class="wrap">
-    <h2 id="scritti-list-title">Tutti i pezzi</h2>
-    <p class="m3-supp">Qui trovi il kernel strategico in pillole: ogni scheda riassume un pezzo, apri il titolo per leggerlo per intero. Nessun ordine obbligatorio, ogni contenuto è autonomo e con un esperimento da fare in settimana.</p>
-    <p class="m3-supp">Le schede qui sotto riassumono ogni pezzo: apri il titolo per leggerlo per intero. Nessun ordine obbligatorio: ogni contenuto è autonomo, con il suo esperimento da fare in settimana.</p>
-    <ul class="m3-list">
-      {% for a in articles %}
-      <li>
-        {%- if a.code %}<span class="m3-lead">{{ a.code }}</span>{% endif %}
-        <div>
-          <h3 class="m3-title"><a href="/{{ a.slug }}/">{{ a.title }}</a></h3>
-          <p class="m3-supp">{{ a.description }}</p>
-        </div>
-        {%- if a.stub %}<span class="tag-soon">in redazione</span>{%- else %}<span class="m3-trail">&rarr;</span>{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-{% for b in doc.blocks %}
-  {%- if b.type == 'section' and b.id != 'scritti-list' %}{{ section(b) }}
-  {%- endif %}
-{% endfor %}
-{% endblock %}
+<section id="scritti-list" aria-labelledby="scritti-list-title"><div class="wrap"><h2 id="scritti-list-title">Tutti i pezzi</h2><ul class="m3-list">
+{% for a in articles %}<li>{% if a.code %}<span class="m3-lead">{{ a.code }}</span>{% endif %}<div><h3 class="m3-title"><a href="/{{ a.slug }}/">{{ a.title }}</a></h3><p class="m3-supp">{{ a.description }}<span class="art-meta sans"> · pubblicato il {{ a.data_fmt }}</span></p></div><span class="m3-trail">&rarr;</span></li>
+{% endfor %}</ul></div></section>
+{% for b in doc.blocks[1:] %}{{ sec(b) }}
+{% endfor %}{% endblock %}
