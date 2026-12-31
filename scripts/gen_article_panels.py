@@ -18,6 +18,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
+# modello immagine: env PANEL_MODEL o --model=<x> (default harness-image)
+MODEL = os.environ.get("PANEL_MODEL", "harness-image")
+
 ROOT = Path(__file__).resolve().parents[1]
 GATEWAY_ENV = Path("/var/www/hal_gateway/.env")
 STYLE = ("Sculptural papier-mâché still life, matte paper-pulp texture, torn paper edges, "
@@ -97,8 +100,8 @@ def keyterm_check(text):
         return ""
 
 
-def call_image(prompt):
-    args = json.dumps({"model": "harness-image", "prompt": f"{prompt}. {STYLE}", "timeout": 180})
+def call_image(prompt, model=None):
+    args = json.dumps({"model": model or MODEL, "prompt": f"{prompt}. {STYLE}", "timeout": 240})
     r = subprocess.run(["python3", "/var/www/hal_gateway/mcp_registry.py", "call", "hal_system2",
                         "system2_chat", args, "--purpose",
                         "pannelli cartapesta pagine articolo (serie immagini sito)"],
@@ -115,8 +118,14 @@ def call_image(prompt):
     return None, f"nessun image_url (payload: {err})"
 
 
-def main(slugs):
+def main(argv):
+    global MODEL
+    slugs = [a for a in argv if not a.startswith("--")]
+    for a in argv:
+        if a.startswith("--model="):
+            MODEL = a.split("=", 1)[1]
     from PIL import Image
+    print("modello pannelli:", MODEL)
     made, failed = [], []
     for p in sorted((ROOT / "content/articles").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -131,7 +140,7 @@ def main(slugs):
         dest = ROOT / "assets" / fname
         if dest.exists():
             continue
-        png, err = call_image(prompt)
+        png, err = call_image(prompt, MODEL)
         if png is None:
             print(f"ERRORE {slug}: {err}")
             failed.append(slug)
