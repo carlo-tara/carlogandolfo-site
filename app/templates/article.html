@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "blocks.html" import sec %}
-{% block content %}{% for b in doc.blocks %}{{ sec(b) }}
+{% block content %}{% for b in doc.blocks[:1] %}{{ sec(b) }}
+{% endfor %}{% if meta.art %}<section class="art-cover" aria-label="Illustrazione dell'articolo"><div class="wrap"><figure class="art-cover-fig"><img src="{{ meta.art.image }}" width="860" height="1179" alt="{{ meta.art.alt }}" decoding="async"><figcaption>{{ meta.art.caption }}</figcaption></figure></div></section>{% endif %}{% for b in doc.blocks[1:] %}{{ sec(b) }}
 {% endfor %}{% if serie %}
 <section aria-labelledby="serie"><div class="wrap"><h2 id="serie">Nella stessa serie</h2><ul class="m3-list">
 {% for s in serie %}<li>{% if s.code %}<span class="m3-lead">{{ s.code }}</span>{% endif %}<div><h3 class="m3-title"><a href="/{{ s.slug }}/">{{ s.title }}</a></h3><p class="m3-supp">{{ s.description }}<span class="art-meta sans"> · pubblicato il {{ s.data_fmt }}</span></p></div><span class="m3-trail">&rarr;</span></li>

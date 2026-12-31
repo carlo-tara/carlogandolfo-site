@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Come ti descrive il mercato <span class=\"splash\">Versus come ti descrivi tu</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Come ti descrive il mercato versus come ti descrivi tu: il divario tra i due testi è il primo audit onesto di posizionamento.</p><p>Il mercato ripete le tue parole solo se descrivono un problema che riconosce. Il divario tra descrizione di sé e descrizione altrui è il punto di partenza, non un incidente.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Come ti descrive il mercato <span class=\"splash\">Versus come ti descrivi tu</span></h1><p class=\"m3-supp\">Come ti descrive il mercato versus come ti descrivi tu: il divario tra i due testi è il primo audit onesto di posizionamento.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il mercato ripete solo ciò che riconosce come problema.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-come-ti-descrive-il-mercato",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-come-ti-descrive-il-mercato\">Il giro corto</h2><p>Il mercato ripete le tue parole solo se descrivono un problema che riconosce. Il divario tra descrizione di sé e descrizione altrui è il punto di partenza, non un incidente.</p><p>In pratica: raccogli dieci conversazioni vere prima di toccare il messaggio.</p>"
     }
   ]
 }

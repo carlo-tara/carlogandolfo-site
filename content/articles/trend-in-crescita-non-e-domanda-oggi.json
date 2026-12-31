@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Domanda manifesta</span><h1 id=\"art-title\">Trend in crescita non è domanda oggi <span class=\"splash\">Come non farsi ingannare</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Trend in crescita non significa domanda oggi: come non farsi ingannare dalle curve quando si decide un investimento.</p><p>Le curve in crescita vendono narrazioni; la domanda oggi si verifica con conversazioni e pipeline reale. La distanza tra le due è dove si bruciano i budget.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Domanda manifesta</span><h1 id=\"art-title\">Trend in crescita non è domanda oggi <span class=\"splash\">Come non farsi ingannare</span></h1><p class=\"m3-supp\">Trend in crescita non significa domanda oggi: come non farsi ingannare dalle curve quando si decide un investimento.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">La curva vende narrazione; la domanda si verifica in pipeline.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-trend-in-crescita-non-e-domanda-oggi",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-trend-in-crescita-non-e-domanda-oggi\">Il giro corto</h2><p>Le curve in crescita vendono narrazioni; la domanda oggi si verifica con conversazioni e pipeline reale. La distanza tra le due è dove si bruciano i budget.</p><p>In pratica: misura la distanza tra trend e ordini, e investi solo sulla seconda.</p>"
     }
   ]
 }

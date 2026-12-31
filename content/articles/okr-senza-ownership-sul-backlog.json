@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">OKR senza ownership sul backlog <span class=\"splash\">Teatro di allineamento</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">OKR senza ownership sul backlog: allineamento dichiarato, esecuzione orfana. Il teatro finisce quando un nome risponde.</p><p>Gli OKR funzionano quando ogni obiettivo ha un owner che risponde dei risultati, non delle riunioni. Senza ownership sul backlog restano teatro di allineamento.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">OKR senza ownership sul backlog <span class=\"splash\">Teatro di allineamento</span></h1><p class=\"m3-supp\">OKR senza ownership sul backlog: allineamento dichiarato, esecuzione orfana. Il teatro finisce quando un nome risponde.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Ogni obiettivo ha un nome che risponde dei risultati, non delle riunioni.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-okr-senza-ownership-sul-backlog",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-okr-senza-ownership-sul-backlog\">Il giro corto</h2><p>Gli OKR funzionano quando ogni obiettivo ha un owner che risponde dei risultati, non delle riunioni. Senza ownership sul backlog restano teatro di allineamento.</p><p>In pratica: se il backlog non ha owner, gli OKR sono teatro.</p>"
     }
   ]
 }

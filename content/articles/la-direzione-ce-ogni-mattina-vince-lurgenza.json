@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">La direzione c'è, ogni mattina vince l'urgenza <span class=\"splash\">Cosa cambia nel 'dopo'</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Perché il 'dopo' non arriva da solo: la direzione deve reggere il lunedì mattina, non solo il kickoff.</p><p>Molti team hanno una visione condivisa a parole e un backlog che ogni mattina riscrive le priorità. Il problema non è la velocità: è che la direzione non è stata tradotta in scelte operative verificabili.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">La direzione c'è, ogni mattina vince l'urgenza <span class=\"splash\">Cosa cambia nel 'dopo'</span></h1><p class=\"m3-supp\">Perché il 'dopo' non arriva da solo: la direzione deve reggere il lunedì mattina, non solo il kickoff.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">La direzione regge se vince il lunedì mattina, non al kickoff.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-la-direzione-ce-ogni-mattina-vince-lurgenza",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-la-direzione-ce-ogni-mattina-vince-lurgenza\">Il giro corto</h2><p>Molti team hanno una visione condivisa a parole e un backlog che ogni mattina riscrive le priorità. Il problema non è la velocità: è che la direzione non è stata tradotta in scelte operative verificabili.</p><p>In pratica: una decisione a settimana, scritta e posseduta da un nome.</p>"
     }
   ]
 }

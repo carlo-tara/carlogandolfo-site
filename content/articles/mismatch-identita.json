@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Domanda manifesta</span><h1 id=\"art-title\">Mismatch identità <span class=\"splash\">Quando il messaggio giusto arriva alla persona sbagliata</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Mismatch identità: quando il messaggio giusto arriva alla persona sbagliata. Il posizionamento si giudica da chi risponde, non da chi legge.</p><p>Messaggi perfetti al pubblico sbagliato producono silenzio educato. Il posizionamento regge quando a rispondere è il buyer che decide, non solo chi ascolta.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Domanda manifesta</span><h1 id=\"art-title\">Mismatch identità <span class=\"splash\">Quando il messaggio giusto arriva alla persona sbagliata</span></h1><p class=\"m3-supp\">Mismatch identità: quando il messaggio giusto arriva alla persona sbagliata. Il posizionamento si giudica da chi risponde, non da chi legge.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il posizionamento si giudica da chi risponde, non da chi legge.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-mismatch-identita",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-mismatch-identita\">Il giro corto</h2><p>Messaggi perfetti al pubblico sbagliato producono silenzio educato. Il posizionamento regge quando a rispondere è il buyer che decide, non solo chi ascolta.</p><p>In pratica: il messaggio è giusto se il buyer che decide alza la mano.</p>"
     }
   ]
 }

@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Kernel strategico</span><h1 id=\"art-title\">Perché il metodo agile fallisce <span class=\"splash\">Politiche guida, non gabbie</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Perché il metodo agile fallisce: quando il rito diventa l'obiettivo servono politiche guida, non gabbie, per restare leggeri mentre l'azienda cresce.</p><p>Le pratiche agile sopravvivono solo se restano strumenti al servizio del flusso di valore. Quando il rito diventa l'obiettivo, il metodo è diventato una gabbia: servono politiche guida, non cerimonie.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia non è uno slogan</span><h1 id=\"art-title\">Perché il metodo agile fallisce <span class=\"splash\">Politiche guida, non gabbie</span></h1><p class=\"m3-supp\">Perché il metodo agile fallisce: quando il rito diventa l'obiettivo servono politiche guida, non gabbie, per restare leggeri mentre l'azienda cresce.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Quando il rito diventa l'obiettivo, il metodo è una gabbia.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-perche-metodo-agile-fallisce",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-perche-metodo-agile-fallisce\">Il giro corto</h2><p>Le pratiche agile sopravvivono solo se restano strumenti al servizio del flusso di valore. Quando il rito diventa l'obiettivo, il metodo è diventato una gabbia: servono politiche guida, non cerimonie.</p><p>In pratica: politiche guida, non cerimonie: ogni pratica sopravvive solo se pesa meno del valore che libera.</p>"
     }
   ]
 }

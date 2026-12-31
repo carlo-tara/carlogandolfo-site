@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Cosa leggere nel traffico del competitor <span class=\"splash\">Senza ossessione</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Cosa leggere nel traffico di un competitor senza ossessione: segnali di domanda, non copie di strategia.</p><p>Il traffico altrui dice dove c'è domanda, non cosa fare. Copiare la strategia di un competitor è rumore; leggerne i segnali è informazione.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Cosa leggere nel traffico del competitor <span class=\"splash\">Senza ossessione</span></h1><p class=\"m3-supp\">Cosa leggere nel traffico di un competitor senza ossessione: segnali di domanda, non copie di strategia.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il traffico altrui segna la domanda, non la strategia.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-cosa-leggere-nel-traffico-del-competitor",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-cosa-leggere-nel-traffico-del-competitor\">Il giro corto</h2><p>Il traffico altrui dice dove c'è domanda, non cosa fare. Copiare la strategia di un competitor è rumore; leggerne i segnali è informazione.</p><p>In pratica: guarda dove cliccano i loro visitatori, non copiare quello che fanno.</p>"
     }
   ]
 }

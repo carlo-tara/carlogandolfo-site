@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Kernel strategico</span><h1 id=\"art-title\">Il crux, la domanda che riordina tutto <span class=\"splash\">La domanda che riordina il piano</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Il crux che riordina tutto: perché il problema di molti team non è la velocità, ma il non sapere perché costruiscono una certa cosa.</p><p>Il crux è la domanda decisiva a cui il piano deve rispondere. Una volta trovato, backlog e priorità si ordinano da soli; senza, ogni riunione riparte da zero.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia non è uno slogan</span><h1 id=\"art-title\">Il crux, la domanda che riordina tutto <span class=\"splash\">La domanda che riordina il piano</span></h1><p class=\"m3-supp\">Il crux che riordina tutto: perché il problema di molti team non è la velocità, ma il non sapere perché costruiscono una certa cosa.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Trova il nodo decisivo: il resto si riordina da solo.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-il-crux-che-riordina-tutto",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-il-crux-che-riordina-tutto\">Il giro corto</h2><p>Il crux è la domanda decisiva a cui il piano deve rispondere. Una volta trovato, backlog e priorità si ordinano da soli; senza, ogni riunione riparte da zero.</p><p>In pratica: una domanda, scritta in una riga, che se risposta bene rende ovvie dieci decisioni.</p>"
     }
   ]
 }

@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Body rental versus mandato <span class=\"splash\">La differenza che il buyer sente in call</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Body rental versus mandato: la differenza che il buyer sente in call, tra una risorsa in prestito e un obiettivo posseduto.</p><p>Il body rental porta capacità, il mandato porta direzione e prove. Il buyer attento lo sente alla seconda domanda: chi risponde dei risultati?</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Body rental versus mandato <span class=\"splash\">La differenza che il buyer sente in call</span></h1><p class=\"m3-supp\">Body rental versus mandato: la differenza che il buyer sente in call, tra una risorsa in prestito e un obiettivo posseduto.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">La differenza è chi risponde dei risultati.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-body-rental-vs-mandato",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-body-rental-vs-mandato\">Il giro corto</h2><p>Il body rental porta capacità, il mandato porta direzione e prove. Il buyer attento lo sente alla seconda domanda: chi risponde dei risultati?</p><p>In pratica: alla seconda domanda il buyer lo sente: risorsa in prestito o obiettivo posseduto?</p>"
     }
   ]
 }

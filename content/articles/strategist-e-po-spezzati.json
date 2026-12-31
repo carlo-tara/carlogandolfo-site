@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">Strategist e PO spezzati <span class=\"splash\">Chi possiede il filo che porta valore?</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Strategist e Product Owner spezzati: due ruoli che non si parlano lasciano il filo del valore sospeso nel giunto.</p><p>Quando la strategia finisce dove inizia il backlog, il valore si perde nel giunto. Serve un filo posseduto: decisioni, priorità e prove nella stessa catena.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">Strategist e PO spezzati <span class=\"splash\">Chi possiede il filo che porta valore?</span></h1><p class=\"m3-supp\">Strategist e Product Owner spezzati: due ruoli che non si parlano lasciano il filo del valore sospeso nel giunto.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il filo del valore deve avere un proprietario: uno solo.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-strategist-e-po-spezzati",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-strategist-e-po-spezzati\">Il giro corto</h2><p>Quando la strategia finisce dove inizia il backlog, il valore si perde nel giunto. Serve un filo posseduto: decisioni, priorità e prove nella stessa catena.</p><p>In pratica: decisioni, priorità e prove nella stessa catena, non in due silos.</p>"
     }
   ]
 }

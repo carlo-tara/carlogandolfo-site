@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">Processi agili 'quanto basta' <span class=\"splash\">Snelli per PMI che devono muoversi</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Processi agili 'quanto basta': il peso giusto per una PMI che deve muoversi, senza cerimonie che costano più di ciò che producono.</p><p>Il metodo agile in PMI regge quando il suo peso sta sotto il valore che libera. 'Quanto basta' non è improvvisazione: è un perimetro misurato sul flusso reale.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">Processi agili 'quanto basta' <span class=\"splash\">Snelli per PMI che devono muoversi</span></h1><p class=\"m3-supp\">Processi agili 'quanto basta': il peso giusto per una PMI che deve muoversi, senza cerimonie che costano più di ciò che producono.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il metodo agile regge quando pesa meno del valore che libera.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-processi-agili-quanto-basta",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-processi-agili-quanto-basta\">Il giro corto</h2><p>Il metodo agile in PMI regge quando il suo peso sta sotto il valore che libera. 'Quanto basta' non è improvvisazione: è un perimetro misurato sul flusso reale.</p><p>In pratica: misura il peso delle cerimonie sul flusso reale, taglia ciò che resta.</p>"
     }
   ]
 }

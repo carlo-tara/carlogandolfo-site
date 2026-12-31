@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Megafono, non magia <span class=\"splash\">Il marketing amplifica ciò che già regge</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Megafono, non magia: il marketing amplifica ciò che già regge. Se prodotto o processo non stanno in piedi, amplifica il rumore.</p><p>Il marketing moltiplica ciò che c'è. Se posizionamento o delivery non reggono, il megafono rende solo più visibile il problema.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Megafono, non magia <span class=\"splash\">Il marketing amplifica ciò che già regge</span></h1><p class=\"m3-supp\">Megafono, non magia: il marketing amplifica ciò che già regge. Se prodotto o processo non stanno in piedi, amplifica il rumore.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il marketing moltiplica ciò che c'è: anche il rumore.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-megafono-non-magia",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-megafono-non-magia\">Il giro corto</h2><p>Il marketing moltiplica ciò che c'è. Se posizionamento o delivery non reggono, il megafono rende solo più visibile il problema.</p><p>In pratica: prima la struttura che regge, poi il volume.</p>"
     }
   ]
 }

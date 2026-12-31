@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Non un corso a catalogo, non un PO a ticket <span class=\"splash\">Cosa resta</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Non un corso a catalogo, non un PO a ticket: cosa resta quando il metodo si misura nei risultati del team, non nelle ore.</p><p>Cataloghi e ticket vendono tempo; il mandato vende risultati. La differenza si sente in call e si vede tre mesi dopo, nel lavoro che resta.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Non un corso a catalogo, non un PO a ticket <span class=\"splash\">Cosa resta</span></h1><p class=\"m3-supp\">Non un corso a catalogo, non un PO a ticket: cosa resta quando il metodo si misura nei risultati del team, non nelle ore.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Il mandato vende risultati; cataloghi e ticket vendono tempo.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-non-un-corso-a-catalogo-non-un-po-a-ticket",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-non-un-corso-a-catalogo-non-un-po-a-ticket\">Il giro corto</h2><p>Cataloghi e ticket vendono tempo; il mandato vende risultati. La differenza si sente in call e si vede tre mesi dopo, nel lavoro che resta.</p><p>In pratica: guarda il lavoro che resta tre mesi dopo, non le ore fatturate.</p>"
     }
   ]
 }

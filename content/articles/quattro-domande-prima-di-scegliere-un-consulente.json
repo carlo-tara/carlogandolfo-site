@@ -34,7 +34,14 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Quattro domande prima di scegliere un consulente <span class=\"splash\">O un fractional</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Quattro domande prima di scegliere un consulente o un fractional: verifica l'ultima riga delle referenze, non la lista dei servizi.</p><p>Un consulente o un fractional vale quanto l'ultima riga delle sue referenze. Quattro domande secche separano chi ha portato risultati da chi ha portato slide.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Quattro domande prima di scegliere un consulente <span class=\"splash\">O un fractional</span></h1><p class=\"m3-supp\">Quattro domande prima di scegliere un consulente o un fractional: verifica l'ultima riga delle referenze, non la lista dei servizi.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Vale l'ultima riga delle referenze, non la lista dei servizi.</div>"
+    },
+    {
+      "cls": null,
+      "id": null,
+      "aria": "giro-quattro-domande-prima-di-scegliere-un-consulente",
+      "container": "wrap",
+      "inner": "<h2 id=\"giro-quattro-domande-prima-di-scegliere-un-consulente\">Il giro corto</h2><p>Un consulente o un fractional vale quanto l'ultima riga delle sue referenze. Quattro domande secche separano chi ha portato risultati da chi ha portato slide.</p><p>In pratica: quattro domande secche: chi, quando, cosa è cambiato, chi ha detto no.</p>"
     }
   ]
 }
