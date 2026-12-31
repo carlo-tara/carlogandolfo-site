@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "okr-senza-ownership-sul-backlog",
+  "status": "published",
+  "sort": 7,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-15",
+  "meta": {
+    "title": "OKR senza ownership sul backlog | Carlo Gandolfo",
+    "description": "OKR senza ownership sul backlog: allineamento dichiarato, esecuzione orfana. Il teatro finisce quando un nome risponde.",
+    "keyword": "okr senza ownership sul backlog",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "OKR senza ownership sul backlog"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "OKR senza ownership sul backlog",
+      "description": "OKR senza ownership sul backlog: allineamento dichiarato, esecuzione orfana. Il teatro finisce quando un nome risponde."
+    },
+    "series": {
+      "name": "Strategia → esecuzione",
+      "code": "E7",
+      "total": 4,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">OKR senza ownership sul backlog <span class=\"splash\">Teatro di allineamento</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">OKR senza ownership sul backlog: allineamento dichiarato, esecuzione orfana. Il teatro finisce quando un nome risponde.</p><p>Gli OKR funzionano quando ogni obiettivo ha un owner che risponde dei risultati, non delle riunioni. Senza ownership sul backlog restano teatro di allineamento.</p>"
+    }
+  ]
+}

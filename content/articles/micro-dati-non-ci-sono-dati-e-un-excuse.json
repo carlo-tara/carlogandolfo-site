@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "micro-dati-non-ci-sono-dati-e-un-excuse",
+  "status": "published",
+  "sort": 11,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-07",
+  "meta": {
+    "title": "Micro-dati | Carlo Gandolfo",
+    "description": "Micro-dati: perché 'non ci sono dati' è quasi sempre un'excuse. Cosa guardare quando le dashboard sono vuote.",
+    "keyword": "microdati",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Micro-dati"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Micro-dati",
+      "description": "Micro-dati: perché 'non ci sono dati' è quasi sempre un'excuse. Cosa guardare quando le dashboard sono vuote."
+    },
+    "series": {
+      "name": "Proof e metodo",
+      "code": "M11",
+      "total": 4,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Micro-dati <span class=\"splash\">'Non ci sono dati' è spesso un'excuse</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Micro-dati: perché 'non ci sono dati' è quasi sempre un'excuse. Cosa guardare quando le dashboard sono vuote.</p><p>Quando le dashboard sono vuote, contano i micro-dati: un colloquio, un funnel rotto, un ciclo di vendita reale. 'Non ci sono dati' quasi sempre significa 'non ho guardato'.</p>"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "la-direzione-ce-ogni-mattina-vince-lurgenza",
+  "status": "published",
+  "sort": 5,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-19",
+  "meta": {
+    "title": "La direzione c'è, ogni mattina vince l'urgenza",
+    "description": "Perché il 'dopo' non arriva da solo: la direzione deve reggere il lunedì mattina, non solo il kickoff.",
+    "keyword": "la direzione c ogni mattina vince lurg",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "La direzione c'è, ogni mattina vince l'urgenza"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "La direzione c'è, ogni mattina vince l'urgenza",
+      "description": "Perché il 'dopo' non arriva da solo: la direzione deve reggere il lunedì mattina, non solo il kickoff."
+    },
+    "series": {
+      "name": "Strategia → esecuzione",
+      "code": "E5",
+      "total": 4,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">La direzione c'è, ogni mattina vince l'urgenza <span class=\"splash\">Cosa cambia nel 'dopo'</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Perché il 'dopo' non arriva da solo: la direzione deve reggere il lunedì mattina, non solo il kickoff.</p><p>Molti team hanno una visione condivisa a parole e un backlog che ogni mattina riscrive le priorità. Il problema non è la velocità: è che la direzione non è stata tradotta in scelte operative verificabili.</p>"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "processi-agili-quanto-basta",
+  "status": "published",
+  "sort": 8,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-12",
+  "meta": {
+    "title": "Processi agili 'quanto basta' | Carlo Gandolfo",
+    "description": "Processi agili 'quanto basta': il peso giusto per una PMI che deve muoversi, senza cerimonie che costano più di ciò che producono.",
+    "keyword": "processi agili quanto basta",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Processi agili 'quanto basta'"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Processi agili 'quanto basta'",
+      "description": "Processi agili 'quanto basta': il peso giusto per una PMI che deve muoversi, senza cerimonie che costano più di ciò che producono."
+    },
+    "series": {
+      "name": "Strategia → esecuzione",
+      "code": "E8",
+      "total": 4,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia → esecuzione</span><h1 id=\"art-title\">Processi agili 'quanto basta' <span class=\"splash\">Snelli per PMI che devono muoversi</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Processi agili 'quanto basta': il peso giusto per una PMI che deve muoversi, senza cerimonie che costano più di ciò che producono.</p><p>Il metodo agile in PMI regge quando il suo peso sta sotto il valore che libera. 'Quanto basta' non è improvvisazione: è un perimetro misurato sul flusso reale.</p>"
+    }
+  ]
+}

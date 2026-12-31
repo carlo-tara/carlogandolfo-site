@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "quattro-domande-prima-di-scegliere-un-consulente",
+  "status": "published",
+  "sort": 10,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-08",
+  "meta": {
+    "title": "Quattro domande prima di scegliere un consulente",
+    "description": "Quattro domande prima di scegliere un consulente o un fractional: verifica l'ultima riga delle referenze, non la lista dei servizi.",
+    "keyword": "quattro domande prima di scegliere un",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Quattro domande prima di scegliere un consulente"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Quattro domande prima di scegliere un consulente",
+      "description": "Quattro domande prima di scegliere un consulente o un fractional: verifica l'ultima riga delle referenze, non la lista dei servizi."
+    },
+    "series": {
+      "name": "Proof e metodo",
+      "code": "M10",
+      "total": 4,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Quattro domande prima di scegliere un consulente <span class=\"splash\">O un fractional</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Quattro domande prima di scegliere un consulente o un fractional: verifica l'ultima riga delle referenze, non la lista dei servizi.</p><p>Un consulente o un fractional vale quanto l'ultima riga delle sue referenze. Quattro domande secche separano chi ha portato risultati da chi ha portato slide.</p>"
+    }
+  ]
+}

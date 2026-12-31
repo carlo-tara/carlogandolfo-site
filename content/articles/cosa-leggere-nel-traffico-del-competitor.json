@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "cosa-leggere-nel-traffico-del-competitor",
+  "status": "published",
+  "sort": 12,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-06",
+  "meta": {
+    "title": "Cosa leggere nel traffico del competitor | Carlo Gandolfo",
+    "description": "Cosa leggere nel traffico di un competitor senza ossessione: segnali di domanda, non copie di strategia.",
+    "keyword": "cosa leggere nel traffico del competit",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Cosa leggere nel traffico del competitor"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Cosa leggere nel traffico del competitor",
+      "description": "Cosa leggere nel traffico di un competitor senza ossessione: segnali di domanda, non copie di strategia."
+    },
+    "series": {
+      "name": "Proof e metodo",
+      "code": "M12",
+      "total": 4,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Proof e metodo</span><h1 id=\"art-title\">Cosa leggere nel traffico del competitor <span class=\"splash\">Senza ossessione</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Cosa leggere nel traffico di un competitor senza ossessione: segnali di domanda, non copie di strategia.</p><p>Il traffico altrui dice dove c'è domanda, non cosa fare. Copiare la strategia di un competitor è rumore; leggerne i segnali è informazione.</p>"
+    }
+  ]
+}

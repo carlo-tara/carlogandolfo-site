@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "trend-in-crescita-non-e-domanda-oggi",
+  "status": "published",
+  "sort": 14,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-12-02",
+  "meta": {
+    "title": "Trend in crescita non è domanda oggi | Carlo Gandolfo",
+    "description": "Trend in crescita non significa domanda oggi: come non farsi ingannare dalle curve quando si decide un investimento.",
+    "keyword": "trend in crescita non  domanda oggi",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Trend in crescita non è domanda oggi"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Trend in crescita non è domanda oggi",
+      "description": "Trend in crescita non significa domanda oggi: come non farsi ingannare dalle curve quando si decide un investimento."
+    },
+    "series": {
+      "name": "Domanda manifesta",
+      "code": "D14",
+      "total": 3,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Domanda manifesta</span><h1 id=\"art-title\">Trend in crescita non è domanda oggi <span class=\"splash\">Come non farsi ingannare</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Trend in crescita non significa domanda oggi: come non farsi ingannare dalle curve quando si decide un investimento.</p><p>Le curve in crescita vendono narrazioni; la domanda oggi si verifica con conversazioni e pipeline reale. La distanza tra le due è dove si bruciano i budget.</p>"
+    }
+  ]
+}

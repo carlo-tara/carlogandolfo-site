@@ -1,0 +1,40 @@
+{
+  "kind": "article",
+  "slug": "non-un-corso-a-catalogo-non-un-po-a-ticket",
+  "status": "published",
+  "sort": 16,
+  "stub": true,
+  "body_class": "lay-asym",
+  "published_at": "2026-11-27",
+  "meta": {
+    "title": "Non un corso a catalogo, non un PO a ticket",
+    "description": "Non un corso a catalogo, non un PO a ticket: cosa resta quando il metodo si misura nei risultati del team, non nelle ore.",
+    "keyword": "non un corso a catalogo non un po a ti",
+    "og": {
+      "type": "article",
+      "image": "/assets/panel-scritti.jpg",
+      "image_alt": "Non un corso a catalogo, non un PO a ticket"
+    },
+    "robots": "index, follow",
+    "twitter": {
+      "card": "summary",
+      "title": "Non un corso a catalogo, non un PO a ticket",
+      "description": "Non un corso a catalogo, non un PO a ticket: cosa resta quando il metodo si misura nei risultati del team, non nelle ore."
+    },
+    "series": {
+      "name": "Anti-commodity",
+      "code": "A16",
+      "total": 3,
+      "author": "Carlo Gandolfo"
+    }
+  },
+  "blocks": [
+    {
+      "cls": "page-head",
+      "id": null,
+      "aria": "art-title",
+      "container": "wrap",
+      "inner": "<span class=\"art-kicker sans\">Scritti · Anti-commodity</span><h1 id=\"art-title\">Non un corso a catalogo, non un PO a ticket <span class=\"splash\">Cosa resta</span></h1><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><p class=\"m3-lead\">Non un corso a catalogo, non un PO a ticket: cosa resta quando il metodo si misura nei risultati del team, non nelle ore.</p><p>Cataloghi e ticket vendono tempo; il mandato vende risultati. La differenza si sente in call e si vede tre mesi dopo, nel lavoro che resta.</p>"
+    }
+  ]
+}
