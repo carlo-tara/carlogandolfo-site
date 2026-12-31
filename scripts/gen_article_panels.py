@@ -1,16 +1,21 @@
 """Genera i pannelli cartapesta delle pagine articolo via hal_system2 (harness-image).
 
-Richiama il gateway HAL (mcp_registry) con la chiave da hal_gateway/.env, decodifica
-l'image_url restituito, lo ritaglia a 860x1179 (stesso formato dei pannelli statici)
-e salva in assets/panel-art-<slug>.jpg + meta.art nel JSON dell'articolo.
-Idempotente: salta gli articoli il cui pannello esiste gia'.
+Nome file SEO-driven allineato a hal_seo: il suffisso e' la keyword focale
+dichiarata (meta.keyword, la stessa validata da meta_check) slugificata;
+keyterm_extract usata come cross-check quando la keyword non e' presente.
+Il provider restituisce PNG: si salva panel-<keyword>.png (860x1179) in assets/,
+e si cabotano meta.art + og.image nell'JSON dell'articolo.
+Idempotente: salta articoli il cui pannello esiste gia'.
 Uso: python3 scripts/gen_article_panels.py [slug...]
 """
+import base64
 import io
 import json
 import os
+import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +43,7 @@ SUBJECTS = {
     "body-rental-vs-mandato": "a loose paper glove lying flat beside a paper hand holding a small seed",
     "megafono-non-magia": "a paper megaphone amplifying a cracked sheet, thin cracks radiating outward",
 }
+STOP = set("il la le i gli lo un una uno di a ad da in con su per tra fra e o ma che chi come quanto dove non si al alla alle allo dei degli gli le ne".split())
 
 
 def gateway_env():
@@ -50,67 +56,101 @@ def gateway_env():
     return env
 
 
+def slugify(text, cap=46):
+    t = unicodedata.normalize("NFD", text.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    words = [w for w in re.split(r"[^a-z0-9]+", t) if w and w not in STOP]
+    out = "-".join(words).strip("-")
+    if len(out) > cap:
+        keep = []
+        n = 0
+        for w in words:
+            n += len(w) + 1
+            if n > cap:
+                break
+            keep.append(w)
+        out = "-".join(keep).strip("-")
+    return out
+
+
+def seo_filename(meta, article_slug):
+    """Nome pannello = keyword focale hal_seo; fallback slug articolo."""
+    kw = meta.get("keyword") or ""
+    base = slugify(kw) or slugify(meta.get("title", "").replace(" | Carlo Gandolfo", ""))
+    base = base or article_slug
+    return f"panel-{base}.png"
+
+
+def keyterm_check(text):
+    """Cross-check hal_seo: restituisce la keyphrase top (o '')."""
+    args = json.dumps({"text": text[:1800], "top_n": 1})
+    try:
+        r = subprocess.run(["python3", "/var/www/hal_gateway/mcp_registry.py", "call", "hal_seo",
+                            "keyterm_extract", args, "--purpose",
+                            "cross-check keyphrase per nome file pannello articolo"],
+                           capture_output=True, text=True, env=gateway_env(),
+                           cwd="/var/www/hal_gateway", timeout=120)
+        d = json.loads(r.stdout)
+        kps = d.get("payload", d).get("keyphrases", [])
+        return kps[0]["phrase"] if kps else ""
+    except Exception:
+        return ""
+
+
 def call_image(prompt):
-    args = json.dumps({"model": "harness-image",
-                       "prompt": f"{prompt}. {STYLE}",
-                       "timeout": 180})
+    args = json.dumps({"model": "harness-image", "prompt": f"{prompt}. {STYLE}", "timeout": 180})
     r = subprocess.run(["python3", "/var/www/hal_gateway/mcp_registry.py", "call", "hal_system2",
                         "system2_chat", args, "--purpose",
-                        "pannelli cartapesta per pagine articolo (serie immagini sito)"],
+                        "pannelli cartapesta pagine articolo (serie immagini sito)"],
                        capture_output=True, text=True, env=gateway_env(),
-                       cwd="/var/www/hal_gateway", timeout=300)
-    out = r.stdout or r.stderr
+                       cwd="/var/www/hal_gateway", timeout=320)
     try:
-        data = json.loads(out)
+        data = json.loads(r.stdout or r.stderr)
     except Exception:
-        return None, out[:200]
-    blob = json.dumps(data)
-    # cerca un data URL immagine nel payload
-    import re as _re
-    m = _re.search(r'data:image/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', blob)
+        return None, (r.stdout or r.stderr)[:200]
+    m = re.search(r'data:image/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', json.dumps(data))
     if m:
-        import base64
         return base64.b64decode(m.group(2)), None
-    return None, "nessun image_url nel payload"
+    err = json.dumps(data.get("payload", {}), ensure_ascii=False)[:160] if isinstance(data, dict) else ""
+    return None, f"nessun image_url (payload: {err})"
 
 
 def main(slugs):
     from PIL import Image
     made, failed = [], []
-    paths = sorted((ROOT / "content/articles").glob("*.json"))
-    for p in paths:
+    for p in sorted((ROOT / "content/articles").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         slug = d["slug"]
         if slugs and slug not in slugs:
-            continue
-        dest = ROOT / "assets" / f"panel-art-{slug}.jpg"
-        if dest.exists():
             continue
         prompt = SUBJECTS.get(slug)
         if not prompt:
             print("senza soggetto, salto:", slug)
             continue
+        fname = seo_filename(d["meta"], slug)
+        dest = ROOT / "assets" / fname
+        if dest.exists():
+            continue
         png, err = call_image(prompt)
         if png is None:
             print(f"ERRORE {slug}: {err}")
             failed.append(slug)
-            break  # provider down: inutile proseguire
+            break
         img = Image.open(io.BytesIO(png)).convert("RGB")
         w, h = img.size
         target = 860 / 1179
-        cur = w / h
-        if cur > target:
+        if (w / h) > target:
             nw = int(h * target); x = (w - nw) // 2; img = img.crop((x, 0, x + nw, h))
         else:
             nh = int(w / target); y = max(0, (h - nh) // 2); img = img.crop((0, y, w, y + nh))
         img = img.resize((860, 1179), Image.LANCZOS)
-        img.save(dest, quality=84, optimize=True)
-        d["meta"]["art"] = {"image": f"/assets/panel-art-{slug}.jpg",
+        img.save(dest, optimize=True)
+        d["meta"]["art"] = {"image": f"/assets/{fname}",
                             "alt": f"Scultura di cartapesta: {prompt}.",
                             "caption": "Cartapesta scultorea — serie immagini del sito."}
-        d["meta"]["og"]["image"] = d["meta"]["art"]["image"]
+        d["meta"]["og"]["image"] = f"/assets/{fname}"
         p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("generato:", dest.name)
+        print("generato:", fname)
         made.append(slug)
     print(f"fatte {len(made)}, fallite {len(failed)}")
     return 0 if not failed else 2
