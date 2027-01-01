@@ -12,7 +12,7 @@
     "keyword": "cosa leggere nel traffico del competit",
     "og": {
       "type": "article",
-      "image": "/assets/panel-scritti.jpg",
+      "image": "/assets/panel-cosa-leggere-nel-traffico-del-competit.png",
       "image_alt": "Cosa leggere nel traffico del competitor"
     },
     "robots": "index, follow",
@@ -26,6 +26,11 @@
       "code": "M12",
       "total": 4,
       "author": "Carlo Gandolfo"
+    },
+    "art": {
+      "image": "/assets/panel-cosa-leggere-nel-traffico-del-competit.png",
+      "alt": "Scultura di cartapesta: a paper lens held over two overlapping paper wave trails.",
+      "caption": "Cartapesta scultorea — serie immagini del sito."
     }
   },
   "blocks": [

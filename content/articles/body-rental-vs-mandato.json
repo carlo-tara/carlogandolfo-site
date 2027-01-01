@@ -12,7 +12,7 @@
     "keyword": "body rental versus mandato",
     "og": {
       "type": "article",
-      "image": "/assets/panel-scritti.jpg",
+      "image": "/assets/panel-body-rental-versus-mandato.png",
       "image_alt": "Body rental versus mandato"
     },
     "robots": "index, follow",
@@ -26,6 +26,11 @@
       "code": "A17",
       "total": 3,
       "author": "Carlo Gandolfo"
+    },
+    "art": {
+      "image": "/assets/panel-body-rental-versus-mandato.png",
+      "alt": "Scultura di cartapesta: a loose paper glove lying flat beside a paper hand holding a small seed.",
+      "caption": "Cartapesta scultorea — serie immagini del sito."
     }
   },
   "blocks": [

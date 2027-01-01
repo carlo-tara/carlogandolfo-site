@@ -12,7 +12,7 @@
     "keyword": "la direzione c ogni mattina vince lurg",
     "og": {
       "type": "article",
-      "image": "/assets/panel-scritti.jpg",
+      "image": "/assets/panel-direzione-c-ogni-mattina-vince-lurg.png",
       "image_alt": "La direzione c'è, ogni mattina vince l'urgenza"
     },
     "robots": "index, follow",
@@ -26,6 +26,11 @@
       "code": "E5",
       "total": 4,
       "author": "Carlo Gandolfo"
+    },
+    "art": {
+      "image": "/assets/panel-direzione-c-ogni-mattina-vince-lurg.png",
+      "alt": "Scultura di cartapesta: a paper arrow drifting off a straight ruled line toward scattered fragments.",
+      "caption": "Cartapesta scultorea — serie immagini del sito."
     }
   },
   "blocks": [

@@ -12,7 +12,7 @@
     "keyword": "trend in crescita non  domanda oggi",
     "og": {
       "type": "article",
-      "image": "/assets/panel-scritti.jpg",
+      "image": "/assets/panel-trend-crescita-domanda-oggi.png",
       "image_alt": "Trend in crescita non è domanda oggi"
     },
     "robots": "index, follow",
@@ -26,6 +26,11 @@
       "code": "D14",
       "total": 3,
       "author": "Carlo Gandolfo"
+    },
+    "art": {
+      "image": "/assets/panel-trend-crescita-domanda-oggi.png",
+      "alt": "Scultura di cartapesta: an upward paper arrow rising above an empty paper plate below it.",
+      "caption": "Cartapesta scultorea — serie immagini del sito."
     }
   },
   "blocks": [

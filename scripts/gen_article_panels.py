@@ -1,4 +1,4 @@
-"""Genera i pannelli cartapesta delle pagine articolo via hal_system2 (harness-image).
+"""Genera i pannelli cartapesta delle pagine articolo via hal_system2 (use case image-gen).
 
 Nome file SEO-driven allineato a hal_seo: il suffisso e' la keyword focale
 dichiarata (meta.keyword, la stessa validata da meta_check) slugificata;
@@ -15,11 +15,15 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
+import urllib.error
+import urllib.request
 from pathlib import Path
 
-# modello immagine: env PANEL_MODEL o --model=<x> (default harness-image)
-MODEL = os.environ.get("PANEL_MODEL", "harness-image")
+# modello immagine: env PANEL_MODEL o --model=<x> (default image-gen = use case
+# lane media allow-listata dal gate; harness-image = OrcaRouter Imagen, se su)
+MODEL = os.environ.get("PANEL_MODEL", "image-gen")
 
 ROOT = Path(__file__).resolve().parents[1]
 GATEWAY_ENV = Path("/var/www/hal_gateway/.env")
@@ -100,22 +104,70 @@ def keyterm_check(text):
         return ""
 
 
+GATEWAY_URL = "http://127.0.0.1:8910"
+
+
 def call_image(prompt, model=None):
-    args = json.dumps({"model": model or MODEL, "prompt": f"{prompt}. {STYLE}", "timeout": 240})
-    r = subprocess.run(["python3", "/var/www/hal_gateway/mcp_registry.py", "call", "hal_system2",
-                        "system2_chat", args, "--purpose",
-                        "pannelli cartapesta pagine articolo (serie immagini sito)"],
-                       capture_output=True, text=True, env=gateway_env(),
-                       cwd="/var/www/hal_gateway", timeout=320)
-    try:
-        data = json.loads(r.stdout or r.stderr)
-    except Exception:
-        return None, (r.stdout or r.stderr)[:200]
-    m = re.search(r'data:image/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', json.dumps(data))
-    if m:
-        return base64.b64decode(m.group(2)), None
-    err = json.dumps(data.get("payload", {}), ensure_ascii=False)[:160] if isinstance(data, dict) else ""
-    return None, f"nessun image_url (payload: {err})"
+    """HTTP diretto al gateway: il tool MCP system2_chat normalizza la risposta
+    e perde l'URL immagine della forma nativa lane; qui serve il payload crudo.
+    qwen-image su lane vuole content a blocchi e nient'altro (body nudo 400)."""
+    full = f"{prompt}. {STYLE}"
+    body = json.dumps({"model": model or MODEL,
+                       "messages": [{"role": "user",
+                                     "content": [{"type": "text", "text": full}]}],
+                       "stream": False}).encode()
+    last = ""
+    for attempt in range(3):
+        req = urllib.request.Request(
+            GATEWAY_URL + "/v1/chat/completions", data=body, method="POST",
+            headers={"Content-Type": "application/json",
+                     "Authorization": "Bearer " + gateway_env().get("SYSTEM2_API_KEY", ""),
+                     "X-HAL-Caller": "carlogandolfo-pannelli",
+                     "X-HAL-Purpose": "pannelli cartapesta pagine articolo (serie immagini sito)"})
+        try:
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                payload = json.loads(resp.read().decode())
+        except urllib.error.HTTPError as exc:
+            last = f"http {exc.code} {exc.read().decode()[:160]}"
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(6)
+                continue
+            return None, last
+        except Exception as exc:
+            last = str(exc)[:160]
+            if attempt < 2:
+                time.sleep(6)
+                continue
+            return None, last
+        # forma OpenAI (harness-image/Imagen): data: URI base64 nel payload
+        m = re.search(r'data:image/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', json.dumps(payload))
+        if m:
+            return base64.b64decode(m.group(2)), None
+        # forma nativa lane (qwen-image): output.choices[].message.content[] -> URL OSS
+        root = payload.get("output") if isinstance(payload.get("output"), dict) else payload
+        urls = []
+        for ch in (root or {}).get("choices", []) if isinstance(root, dict) else []:
+            parts = (ch.get("message") or {}).get("content") or []
+            if isinstance(parts, dict):
+                parts = [parts]
+            for part in parts if isinstance(parts, list) else []:
+                if isinstance(part, dict):
+                    u = part.get("image") or (part.get("image_url") or {}).get("url") or ""
+                    if isinstance(u, str) and u.startswith("http"):
+                        urls.append(u)
+        for u in urls:
+            try:
+                with urllib.request.urlopen(u, timeout=120) as resp:
+                    raw = resp.read()
+                if len(raw) > 1024:
+                    return raw, None
+                last = "risposta vuota"
+            except Exception as exc:
+                last = str(exc)[:120]
+        last = last or (json.dumps(payload, ensure_ascii=False)[:160] if isinstance(payload, dict) else "payload vuoto")
+        if attempt < 2:
+            time.sleep(4)
+    return None, f"nessuna immagine ({last})"
 
 
 def main(argv):

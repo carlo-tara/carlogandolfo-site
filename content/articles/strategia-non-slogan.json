@@ -9,7 +9,7 @@
     "description": "Un piano che elenca 40 punti non è una strategia: 3 segnali per riconoscerlo, e un caso reale di semplificazione con +60% di fatturato.",
     "og": {
       "type": "article",
-      "image": "/assets/panel-scritti.jpg",
+      "image": "/assets/panel-strategia.png",
       "image_alt": ""
     },
     "robots": "index, follow",
@@ -25,7 +25,12 @@
       "total": 4
     },
     "author": "Carlo Gandolfo",
-    "keyword": "strategia"
+    "keyword": "strategia",
+    "art": {
+      "image": "/assets/panel-strategia.png",
+      "alt": "Scultura di cartapesta: a printed slogan sheet crumpled into a tight ball beside a flat sheet with raised ruled lines.",
+      "caption": "Cartapesta scultorea — serie immagini del sito."
+    }
   },
   "blocks": [
     {

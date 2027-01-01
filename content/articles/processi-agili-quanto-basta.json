@@ -12,7 +12,7 @@
     "keyword": "processi agili quanto basta",
     "og": {
       "type": "article",
-      "image": "/assets/panel-scritti.jpg",
+      "image": "/assets/panel-processi-agili-basta.png",
       "image_alt": "Processi agili 'quanto basta'"
     },
     "robots": "index, follow",
@@ -26,6 +26,11 @@
       "code": "E8",
       "total": 4,
       "author": "Carlo Gandolfo"
+    },
+    "art": {
+      "image": "/assets/panel-processi-agili-basta.png",
+      "alt": "Scultura di cartapesta: a paper balance scale with heavy stones on one side and light folded sheets on the other.",
+      "caption": "Cartapesta scultorea — serie immagini del sito."
     }
   },
   "blocks": [
