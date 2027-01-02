@@ -65,3 +65,10 @@
 - Ancora di stato: HEAD af4dffd pushato; skill **1.3.2 → 1.4.0** (minor: guardia journal_mode in gate + allineamento doc).
 - /document: verifica coerenza — README §Deploy e tabella Platform API (menzione guardia journal, frase troncata sistemata); SKILL.md §Deploy già allineato; CHANGELOG 1.4.0 inserita in cima (ordine newest-first).
 - /commit: allow-list CHANGELOG, SKILL, README, agent-progress; push + verifica Railway.
+
+## Sessione 2027-01-02 (7) — /learn ! Zed vs ruff e sandbox pubblica
+
+- session_id: 2027-01-02-learn-zed-lab
+- Ancora di stato: HEAD 8ccfce3 pushato; skill **1.4.0 → 1.4.1** (patch).
+- consolidamento: §Metodo += «diagnostica Zed ≠ ruff (diagnostics + importlib)» e «_lab/
+  sandbox personale in repo pubblico»; registro hub SL-0102-11/12; ToDo += dev-deps (P3).

@@ -4,6 +4,14 @@ Tutte le modifiche rilevanti a **harness-carlogandolfo-it** sono documentate in 
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e versionamento semantico [SemVer](https://semver.org/lang/it/).
 
+## [1.4.1] - 2027-01-02
+
+### Aggiunto (/learn !)
+- §Metodo += due regole: «diagnostica Zed ≠ ruff» (gate e diagnostics vanno controllati
+  entrambi; import runtime-opzionali via `importlib.import_module`) e «_lab/ sandbox
+  personale in repo pubblico» (ispezione prima di tracciare una cartella nuova).
+- Registro hub: SL-0102-11/12; ToDo: riga dev-deps (Pillow, P3).
+
 ## [1.4.0] - 2027-01-02
 
 ### Allineato (/document)

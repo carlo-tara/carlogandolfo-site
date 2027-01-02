@@ -35,3 +35,13 @@
   con patch gia' scritta nel target, evidenze SL datate, issue separata per gli
   script e «procedura per chi riceve» (version bump + changelog + `/sync !`).
   Appreso da: preparazione brief 2027-01-02. [learn:safe]
+
+
+- **Diagnostica Zed ≠ ruff (SL-0102-11)** stato:canone sev:P2 [harness][zed] — il
+  language server vede `Optional` e import non risolvibili che ruff ignora: su richiesta
+  «errori» controllare gate E diagnostics sui file; import runtime-opzionali →
+  `importlib.import_module`. Appreso da: fix script 2027-01-02 (8ccfce3). [learn:safe]
+- **Repo pubblico: ispezione prima del tracking (SL-0102-12)** stato:canone sev:P2
+  [harness][git] — prima di tracciare una cartella nuova verificare visibilita remota,
+  dimensione e tipi: 20 MB di foto personali con EXIF sono rimasti fuori dal git
+  (.gitignore mirato). Appreso da: commit _lab 2027-01-02 (dc4e68c). [learn:safe]

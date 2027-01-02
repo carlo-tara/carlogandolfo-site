@@ -1,7 +1,7 @@
 ---
 name: harness-carlogandolfo-it
 extends: a-harness
-version: 1.4.0
+version: 1.4.1
 extends-version: 1.12.6
 description: >-
   Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack
@@ -105,6 +105,14 @@ solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
 - La promozione si consegna come brief versionato nel consumer
   (`docs/hal-promotion-brief.md`: patch pronta nel target, evidenze SL, issue separata
   per gli script, procedura per chi riceve) — mai come patch a caldo fuori sede.
+- «Errori» in Zed non equivale a gate rosso: il language server segnala `Optional`
+  (`spec is None`, `.group(0)` senza guardia) e import non risolvibili che ruff
+  ignora — su richiesta di fix controllare ENTRAMBI (gate + strumento diagnostics).
+  Per pacchetti risolti solo a runtime (`sys.path`) o dipendenze opzionali usare
+  `importlib.import_module` (try/except e installazione nel .venv non liberano il LS).
+- `_lab/` è sandbox personale in repo **pubblico**: foto (`_lab/photo/`, EXIF) e
+  screenshot (`_lab/shots/`) restano esclusi dal git; prima di tracciare una cartella
+  nuova verificare visibilità remota, dimensione e tipi di contenuto.
 
 ## Deleghe (catalogo nel fence)
 
