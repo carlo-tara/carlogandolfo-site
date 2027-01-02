@@ -4,21 +4,13 @@ Tutte le modifiche rilevanti a **harness-carlogandolfo-it** sono documentate in 
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e versionamento semantico [SemVer](https://semver.org/lang/it/).
 
-## [1.0.0] - 2027-01-02
-
-### Aggiunto
-
-- Skill L2 `harness-carlogandolfo-it` (extends `a-harness` 1.12.6): delta harness per il
-  sito dinamico del subrepo autonomo carlogandolfo.it.
-- `Makefile` Platform API alla radice: build/test-unit = `scripts/build.py` con gate
-  hal_seo; lint/types con GUARD; check-secrets base; pre-commit/ready-for-review; serve.
-- `docs/glossary.md` (linguaggio onnicomprensivo) e `docs/product/state/agent-progress.md`.
-- Fence `hal-contract` in `AGENTS.md` installato da `hal-contract.py` (canonico
-  a-agentzero 1.24.1, tpl 4) — catalogo L1 e regole di ingaggio ereditate nel repo.
-
-### Documentato (debito preesistente, non introdotto dal bootstrap)
-
-- `make lint` rossa: 25 segnalazioni ruff su `app/`+`scripts/` (14 fixabili con `--fix`).
+## [1.3.0] - 2027-01-02
+### Added
+- Sezione «Invarianti di deploy»: DB read-only in journal DELETE, gunicorn
+  `--no-control-socket`, verifica solo su dominio di servizio (il custom non risolve
+  dal sandbox), smoke test con env `PORT`, tooling che non indicizza `dist/`.
+- `ToDo.md` (verifica dominio custom, purge legacy, consumers.list HAL) e
+  `docs/product/session-learnings.md` (changelog pattern appresi, rito `/learn !`).
 
 ## [1.2.0] - 2027-01-02
 
@@ -61,3 +53,19 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e ver
 - `Makefile`: `serve` → `dist/app/server.py`; lint/types su `scripts dist/app`.
 - `.gitignore`: rimosso l'ignore di `dist/` e `site.db` (ora versionati); restano
   wal/shm, `.venv`, `node_modules`.
+## [1.0.0] - 2027-01-02
+
+### Aggiunto
+
+- Skill L2 `harness-carlogandolfo-it` (extends `a-harness` 1.12.6): delta harness per il
+  sito dinamico del subrepo autonomo carlogandolfo.it.
+- `Makefile` Platform API alla radice: build/test-unit = `scripts/build.py` con gate
+  hal_seo; lint/types con GUARD; check-secrets base; pre-commit/ready-for-review; serve.
+- `docs/glossary.md` (linguaggio onnicomprensivo) e `docs/product/state/agent-progress.md`.
+- Fence `hal-contract` in `AGENTS.md` installato da `hal-contract.py` (canonico
+  a-agentzero 1.24.1, tpl 4) — catalogo L1 e regole di ingaggio ereditate nel repo.
+
+### Documentato (debito preesistente, non introdotto dal bootstrap)
+
+- `make lint` rossa: 25 segnalazioni ruff su `app/`+`scripts/` (14 fixabili con `--fix`).
+

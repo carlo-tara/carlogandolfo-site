@@ -262,6 +262,16 @@ def write_db(docs, settings):
 
 
 def qa_gate():
+    # Guardia: il DB è un artefatto read-only committato: se è in WAL (write-version
+    # 2 nei byte 18-19 dell'header) SQLite pretende di creare -wal/-shm accanto al
+    # file, che il mount read-only del deploy non consente di creare → 500 in produzione.
+    if DB.exists():
+        hdr = DB.read_bytes()[:20]
+        if len(hdr) >= 20 and int.from_bytes(hdr[18:20], "big") == 2:
+            print(
+                "[gate] CRITICO: dist/site.db è in journal_mode=WAL: rerun del build."
+            )
+            return False
     if not Path(HAL_SEO).exists():
         print("[gate] hal_seo non disponibile: QA saltato (WARN)")
         return True

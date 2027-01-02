@@ -1,7 +1,7 @@
 ---
 name: harness-carlogandolfo-it
 extends: a-harness
-version: 1.2.0
+version: 1.3.0
 extends-version: 1.12.6
 description: >-
   Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack
@@ -71,6 +71,25 @@ solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
 - **Mai**: modificare il canonico `/var/www/hal_gateway` (guardia contratto HAL);
   editare i tratti tra i fence `hal-contract` in `AGENTS.md` (rigenerarli con
   `python3 /var/www/hal_gateway/agents/scripts/hal-contract.py [--apply] /var/www/carlogandolfo/carlogandolfo_it`).
+
+## Invarianti di deploy (imparate in sessione, 2027-01-02)
+
+- `dist/site.db` è un artefatto **read-only committato**: il DB deve restare in journal
+  mode DELETE (default). Mai rimettere `PRAGMA journal_mode=WAL` in `build.py`: SQLite
+  in WAL richiede write accesso a `-wal/-shm`, negato sul mount read-only di Railway
+  → `OperationalError: attempt to write a readonly database` → 500 su ogni pagina.
+- `dist/Dockerfile`: gunicorn va lanciato con `--no-control-socket` (default crea
+  `.gunicorn/` nella cwd non scrivibile → crash master). Contesto di build = `dist/`.
+- Verifica post-deploy: usare il dominio di servizio `carlogandolfo-site-production-*.up.railway.app`
+  (nome con hash, vedi `railway domain`). Da questo sandbox `carlogandolfo.it` non risolve
+  (DNS assente, curl exit 6): **000 ≠ sito giù**; il dominio custom passa da Cloudflare e
+  va verificato da rete con DNS.
+- Smoke test locale: il server legge l'env `PORT` (default 8090), non flag `--port`;
+  liberare/riusare la porta prima di rilanciare (server paralleli falsano i 404).
+- Tooling: `dist/` è esclusa dall'indicizzazione file (global `file_scan_exclusions`) →
+  `read_file`/`edit_file`/`write_file` non la vedono; edit di file in `dist/` solo via
+  `python3` in terminal. Anche l'output del terminal tronca file con glifi Unicode:
+  verificare con `wc -c`/byte, non fidarsi di `cat`.
 
 ## Deleghe (catalogo nel fence)
 

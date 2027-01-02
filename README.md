@@ -46,8 +46,12 @@ site.db        ──dist/app/server.py (Flask/gunicorn)──▶ HTML (template
 - **Railway**: `railway.json` e `Dockerfile` vivono in `dist/` — imposta la **Root
   Directory del servizio = `dist`** (dashboard Railway, Settings → Build).
   Dockerfile single-stage: l'immagine non builda, serve il `dist/` committato
-  (runtime non-root, bind su `$PORT`), healthcheck `/healthz`. Rigenera
-  `dist/` con `make build` prima di ogni push.
+  (runtime non-root, bind su `$PORT`, `--no-control-socket`), healthcheck
+  `/healthz`. Rigenera `dist/` con `make build` prima di ogni push.
+- **DB committato read-only**: `dist/site.db` nasce in journal mode `DELETE`
+  (mai WAL: su mount Railway read-only il WAL è illeggibile → 500). Il gate
+  `make test-unit` blocca rigressioni WAL e verificato solo sul dominio di
+  servizio Railway (il dominio custom passa da Cloudflare).
 - **Cloudflare** davanti (o qualunque CDN): DNS proxy + SSL Full(strict) +
   Cache Rules "rispetta i Cache-Control dell'origin"; la cache vive negli
   header, non nella dashboard CDN. `?ref=` è client-side (app.js) quindi
