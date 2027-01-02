@@ -1,7 +1,8 @@
 """carlogandolfo.it — renderer dinamico (Flask + SQLite read-only).
 
 Struttura (templates) separata dal contenuto (site.db, generato da
-scripts/build.py da content/). Connessione SQLite riusata per worker gunicorn.
+scripts/build.py da content/) dentro l'unità di deploy dist/ — tutto ciò che
+viene pubblicato vive lì. Connessione SQLite riusata per worker gunicorn.
 
 Comportamento che era di nginx, ora in app (edge CDN a perdere):
   - /x/index.html e /x.html -> 301 -> /x/   (strict_slashes copre /x -> /x/)
@@ -16,16 +17,18 @@ from pathlib import Path
 from flask import (Flask, abort, redirect, render_template, request,
                    send_from_directory, url_for)
 
+# Il server vive in dist/app/, quindi ROOT (=parents[1]) è la radice del sito
+# pubblicato sia in dev sia in Docker (/srv/site): nessun env obbligatorio.
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = os.environ.get("SITE_DB", str(ROOT / "site.db"))
-DIST = os.environ.get("SITE_DIST", str(ROOT / "dist"))
+STATIC = os.environ.get("SITE_STATIC", str(ROOT / "static"))
 CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "carlogandolfo.it")
 MONTHS = {1: "gennaio", 2: "febbraio", 3: "marzo", 4: "aprile", 5: "maggio",
           6: "giugno", 7: "luglio", 8: "agosto", 9: "settembre", 10: "ottobre",
           11: "novembre", 12: "dicembre"}
 
 app = Flask(__name__, template_folder=str(ROOT / "app" / "templates"),
-             static_folder=DIST, static_url_path="/static")
+             static_folder=STATIC, static_url_path="/static")
 
 _db = None
 _cache = {}
@@ -58,7 +61,7 @@ def inject_asset():
     """Manifest dei nomi content-hash: asset('styles.css') -> URL versionato."""
     mp = _cache.get("manifest")
     if mp is None:
-        f = Path(DIST) / "manifest.json"
+        f = Path(STATIC) / "manifest.json"
         mp = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         _cache["manifest"] = mp
 

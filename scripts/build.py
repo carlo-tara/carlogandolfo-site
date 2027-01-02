@@ -2,8 +2,8 @@
 
 Fonti:  content/settings.global.json, content/pages/*.json, content/articles/*.json,
         content/_ld/<slug>.json (JSON-LD pre-esistente), assets/.
-Output: site.db (letto da app/server.py), dist/ (asset content-hashati + manifest),
-        sitemap.xml, llms.txt.
+Output: dist/{site.db, static/ (asset content-hashati + manifest), sitemap.xml,
+        llms.txt} — dist/ è l'unità di deploy commitata.
 Gate:   hal_seo (se importabile) su OGNI pagina published renderizzata via
         test_client: meta<90 o geo/schema != pass => build FAIL. Stub => WARN.
 Deterministico: stesso input => stesso db/dist.
@@ -19,8 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
-DIST = ROOT / "dist"
-DB = ROOT / "site.db"
+SITE = ROOT / "dist"  # deploy unit: fonti + output, tutta commitata
+STATIC = SITE / "static"  # output generato, spazzato a ogni build
+DB = SITE / "site.db"
 HAL_SEO = "/var/www/hal_seo"
 
 SCHEMA = """
@@ -56,40 +57,42 @@ def minify_css(css):
 
 
 def build_assets():
-    """Hash asset -> dist/, rewrite url() nel css, manifest. Ritorna mappa
+    """Hash asset -> dist/static/, rewrite url() nel css, manifest. Ritorna mappa
     '/assets/<rel>' -> '/static/<hashed>' per il rewriting dei contenuti."""
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    (DIST / "fonts").mkdir(parents=True)
+    if STATIC.exists():
+        shutil.rmtree(STATIC)
+    (STATIC / "fonts").mkdir(parents=True)
     manifest, rewrite = {}, {}
 
-    for f in sorted((ROOT / "assets" / "fonts").glob("*.woff2")):
+    for f in sorted((SITE / "assets" / "fonts").glob("*.woff2")):
         h = sha8(f)
         name = f"{f.stem}.{h}.woff2"
-        shutil.copy2(f, DIST / "fonts" / name)
+        shutil.copy2(f, STATIC / "fonts" / name)
         rewrite[f"/assets/fonts/{f.name}"] = f"/static/fonts/{name}"
 
-    css = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
-    for f in sorted((ROOT / "assets" / "fonts").glob("*.woff2")):
+    css = (SITE / "assets" / "styles.css").read_text(encoding="utf-8")
+    for f in sorted((SITE / "assets" / "fonts").glob("*.woff2")):
         css = css.replace(f"fonts/{f.name}", f"fonts/{f.stem}.{sha8(f)}.woff2")
     css_min = minify_css(css)
     css_hash = hashlib.sha256(css_min.encode()).hexdigest()[:10]
-    (DIST / f"styles.{css_hash}.css").write_text(css_min, encoding="utf-8")
+    (STATIC / f"styles.{css_hash}.css").write_text(css_min, encoding="utf-8")
     manifest["styles.css"] = f"styles.{css_hash}.css"
 
-    appjs = (ROOT / "assets" / "app.js").read_bytes()
+    appjs = (SITE / "assets" / "app.js").read_bytes()
     js_hash = hashlib.sha256(appjs).hexdigest()[:10]
-    (DIST / f"app.{js_hash}.js").write_bytes(appjs)
+    (STATIC / f"app.{js_hash}.js").write_bytes(appjs)
     manifest["app.js"] = f"app.{js_hash}.js"
 
-    for f in sorted((ROOT / "assets").glob("*.jpg")):
+    for f in sorted((SITE / "assets").glob("*.jpg")):
         h = sha8(f)
         name = f"{f.stem}.{h}.jpg"
-        shutil.copy2(f, DIST / name)
+        shutil.copy2(f, STATIC / name)
         manifest[f"/assets/{f.name}"] = name
         rewrite[f"/assets/{f.name}"] = f"/static/{name}"
 
-    (DIST / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    (STATIC / "manifest.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
     return manifest, rewrite
 
 
@@ -115,8 +118,16 @@ def gen_ld_article(doc, settings):
         "headline": doc["meta"]["title"].split(" | ")[0],
         "description": doc["meta"]["description"],
         "inLanguage": "it-IT",
-        "author": {"@type": "Person", "name": person["name"], "jobTitle": person["jobTitle"]},
-        "publisher": {"@type": "Organization", "name": site["name"], "url": site["url"]},
+        "author": {
+            "@type": "Person",
+            "name": person["name"],
+            "jobTitle": person["jobTitle"],
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": site["name"],
+            "url": site["url"],
+        },
         "datePublished": doc.get("published_at"),
         "dateModified": doc.get("updated_at"),
         "image": site["url"] + og.get("image", site.get("og_image", "")),
@@ -155,7 +166,11 @@ def validate(docs, settings):
         if d["kind"] == "article" and not d.get("published_at"):
             errs.append(f"{d['slug']}: article senza published_at")
         for href in re.findall(r'href="(/[^"#]*)"', json.dumps(d.get("blocks", []))):
-            if href.rstrip("/") and href.strip("/") not in slugs and not href.startswith("/static"):
+            if (
+                href.rstrip("/")
+                and href.strip("/") not in slugs
+                and not href.startswith("/static")
+            ):
                 warns.append(f"{d['slug']}: link interno orfano {href}")
     return errs, warns
 
@@ -163,23 +178,34 @@ def validate(docs, settings):
 def gen_sitemap(docs, settings):
     urls = [d for d in docs if d["status"] == "published" and (not d.get("stub"))]
     base = settings["site"]["url"]
-    out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">']
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://sitemaps.org/schemas/sitemap/0.9">',
+    ]
     for d in urls:
         loc = base + ("/" if d["kind"] == "home" else f"/{d['slug']}/")
         lm = d.get("updated_at") or d.get("published_at") or date.today().isoformat()
         out.append(f"  <url><loc>{loc}</loc><lastmod>{lm}</lastmod></url>")
     out.append("</urlset>\n")
-    (ROOT / "sitemap.xml").write_text("\n".join(out), encoding="utf-8")
+    (SITE / "sitemap.xml").write_text("\n".join(out), encoding="utf-8")
 
 
 def gen_llms(docs, settings):
     site, person = settings["site"], settings["person"]
-    lines = [f"# {person['name']} — {site['tagline']}", "",
-             f"{person['name']}, {person['jobTitle']}: strategia verificata sul campo per PMI e scale-up, Milano e da remoto.", "",
-             "## Pagine", ""]
+    lines = [
+        f"# {person['name']} — {site['tagline']}",
+        "",
+        f"{person['name']}, {person['jobTitle']}: strategia verificata sul campo per PMI e scale-up, Milano e da remoto.",
+        "",
+        "## Pagine",
+        "",
+    ]
     for d in docs:
-        if d["status"] != "published" or d["kind"] in ("article", "listing") or d.get("stub"):
+        if (
+            d["status"] != "published"
+            or d["kind"] in ("article", "listing")
+            or d.get("stub")
+        ):
             continue
         url = site["url"] + ("/" if d["kind"] == "home" else f"/{d['slug']}/")
         title = d["meta"]["title"].split(" | ")[0]
@@ -190,7 +216,7 @@ def gen_llms(docs, settings):
         for d in arts:
             url = site["url"] + f"/{d['slug']}/"
             lines.append(f"- [{d['meta']['title'].split(' | ')[0]}]({url})")
-    (ROOT / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (SITE / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_db(docs, settings):
@@ -198,22 +224,37 @@ def write_db(docs, settings):
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA)
     con.execute("PRAGMA journal_mode=WAL")
-    con.execute("INSERT INTO settings(key,data) VALUES('global',?)",
-                (json.dumps(settings, ensure_ascii=False),))
+    con.execute(
+        "INSERT INTO settings(key,data) VALUES('global',?)",
+        (json.dumps(settings, ensure_ascii=False),),
+    )
     for i, d in enumerate(docs):
         ld_file = CONTENT / d["meta"].get("schema", "_ld/none")
-        ld = json.loads(ld_file.read_text(encoding="utf-8")) if ld_file.exists() else None
+        ld = (
+            json.loads(ld_file.read_text(encoding="utf-8"))
+            if ld_file.exists()
+            else None
+        )
         if ld is None and d["kind"] == "article":
             ld = gen_ld_article(d, settings)
         pub = d.get("published_at") or date.today().isoformat()
         con.execute(
             """INSERT INTO docs(kind,slug,status,sort,stub,body_class,published_at,updated_at,blocks,meta,ld)
                VALUES(?,?,?,?,?,?,?,?,?,?,?)""",
-            (d["kind"], d["slug"], d["status"], d.get("sort"), 1 if d.get("stub") else 0,
-             d.get("body_class", ""), pub, d.get("updated_at") or pub,
-             json.dumps(d["blocks"], ensure_ascii=False),
-             json.dumps(d["meta"], ensure_ascii=False),
-             json.dumps(ld, ensure_ascii=False) if ld else None))
+            (
+                d["kind"],
+                d["slug"],
+                d["status"],
+                d.get("sort"),
+                1 if d.get("stub") else 0,
+                d.get("body_class", ""),
+                pub,
+                d.get("updated_at") or pub,
+                json.dumps(d["blocks"], ensure_ascii=False),
+                json.dumps(d["meta"], ensure_ascii=False),
+                json.dumps(ld, ensure_ascii=False) if ld else None,
+            ),
+        )
     con.commit()
     con.close()
 
@@ -223,18 +264,27 @@ def qa_gate():
         print("[gate] hal_seo non disponibile: QA saltato (WARN)")
         return True
     import importlib.util
-    spec = importlib.util.spec_from_file_location("site_server", ROOT / "app" / "server.py")
+
+    spec = importlib.util.spec_from_file_location(
+        "site_server",
+        SITE / "app" / "server.py",
+    )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["site_server"] = mod
     spec.loader.exec_module(mod)
     site_app = mod.app
     if HAL_SEO not in sys.path:
         sys.path.insert(0, HAL_SEO)
-    from app import server as seo  # hal_seo dispatcher (dopo: niente collisione gia' caricato)
+    from app import (
+        server as seo,
+    )  # hal_seo dispatcher (dopo: niente collisione gia' caricato)
+
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
-    rows = con.execute("SELECT slug,stub,meta FROM docs WHERE status='published'").fetchall()
-    robots = (ROOT / "robots.txt").read_text()
-    llms = (ROOT / "llms.txt").read_text()
+    rows = con.execute(
+        "SELECT slug,stub,meta FROM docs WHERE status='published'"
+    ).fetchall()
+    robots = (SITE / "robots.txt").read_text()
+    llms = (SITE / "llms.txt").read_text()
     client = site_app.test_client()
     site_url = mod.settings()["site"]["url"]
     ok = True
@@ -242,25 +292,53 @@ def qa_gate():
         path = "/" if slug == "" else f"/{slug}/"
         r = client.get(path)
         html = r.get_data(as_text=True)
-        body = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S))
+        body = re.sub(
+            r"<[^>]+>",
+            " ",
+            re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S),
+        )
         meta = json.loads(meta_json)
-        mc = seo._TOOLS["meta_check"]({"title": meta["title"], "description": meta["description"],
-                                       "keyword": meta.get("keyword", ""), "html": html,
-                                       "body": body, "canonical": site_url + path,
-                                       "sitemap": str(ROOT / "sitemap.xml")})
-        gc = seo._TOOLS["geo_check"]({"html": html, "robots_txt": robots, "llms_txt": llms})
+        mc = seo._TOOLS["meta_check"](
+            {
+                "title": meta["title"],
+                "description": meta["description"],
+                "keyword": meta.get("keyword", ""),
+                "html": html,
+                "body": body,
+                "canonical": site_url + path,
+                "sitemap": str(SITE / "sitemap.xml"),
+            }
+        )
+        gc = seo._TOOLS["geo_check"](
+            {"html": html, "robots_txt": robots, "llms_txt": llms}
+        )
         sc = seo._TOOLS["schema_check"]({"html": html})
-        tag = "WARN" if stub else ("FAIL" if (mc["score"] < 90 or gc.get("verdict") == "fail"
-                                              or sc.get("verdict") == "fail") else "ok")
+        tag = (
+            "WARN"
+            if stub
+            else (
+                "FAIL"
+                if (
+                    mc["score"] < 90
+                    or gc.get("verdict") == "fail"
+                    or sc.get("verdict") == "fail"
+                )
+                else "ok"
+            )
+        )
         if tag == "FAIL":
             ok = False
-        print(f"[gate] {tag:4s} {path:35s} meta={mc['score']} geo={gc.get('verdict')} schema={sc.get('verdict')}")
+        print(
+            f"[gate] {tag:4s} {path:35s} meta={mc['score']} geo={gc.get('verdict')} schema={sc.get('verdict')}"
+        )
     con.close()
     return ok
 
 
 def main():
-    settings = json.loads((CONTENT / "settings.global.json").read_text(encoding="utf-8"))
+    settings = json.loads(
+        (CONTENT / "settings.global.json").read_text(encoding="utf-8")
+    )
     docs = load_docs()
     manifest, rewrite = build_assets()
     docs = [apply_rewrites(d, rewrite) for d in docs]
@@ -275,7 +353,9 @@ def main():
     write_db(docs, settings)
     gen_sitemap(docs, settings)
     gen_llms(docs, settings)
-    print(f"[build] {len(docs)} doc -> site.db; {len(manifest)} asset -> dist/")
+    print(
+        f"[build] {len(docs)} doc -> dist/site.db; {len(manifest)} asset -> dist/static/"
+    )
     passed = qa_gate()
     if not passed:
         print("[build] QA gate FALLITO")

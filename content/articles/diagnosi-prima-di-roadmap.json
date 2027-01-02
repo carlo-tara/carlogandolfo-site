@@ -39,14 +39,7 @@
       "id": null,
       "aria": "art-title",
       "container": "wrap",
-      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia non è uno slogan</span><h1 id=\"art-title\">Diagnosi prima della roadmap <span class=\"splash\">Come scegliere le cose giuste da fare</span></h1><p class=\"m3-supp\">La diagnosi prima della roadmap: priorità vere, non elenchi infiniti, per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Prima osserva, poi aggiungi strumenti: la diagnosi precede la roadmap.</div>"
-    },
-    {
-      "cls": null,
-      "id": null,
-      "aria": "giro-diagnosi-prima-di-roadmap",
-      "container": "wrap",
-      "inner": "<h2 id=\"giro-diagnosi-prima-di-roadmap\">Il giro corto</h2><p>La diagnosi viene prima della roadmap: senza un punto di partenza onesto (cassa, clienti, colli di bottiglia) ogni priorità è un'ipotesi travestita da piano. Prima si misura, poi si sceglie.</p><p>In pratica: un giorno di shadowing sul processo reale vale più di una settimana di ipotesi in sala riunioni.</p>"
+      "inner": "<span class=\"art-kicker sans\">Scritti · Strategia non è uno slogan</span><h1 id=\"art-title\">Diagnosi prima della roadmap <span class=\"splash\">Come scegliere le cose giuste da fare</span></h1><p class=\"m3-supp\">La diagnosi prima della roadmap: priorità vere, non elenchi infiniti, per selezionare, assumersi rischi e rendere visibili i risultati ogni settimana.</p><p class=\"art-meta sans\"><span>Carlo Gandolfo</span><span>·</span><span>{data_pub}</span><span>·</span><span>lettura: 2 min</span></p><div class=\"answer\">Prima osserva, poi aggiungi strumenti: la diagnosi precede la roadmap.</div><h2 id=\"giro-diagnosi-prima-di-roadmap\">Prima i fatti, poi le scelte</h2><p>Prima della roadmap serve un punto di partenza onesto: quanta cassa, quali clienti, dove si blocca il lavoro. Senza quella fotografia, ogni priorità resta un'ipotesi travestita da piano. Un giorno di shadowing sul processo reale vale più di una settimana di ipotesi in sala riunioni.</p>"
     }
   ]
 }

@@ -1,0 +1,89 @@
+---
+name: harness-carlogandolfo-it
+extends: a-harness
+version: 1.1.0
+extends-version: 1.12.6
+description: >-
+  Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack
+  content/JSON → build.py → site.db + dist/ + gate hal_seo, Flask/gunicorn):
+  Platform API Makefile alla radice, N/A documentati (test-int/e2e, parity),
+  progress docs/product/state/agent-progress.md, glossario docs/glossary.md.
+  Usare quando: lavoro ingegneristico su questo repo (build, gate, commit,
+  deploy, debito di lint) o quando serve la catena L0→L1→L2 del sito.
+  Invocabile come skill L2 di harness di progetto.
+---
+
+# harness-carlogandolfo-it — L2
+
+Eredita da `a-harness` (L1 → L0 `a-agentzero`) procedure, gate e rituali; qui vivono
+solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
+
+## Progetto
+
+| Campo           | Valore                                                                                                                                                                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repo            | `/var/www/carlogandolfo/carlogandolfo_it` — repo git autonomo; hub brand: `/var/www/carlogandolfo` (consumer HAL, suo L2: `.agents/harness-carlogandolfo`)                                                                                                 |
+| Stack           | `content/*.json` → `scripts/build.py` → `dist/{site.db, static/, sitemap.xml, llms.txt}`; serving: Flask (`dist/app/server.py`, gunicorn), deploy Docker single-stage + Railway (Root Directory = `dist`), CDN Cloudflare                                  |
+| Fonte contenuti | `content/` (pagine, articoli, `_ld/`, `settings.global.json`).                                                                                                                                                                                             |
+| Deploy unit     | `dist/` committata: fonti (`app/`, `assets/`, `robots.txt`) + riferimenti docker (`Dockerfile`, `railway.json`, `requirements.txt`) + artefatti di build (`site.db`, `static/`, `sitemap.xml`, `llms.txt`) — gli artefatti si rigenerano solo con la build |
+| Profilo         | minimal (nessun test framework: il gate è la build)                                                                                                                                                                                                        |
+
+## Percorsi locali
+
+| Percorso                                   | Uso                                                  |
+| ------------------------------------------ | ---------------------------------------------------- |
+| `Makefile`                                 | Platform API — unico punto di invocazione dei gate   |
+| `docs/glossary.md`                         | linguaggio onnicomprensivo del progetto              |
+| `docs/product/state/agent-progress.md`     | progress di sessione (formato L1 `session-progress`) |
+| `.agents/skills/harness-carlogandolfo-it/` | questa L2 (SKILL + CHANGELOG)                        |
+
+## Platform API (target → comando reale)
+
+| Target                     | Comando                                    | Nota                                                                                                                                                                                                                                                     |
+| -------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `make build` / `test-unit` | `scripts/build.py`                         | valida meta (keyword/og/blocchi), rigenera gli artefatti dentro `dist/` (DB, asset content-hashati in `static/`, sitemap, llms), esegue il **gate hal_seo** (meta_check/geo_check/schema_check via test_client): FAIL se una pagina pubblicata non passa |
+| `make lint` / `types`      | ruff (PATH utente) / pyright con **GUARD** | lint esegue ed è oggi **rossa** per 25 segnalazioni di stile pregresse su `app/`+`scripts/` (14 auto-fixabili con `--fix`; debito preesistente, non introdotto dal bootstrap); pyright assente → SKIP                                                    |
+| `make check-secrets`       | scan base dei versionati                   | `.env`, `.pem`, chiavi private nel contenuto                                                                                                                                                                                                             |
+| `make pre-commit`          | `check-secrets` + `test-unit`              | gate di commit: la build verde è il prerequisito                                                                                                                                                                                                         |
+| `make ready-for-review`    | `check-standards` + target test            | include i N/A dichiarati (echo SKIP, non silenzio)                                                                                                                                                                                                       |
+| `make serve`               | `dist/app/server.py`                       | dev, `PORT ?= 8080`                                                                                                                                                                                                                                      |
+
+## N/A documentati
+
+- `test-int`: nessuna suite separata — la copertura server-side la fa il gate hal_seo
+  dentro `build.py` (Flask test_client). Aggiungere suite solo se compare logica di
+  route non banale (oggi: redirect canonici, cache header, 404).
+- `test-e2e`: nessun browser; la verifica end-to-end è il ciclo Railway documentato in
+  `README §Deploy` (healthcheck `/healthz`).
+- Parità con le pagine legacy: baseline `diff = 0` su 5/7 pagine (2 diverse by-design,
+  liste generate da DB) — documentato in `README`, non è un target make; le cartelle
+  legacy si eliminano dopo il deploy verificato.
+
+## Politica di autonomia
+
+- **Auto** (con gate verde): edit di `content/**`, `dist/app/**`, `scripts/`, esecuzione di
+  `make build/test-unit/lint`, aggiornamento di `docs/product/state/agent-progress.md`.
+- **Chiedere prima**: toccare i riferimenti docker in `dist/` (`Dockerfile`,
+  `railway.json`, `requirements.txt`); push a Railway o trigger di deploy; modifiche a
+  `settings.global.json` (identità/nav/footer); eliminazione delle cartelle legacy in
+  radice; edit a mano degli artefatti generati in `dist/` (`static/`, `site.db`,
+  `sitemap.xml`, `llms.txt`).
+- **Mai**: modificare il canonico `/var/www/hal_gateway` (guardia contratto HAL);
+  editare i tratti tra i fence `hal-contract` in `AGENTS.md` (rigenerarli con
+  `python3 /var/www/hal_gateway/agents/scripts/hal-contract.py [--apply] /var/www/carlogandolfo/carlogandolfo_it`).
+
+## Deleghe (catalogo nel fence)
+
+Lavoro di dominio → skill L1 dal catalogo in `AGENTS.md`, on-demand:
+
+- contenuti/meta/geo → **a-seozoom**; tono e copy → le skill hub `copywriter-carlogandolfo`
+  e `carlogandolfo-uiux` (risiedono nel repo hub, non qui); discovery/PRD → **a-product**;
+  knowledge/docs → **a-knowledge**.
+
+## Verifica
+
+```bash
+make test-unit                    # build + gate hal_seo (il vero QA del sito)
+make -n ready-for-review          # ispezione gate senza esecuzione
+python3 /var/www/hal_gateway/agents/scripts/hal-contract.py /var/www/carlogandolfo/carlogandolfo_it  # fence: nessun drift
+```

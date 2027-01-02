@@ -1,8 +1,6 @@
 node_modules/
 .DS_Store
-site.db
-site.db-wal
-site.db-shm
-
-dist/
+# dist/ è l'unità di deploy committata (site.db + static + Docker refs): non si ignora più
 .venv/
+*.db-wal
+*.db-shm

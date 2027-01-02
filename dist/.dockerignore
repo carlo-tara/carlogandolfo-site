@@ -1,0 +1,4 @@
+# Il contesto è dist/: questi file di config non finiscono nell'immagine.
+Dockerfile
+.dockerignore
+railway.json

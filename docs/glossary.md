@@ -1,0 +1,16 @@
+# Glossario — carlogandolfo.it (sito)
+
+Linguaggio onnicomprensivo del repo. I termini qui hanno un solo significato.
+
+| Termine                   | Significato                                                                                                                                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **content/**              | Fonte unica del contenuto: JSON strutturato (pagine, articoli, blocchi, `settings.global.json`, dati strutturati in `content/_ld/`). Ogni modifica al sito parte da qui.                                                            |
+| **build**                 | `scripts/build.py`: valida i meta, rigenera gli artefatti nella deploy unit `dist/` (`site.db`, `static/`, `sitemap.xml`, `llms.txt`), content-ha e gli asset e chiude con il gate hal_seo.                                         |
+| **deploy unit (`dist/`)** | Cartella committata con tutto ciò che viene pubblicato: fonti `app/` e `assets/`, `robots.txt`, riferimenti docker e artefatti di build. Il contesto del `docker build` è `dist/`; in immagine corrisponde a `/srv/site`.           |
+| **site.db**               | Database SQLite rigenerato dalla build dentro `dist/`; servito in sola lettura da `dist/app/server.py`. Artefatto: mai modificarlo a mano.                                                                                          |
+| **gate hal_seo**          | Controllo qualità incorporato nella build: `meta_check`, `geo_check`, `schema_check` eseguiti con il Flask test_client; una pagina pubblicata che non passa fa fallire la build.                                                    |
+| **Platform API**          | Il `Makefile` alla radice: unico punto di invocazione dei gate (build, test-unit, pre-commit, ready-for-review…).                                                                                                                   |
+| **hub / subrepo**         | Hub = `/var/www/carlogandolfo` (consumer HAL, repo git autonomo); questo repo (`carlogandolfo_it`) è un subrepo autonomo gitignorato dall'hub, con la propria L2.                                                                   |
+| **legacy**                | Pagine statiche pre-rifacimento ancora presenti in radice ma fuori dall'unità di deploy; il server reindirizza i vecchi URL in forma canonica. Da eliminare dopo deploy verificato (baseline parità: diff 0 su 5/7 pagine, README). |
+| **settings.global.json**  | File JSON di `content/` con identità, nav e footer: cambia l'identità del sito → modifica gated (chiedere prima).                                                                                                                   |
+| **Railway / Cloudflare**  | Deploy (Docker su Railway, healthcheck `/healthz`) e CDN davanti al sito; fuori dal gate locale, verifica manuale post-deploy.                                                                                                      |
