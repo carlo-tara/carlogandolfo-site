@@ -7,3 +7,7 @@ node_modules/
 
 # Pila di byte Python: rigenerata da build.py; non è contenuto di deploy
 __pycache__/
+
+# Media personali e screenshot derivati: restano locali (repo pubblico)
+_lab/photo/
+_lab/shots/
