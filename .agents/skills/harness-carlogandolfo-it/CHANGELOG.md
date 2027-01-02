@@ -4,9 +4,22 @@ Tutte le modifiche rilevanti a **harness-carlogandolfo-it** sono documentate in 
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e versionamento semantico [SemVer](https://semver.org/lang/it/).
 
+## [1.4.0] - 2027-01-02
+
+### Allineato (/document)
+
+- README §Deploy: riparate due frasi troncate a metà (riga «blocca regessioni WAL e…» e
+  «verificato solo su…»); chiarito che la verifica è sul dominio Railway perché
+  `carlogandolfo.it` è dietro Cloudflare e la DNS del sandbox non risolve.
+- README tabella Platform API: la riga `make build`/`test-unit` cita ora anche la guardia
+  `journal_mode` del gate.
+- SKILL.md §Piattaforma: riga `make build`/`test-unit` allineata (valida meta, rigenera
+  artefatti, verifica `site.db` in DELETE).
+
 ## [1.3.2] - 2027-01-02
 
 ### Aggiunto
+
 - §Metodo: due regole da `/learn !` post-valutazione promozioni — grep del reference di
   destinazione prima di proporre una promozione L0/L1 (le regole gia' canone si marcano
   rinforzo/2ª evidenza), e consegna della promozione come brief versionato
@@ -15,12 +28,15 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e ver
 ## [1.3.1] - 2027-01-02
 
 ### Aggiunto
+
 - §«Metodo (anti round-trip)» in SKILL.md (da `/learn !` post-riflessione lag): fallback
   alla seconda occorrenza dello stesso errore, integrità verificata per conte (byte/hash),
   ancora di stato aggiornata in `agent-progress.md`. Registro hub: SL-0102-08.
 
 ## [1.3.0] - 2027-01-02
+
 ### Added
+
 - Sezione «Invarianti di deploy»: DB read-only in journal DELETE, gunicorn
   `--no-control-socket`, verifica solo su dominio di servizio (il custom non risolve
   dal sandbox), smoke test con env `PORT`, tooling che non indicizza `dist/`.
@@ -68,6 +84,7 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e ver
 - `Makefile`: `serve` → `dist/app/server.py`; lint/types su `scripts dist/app`.
 - `.gitignore`: rimosso l'ignore di `dist/` e `site.db` (ora versionati); restano
   wal/shm, `.venv`, `node_modules`.
+
 ## [1.0.0] - 2027-01-02
 
 ### Aggiunto
@@ -83,4 +100,3 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e ver
 ### Documentato (debito preesistente, non introdotto dal bootstrap)
 
 - `make lint` rossa: 25 segnalazioni ruff su `app/`+`scripts/` (14 fixabili con `--fix`).
-

@@ -50,8 +50,8 @@ site.db        ──dist/app/server.py (Flask/gunicorn)──▶ HTML (template
   `/healthz`. Rigenera `dist/` con `make build` prima di ogni push.
 - **DB committato read-only**: `dist/site.db` nasce in journal mode `DELETE`
   (mai WAL: su mount Railway read-only il WAL è illeggibile → 500). Il gate
-  `make test-unit` blocca rigressioni WAL e verificato solo sul dominio di
-  servizio Railway (il dominio custom passa da Cloudflare).
+  `make test-unit` blocca rigressioni WAL. La verifica end-to-end va fatta sul
+  dominio di servizio Railway (il dominio custom passa da Cloudflare).
 - **Cloudflare** davanti (o qualunque CDN): DNS proxy + SSL Full(strict) +
   Cache Rules "rispetta i Cache-Control dell'origin"; la cache vive negli
   header, non nella dashboard CDN. `?ref=` è client-side (app.js) quindi

@@ -1,7 +1,7 @@
 ---
 name: harness-carlogandolfo-it
 extends: a-harness
-version: 1.3.2
+version: 1.4.0
 extends-version: 1.12.6
 description: >-
   Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack
@@ -39,14 +39,14 @@ solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
 
 ## Platform API (target → comando reale)
 
-| Target                     | Comando                                    | Nota                                                                                                                                                                                                                                                     |
-| -------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `make build` / `test-unit` | `scripts/build.py`                         | valida meta (keyword/og/blocchi), rigenera gli artefatti dentro `dist/` (DB, asset content-hashati in `static/`, sitemap, llms), esegue il **gate hal_seo** (meta_check/geo_check/schema_check via test_client): FAIL se una pagina pubblicata non passa |
-| `make lint` / `types`      | ruff (PATH utente) / pyright con **GUARD** | lint esegue ed è oggi **rossa** per 25 segnalazioni di stile pregresse su `app/`+`scripts/` (14 auto-fixabili con `--fix`; debito preesistente, non introdotto dal bootstrap); pyright assente → SKIP                                                    |
-| `make check-secrets`       | scan base dei versionati                   | `.env`, `.pem`, chiavi private nel contenuto                                                                                                                                                                                                             |
-| `make pre-commit`          | `check-secrets` + `test-unit`              | gate di commit: la build verde è il prerequisito                                                                                                                                                                                                         |
-| `make ready-for-review`    | `check-standards` + target test            | include i N/A dichiarati (echo SKIP, non silenzio)                                                                                                                                                                                                       |
-| `make serve`               | `dist/app/server.py`                       | dev, `PORT ?= 8080`                                                                                                                                                                                                                                      |
+| Target                     | Comando                                    | Nota                                                                                                                                                                                                                                                                                                         |
+| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `make build` / `test-unit` | `scripts/build.py`                         | valida meta (keyword/og/blocchi), rigenera gli artefatti dentro `dist/` (DB, asset content-hashati in `static/`, sitemap, llms), verifica il journal di `site.db` (DELETE, mai WAL), esegue il **gate hal_seo** (meta_check/geo_check/schema_check via test_client): FAIL se una pagina pubblicata non passa |
+| `make lint` / `types`      | ruff (PATH utente) / pyright con **GUARD** | lint esegue ed è oggi **rossa** per 25 segnalazioni di stile pregresse su `app/`+`scripts/` (14 auto-fixabili con `--fix`; debito preesistente, non introdotto dal bootstrap); pyright assente → SKIP                                                                                                        |
+| `make check-secrets`       | scan base dei versionati                   | `.env`, `.pem`, chiavi private nel contenuto                                                                                                                                                                                                                                                                 |
+| `make pre-commit`          | `check-secrets` + `test-unit`              | gate di commit: la build verde è il prerequisito                                                                                                                                                                                                                                                             |
+| `make ready-for-review`    | `check-standards` + target test            | include i N/A dichiarati (echo SKIP, non silenzio)                                                                                                                                                                                                                                                           |
+| `make serve`               | `dist/app/server.py`                       | dev, `PORT ?= 8080`                                                                                                                                                                                                                                                                                          |
 
 ## N/A documentati
 

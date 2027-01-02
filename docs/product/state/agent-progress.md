@@ -20,11 +20,11 @@
 
 - session_id: 2027-01-02-dist-unita-deploy
 
-| ts               | phase     | event    | detail | make_exit |
-| ---------------- | --------- | -------- | ------ | --------- |
-| 2027-01-02T01:00 | dist      | accepted | Spostato l'intero sito pubblicabile in `dist/` (git mv: app, assets, robots, sitemap, llms, Dockerfile, railway.json, requirements); build scrive `site.db`/`static/` in dist | — |
-| 2027-01-02T01:10 | dist      | done     | Dockerfile single-stage (contesto dist, `.dockerignore`); build.py/server.py/Makefile/README/glossario/L2 aggiornati; `.gitignore` senza più dist/site.db | — |
-| 2027-01-02T01:20 | ready     | gate     | `make build` PASS + gate hal_seo; smoke Flask :8731 (healthz/robots/sitemap/llms/home/css 200, redirect 301); `docker build dist` ok; smoke container :8732 ok; nota: porta 8123 occupata da processo esterno | 0 |
+| ts               | phase | event    | detail                                                                                                                                                                                                        | make_exit |
+| ---------------- | ----- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 2027-01-02T01:00 | dist  | accepted | Spostato l'intero sito pubblicabile in `dist/` (git mv: app, assets, robots, sitemap, llms, Dockerfile, railway.json, requirements); build scrive `site.db`/`static/` in dist                                 | —         |
+| 2027-01-02T01:10 | dist  | done     | Dockerfile single-stage (contesto dist, `.dockerignore`); build.py/server.py/Makefile/README/glossario/L2 aggiornati; `.gitignore` senza più dist/site.db                                                     | —         |
+| 2027-01-02T01:20 | ready | gate     | `make build` PASS + gate hal_seo; smoke Flask :8731 (healthz/robots/sitemap/llms/home/css 200, redirect 301); `docker build dist` ok; smoke container :8732 ok; nota: porta 8123 occupata da processo esterno | 0         |
 
 ## Sessione 2027-01-02 (3) — debito lint + .dockerignore root
 
@@ -32,6 +32,7 @@
 - rm `git rm .dockerignore` (root, inerte dopo la mossa in dist/); `make lint` 25→0: autofix ruff (I001, alias re.S/re.I, RUF100, SIM905) + fix semantici (Path.read_text al posto di open(), eccezioni ristrette werkzeug/OSError/URLError/ValueError, subprocess check=False + guard isinstance, set letterale, `seo_audit.py` legge robots/llms da `dist/` — era rotto dopo il refactoring); smoke :8741/:8742 redirect/404 invariati; build QA gate PASS.
 
 ## Fix down live (2027-01-02)
+
 - Sintomo: `carlogandolfo-site.railway.app` → `/healthz` 200 ma `/` 500
   `sqlite3.OperationalError: attempt to write a readonly database`; nei log
   docker locali anche `Permission denied: /srv/site/.gunicorn`.
@@ -57,3 +58,10 @@
 - session_id: 2027-01-02-learn-promozioni
 - Ancora di stato: skill **1.3.2** (non committata, come le modifiche 1.3.1 + ToDo + brief); registro hub: SL-0102-01..10; osservazioni rigenerate.
 - consolidamento: §Metodo += «grep prima di proporre promozione» e «promozione = brief versionato»; brief `docs/hal-promotion-brief.md` referenziato in ToDo `promo-l0l1`.
+
+## Sessione 2027-01-02 (6) — /version minor + /document + /commit
+
+- session_id: 2027-01-02-version-document-commit
+- Ancora di stato: HEAD af4dffd pushato; skill **1.3.2 → 1.4.0** (minor: guardia journal_mode in gate + allineamento doc).
+- /document: verifica coerenza — README §Deploy e tabella Platform API (menzione guardia journal, frase troncata sistemata); SKILL.md §Deploy già allineato; CHANGELOG 1.4.0 inserita in cima (ordine newest-first).
+- /commit: allow-list CHANGELOG, SKILL, README, agent-progress; push + verifica Railway.
