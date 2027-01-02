@@ -4,6 +4,21 @@ Tutte le modifiche rilevanti a **harness-carlogandolfo-it** sono documentate in 
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e versionamento semantico [SemVer](https://semver.org/lang/it/).
 
+## [1.3.2] - 2027-01-02
+
+### Aggiunto
+- §Metodo: due regole da `/learn !` post-valutazione promozioni — grep del reference di
+  destinazione prima di proporre una promozione L0/L1 (le regole gia' canone si marcano
+  rinforzo/2ª evidenza), e consegna della promozione come brief versionato
+  (`docs/hal-promotion-brief.md`). Registro hub: SL-0102-09/10.
+
+## [1.3.1] - 2027-01-02
+
+### Aggiunto
+- §«Metodo (anti round-trip)» in SKILL.md (da `/learn !` post-riflessione lag): fallback
+  alla seconda occorrenza dello stesso errore, integrità verificata per conte (byte/hash),
+  ancora di stato aggiornata in `agent-progress.md`. Registro hub: SL-0102-08.
+
 ## [1.3.0] - 2027-01-02
 ### Added
 - Sezione «Invarianti di deploy»: DB read-only in journal DELETE, gunicorn

@@ -1,7 +1,7 @@
 ---
 name: harness-carlogandolfo-it
 extends: a-harness
-version: 1.3.0
+version: 1.3.2
 extends-version: 1.12.6
 description: >-
   Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack
@@ -90,6 +90,21 @@ solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
   `read_file`/`edit_file`/`write_file` non la vedono; edit di file in `dist/` solo via
   `python3` in terminal. Anche l'output del terminal tronca file con glifi Unicode:
   verificare con `wc -c`/byte, non fidarsi di `cat`.
+
+## Metodo (anti round-trip)
+
+- Alla seconda occorrenza dello stesso errore: fermare il retry, leggere usage/help del
+  tool, passare al fallback documentato (es. `dist/` bloccata dai file-tool → python
+  one-shot via terminal; Laya → solo CLI con path esatto e opzioni senza virgole).
+- Integrità file verificata per conte (`wc -c`, `grep -c`, hash), mai per anteprima:
+  l'output del terminal a volte mostra solo l'ultima riga e i file «corrotti» erano integri.
+- Dopo ogni mutazione rilevante aggiornare l'ancora di stato (HEAD, versione skill)
+  in `docs/product/state/agent-progress.md`, così i turni lunghi non ri-derivano lo stato.
+- Prima di proporre una promozione L0/L1: grep dei termini chiave nel reference di
+  destinazione (le regole «già canone» vanno marcate rinforzo/2ª evidenza, non riproposte).
+- La promozione si consegna come brief versionato nel consumer
+  (`docs/hal-promotion-brief.md`: patch pronta nel target, evidenze SL, issue separata
+  per gli script, procedura per chi riceve) — mai come patch a caldo fuori sede.
 
 ## Deleghe (catalogo nel fence)
 

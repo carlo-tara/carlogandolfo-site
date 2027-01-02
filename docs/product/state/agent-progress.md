@@ -44,3 +44,16 @@
 - Igiene: `dist/app/__pycache__` de-tracciata + pattern `__pycache__/` in
   `.gitignore` (si rigenera a ogni build, sporca lo stato git); rimosso
   `.dockerignore` alla radice (la build usa `dist/.dockerignore`).
+
+## Sessione 2027-01-02 (4) — /learn ! post-riflessione lag
+
+- session_id: 2027-01-02-learn-metodo
+- Ancora di stato: HEAD 67ed713 (pushato); skill harness-carlogandolfo-it **1.3.1**.
+- consolidamento: §«Metodo (anti round-trip)» in SKILL.md; SL-0102-08 in registro hub e log locale; CHANGELOG 1.3.1.
+- osservazioni rigenerate con learn_consolidate.py (hub product/).
+
+## Sessione 2027-01-02 (5) — /learn ! promozioni L0/L1
+
+- session_id: 2027-01-02-learn-promozioni
+- Ancora di stato: skill **1.3.2** (non committata, come le modifiche 1.3.1 + ToDo + brief); registro hub: SL-0102-01..10; osservazioni rigenerate.
+- consolidamento: §Metodo += «grep prima di proporre promozione» e «promozione = brief versionato»; brief `docs/hal-promotion-brief.md` referenziato in ToDo `promo-l0l1`.
