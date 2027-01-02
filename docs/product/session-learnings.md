@@ -45,3 +45,13 @@
   [harness][git] — prima di tracciare una cartella nuova verificare visibilita remota,
   dimensione e tipi: 20 MB di foto personali con EXIF sono rimasti fuori dal git
   (.gitignore mirato). Appreso da: commit _lab 2027-01-02 (dc4e68c). [learn:safe]
+
+
+- **Laya: stdout ≠ verdetto salvato (SL-0102-13)** stato:canone sev:P3 [laya] — con
+  secondo pass ensemble la CLI echeggia il verdetto del primo; l'oracolo e'
+  `laya_calls.response_json` (`$.selected`). Voto inatteso → query di riscontro,
+  non ipotesi. Appreso da: /commit push 2027-01-02. [learn:safe]
+- **Push: uscita pulita ≠ atterraggio (SL-0102-14)** stato:canone sev:P3 [harness][git] —
+  ls-remote unico oracolo post-push; su ramo condiviso la sessione parallela puo'
+  riscrivere HEAD locale (retry = ri-commit); fetch/push mai nello stesso batch.
+  Appreso da: commit hub a760b6a 2027-01-02. [learn:safe]

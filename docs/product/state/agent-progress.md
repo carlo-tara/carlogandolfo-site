@@ -72,3 +72,10 @@
 - Ancora di stato: HEAD 8ccfce3 pushato; skill **1.4.0 → 1.4.1** (patch).
 - consolidamento: §Metodo += «diagnostica Zed ≠ ruff (diagnostics + importlib)» e «_lab/
   sandbox personale in repo pubblico»; registro hub SL-0102-11/12; ToDo += dev-deps (P3).
+
+## Sessione 2027-01-02 (8) — /learn ! Laya-oracolo e push verificato
+
+- session_id: 2027-01-02-learn-oracolo-push
+- Ancora di stato: HEAD 1d20a9f pushato; hub a760b6a; skill **1.4.1 → 1.4.2**.
+- consolidamento: SL-0102-13 (stdout Laya ≠ verdetto nel DB) e SL-0102-14
+  (push pulito ≠ atterraggio, retry = ri-commit); due bullet in §Metodo. Allineamento L1: extends-version → 1.13.2 (catena verde), §Invarianti deduplicate a puntatore, ToDo promo-l0l1 al residuo (DNS/000 + fix agent-commit.sh).

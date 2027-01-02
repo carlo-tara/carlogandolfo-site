@@ -4,6 +4,20 @@ Tutte le modifiche rilevanti a **harness-carlogandolfo-it** sono documentate in 
 
 Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e versionamento semantico [SemVer](https://semver.org/lang/it/).
 
+## [1.4.2] - 2027-01-02
+
+### Aggiunto (/learn !)
+- §Metodo += due regole da errori reali del turno /commit push: verdetto Laya
+  in disaccordo col voto si risolve sull'oracolo `laya_calls.response_json`
+  (stdout = primo pass, DB = secondo), e push su repo condiviso va verificato
+  con ls-remote con retry = ri-commit perche' una sessione parallela puo'
+  riscrivere il ramo locale (fetch/push mai nello stesso batch).
+- Registro hub: SL-0102-13/14.
+- Allineamento L1: extends-version 1.12.6 → 1.13.2 (a-harness ha assorbito la
+  promozione §Container & artefatti runtime dal brief); §Invarianti deduplicate a
+  puntatore (delta only); ToDo promo-l0l1 ridotta al residuo misurato.
+
+
 ## [1.4.1] - 2027-01-02
 
 ### Aggiunto (/learn !)

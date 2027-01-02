@@ -1,8 +1,8 @@
 ---
 name: harness-carlogandolfo-it
 extends: a-harness
-version: 1.4.1
-extends-version: 1.12.6
+version: 1.4.2
+extends-version: 1.13.2
 description: >-
   Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack
   content/JSON → build.py → site.db + dist/ + gate hal_seo, Flask/gunicorn):
@@ -74,22 +74,19 @@ solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
 
 ## Invarianti di deploy (imparate in sessione, 2027-01-02)
 
-- `dist/site.db` è un artefatto **read-only committato**: il DB deve restare in journal
-  mode DELETE (default). Mai rimettere `PRAGMA journal_mode=WAL` in `build.py`: SQLite
-  in WAL richiede write accesso a `-wal/-shm`, negato sul mount read-only di Railway
-  → `OperationalError: attempt to write a readonly database` → 500 su ogni pagina.
-- `dist/Dockerfile`: gunicorn va lanciato con `--no-control-socket` (default crea
-  `.gunicorn/` nella cwd non scrivibile → crash master). Contesto di build = `dist/`.
+- La famiglia db-read-only (journal DELETE + guardia header nel gate), gunicorn
+  `--no-control-socket` e smoke start+test+kill/`ss -ltnp` sono **canone L1**:
+  `a-harness` §Container & artefatti runtime (SL-0102-01/02/03). Qui restano le
+  specificita' del sito:
 - Verifica post-deploy: usare il dominio di servizio `carlogandolfo-site-production-*.up.railway.app`
   (nome con hash, vedi `railway domain`). Da questo sandbox `carlogandolfo.it` non risolve
   (DNS assente, curl exit 6): **000 ≠ sito giù**; il dominio custom passa da Cloudflare e
   va verificato da rete con DNS.
 - Smoke test locale: il server legge l'env `PORT` (default 8090), non flag `--port`;
   liberare/riusare la porta prima di rilanciare (server paralleli falsano i 404).
-- Tooling: `dist/` è esclusa dall'indicizzazione file (global `file_scan_exclusions`) →
-  `read_file`/`edit_file`/`write_file` non la vedono; edit di file in `dist/` solo via
-  `python3` in terminal. Anche l'output del terminal tronca file con glifi Unicode:
-  verificare con `wc -c`/byte, non fidarsi di `cat`.
+- Tooling: canone L0 (tool-pitfalls §file_scan_exclusions e §output a frammenti/troncamento
+  multibyte) — in pratica: `dist/` si modifica solo via terminal/python, e l'integrita'
+  dei file si verifica per conte, non per anteprima.
 
 ## Metodo (anti round-trip)
 
@@ -114,6 +111,12 @@ solo i **delta di progetto**. Catena di caricamento all'avvio: L0 → L1 → L2.
   screenshot (`_lab/shots/`) restano esclusi dal git; prima di tracciare una cartella
   nuova verificare visibilità remota, dimensione e tipi di contenuto.
 
+- Verdetto Laya che non torna col voto: con STRATEGY_C a due pass la stdout puo'
+  echeggiare il primo verdetto mentre il DB conserva il secondo — oracolo su
+  `laya_calls.response_json` (`$.selected`) prima di dubitare del voto.
+- Push su repo condiviso: uscita pulita senza rifiuto non prova l'atterraggio
+  (`ls-remote` e' l'oracolo); se il ramo locale e' stato riscritto in parallelo il
+  retry e' ri-commit+ri-push; fetch e push dello stesso repo mai nello stesso batch.
 ## Deleghe (catalogo nel fence)
 
 Lavoro di dominio → skill L1 dal catalogo in `AGENTS.md`, on-demand:
