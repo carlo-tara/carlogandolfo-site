@@ -20,9 +20,33 @@ Formato basato su [Keep a Changelog](https://keepachangelog.com/it/1.0.0/) e ver
 
 - `make lint` rossa: 25 segnalazioni ruff su `app/`+`scripts/` (14 fixabili con `--fix`).
 
+## [1.2.0] - 2027-01-02
+
+### Fixed
+
+- **Produzione 500**: `site.db` versionato era in modalità WAL (il build impostava
+  `PRAGMA journal_mode=WAL`); aperto in sola lettura sul filesystem di Railway (che è
+  read-only) restituiva `attempt to write a readonly database`. Ora `build.py` lascia il
+  journal predefinito **DELETE** e fa un `PRAGMA wal_checkpoint` esplicito su DB WAL preesistenti.
+- **Gunicorn**: `--no-control-socket` in `dist/Dockerfile` (otherwise `Permission denied:
+'/srv/site/.gunicorn'` in the container).
+- **Lint**: `make lint` → 0 errors (fixed `subprocess.run(check=False)`, narrowed exceptions,
+  real `os`/`Path` imports in `seo_audit.py`/`extract_content.py`, removed unused/contradictory
+  noqa, f-strings without placeholders).
+- Repo: removed redundant root `.dockerignore` (the build context is `dist/`); `__pycache__`
+  everywhere is ignored.
+
+### Documented
+
+- `dist/railway.json`: comment — `startCommand`/`runtime` are ignored when
+  `builder=DOCKERFILE`: il comando sta solo nel Dockerfile, nessun doppione nella dashboard
+  di Railway.
+- Aligned README/SKILL/glossary with lint GREEN and the new build structure.
+
 ## [1.1.0] - 2027-01-02
 
 ### Cambiato
+
 - `dist/` diventa l'**unità di deploy committata**: fonti spostate dentro con `git mv`
   (`app/`, `assets/`, `robots.txt`, `Dockerfile`, `railway.json`, `requirements.txt`,
   `sitemap.xml`, `llms.txt`) più gli artefatti di build (`site.db`, `static/`).

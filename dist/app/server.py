@@ -14,8 +14,17 @@ import os
 import sqlite3
 from pathlib import Path
 
-from flask import (Flask, abort, redirect, render_template, request,
-                   send_from_directory, url_for)
+from flask import (
+    Flask,
+    abort,
+    redirect,
+    render_template,
+    request,
+    send_from_directory,
+    url_for,
+)
+from werkzeug.exceptions import HTTPException
+from werkzeug.routing import BuildError
 
 # Il server vive in dist/app/, quindi ROOT (=parents[1]) è la radice del sito
 # pubblicato sia in dev sia in Docker (/srv/site): nessun env obbligatorio.
@@ -218,14 +227,15 @@ def canonicalize():
     if host.startswith("www."):
         return redirect(f"https://{host[4:]}{p}", code=301)
     if not p.endswith("/") and p != "/":
+        bound = app.url_map.bind("x")
         try:
-            app.url_map.bind("x").match(p)          # rotta esistente senza slash: ok cosi'
-        except Exception:
+            bound.match(p)              # rotta esistente senza slash: ok cosi'
+        except (BuildError, HTTPException):
             try:
-                app.url_map.bind("x").match(p + "/")  # altrimenti 301 alla forma canonica
-                return redirect(p + "/", code=301)
-            except Exception:
-                pass
+                bound.match(p + "/")    # altrimenti 301 alla forma canonica
+            except (BuildError, HTTPException):
+                return None             # percorso sconosciuto: 404 ordinaria
+            return redirect(p + "/", code=301)
 
 
 @app.after_request

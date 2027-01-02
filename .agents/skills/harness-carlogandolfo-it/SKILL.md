@@ -1,7 +1,7 @@
 ---
 name: harness-carlogandolfo-it
 extends: a-harness
-version: 1.1.0
+version: 1.2.0
 extends-version: 1.12.6
 description: >-
   Delta harness per il sito dinamico carlogandolfo.it (subrepo autonomo, stack

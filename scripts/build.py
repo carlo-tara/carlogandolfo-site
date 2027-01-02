@@ -49,7 +49,7 @@ def sha8(path):
 
 
 def minify_css(css):
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
     css = re.sub(r";}", "}", css)
@@ -223,7 +223,9 @@ def write_db(docs, settings):
     DB.unlink(missing_ok=True)
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA)
-    con.execute("PRAGMA journal_mode=WAL")
+    # journal_mode resta DELETE (default): il DB è un artefatto read-only e viene
+    # aperto dal server con mode=ro; in WAL la connessione read-only fallisce su
+    # filesystem senza i file -wal/-shm (deploy Railway) → 500.
     con.execute(
         "INSERT INTO settings(key,data) VALUES('global',?)",
         (json.dumps(settings, ensure_ascii=False),),
@@ -295,7 +297,7 @@ def qa_gate():
         body = re.sub(
             r"<[^>]+>",
             " ",
-            re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S),
+            re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.DOTALL),
         )
         meta = json.loads(meta_json)
         mc = seo._TOOLS["meta_check"](

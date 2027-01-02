@@ -27,10 +27,12 @@ MODEL = os.environ.get("PANEL_MODEL", "image-gen")
 
 ROOT = Path(__file__).resolve().parents[1]
 GATEWAY_ENV = Path("/var/www/hal_gateway/.env")
-STYLE = ("Sculptural papier-mâché still life, matte paper-pulp texture, torn paper edges, "
-         "raised embossed hand-lines, warm sand-toned background, soft natural daylight from "
-         "the left, muted earth palette with sage green and soft aqua accents, minimal "
-         "museum-shelf composition, vertical 3:4 framing, no text, no letters, no watermark.")
+STYLE = (
+    "Sculptural papier-mâché still life, matte paper-pulp texture, torn paper edges, "
+    "raised embossed hand-lines, warm sand-toned background, soft natural daylight from "
+    "the left, muted earth palette with sage green and soft aqua accents, minimal "
+    "museum-shelf composition, vertical 3:4 framing, no text, no letters, no watermark."
+)
 SUBJECTS = {
     "strategia-non-slogan": "a printed slogan sheet crumpled into a tight ball beside a flat sheet with raised ruled lines",
     "diagnosi-prima-di-roadmap": "a paper magnifying glass hovering over torn layered paper sheets",
@@ -50,7 +52,44 @@ SUBJECTS = {
     "body-rental-vs-mandato": "a loose paper glove lying flat beside a paper hand holding a small seed",
     "megafono-non-magia": "a paper megaphone amplifying a cracked sheet, thin cracks radiating outward",
 }
-STOP = set("il la le i gli lo un una uno di a ad da in con su per tra fra e o ma che chi come quanto dove non si al alla alle allo dei degli gli le ne".split())
+STOP = {
+    "il",
+    "la",
+    "le",
+    "i",
+    "gli",
+    "lo",
+    "un",
+    "una",
+    "uno",
+    "di",
+    "a",
+    "ad",
+    "da",
+    "in",
+    "con",
+    "su",
+    "per",
+    "tra",
+    "fra",
+    "e",
+    "o",
+    "ma",
+    "che",
+    "chi",
+    "come",
+    "quanto",
+    "dove",
+    "non",
+    "si",
+    "al",
+    "alla",
+    "alle",
+    "allo",
+    "dei",
+    "degli",
+    "ne",
+}
 
 
 def gateway_env():
@@ -83,7 +122,9 @@ def slugify(text, cap=46):
 def seo_filename(meta, article_slug):
     """Nome pannello = keyword focale hal_seo; fallback slug articolo."""
     kw = meta.get("keyword") or ""
-    base = slugify(kw) or slugify(meta.get("title", "").replace(" | Carlo Gandolfo", ""))
+    base = slugify(kw) or slugify(
+        meta.get("title", "").replace(" | Carlo Gandolfo", "")
+    )
     base = base or article_slug
     return f"panel-{base}.png"
 
@@ -92,15 +133,33 @@ def keyterm_check(text):
     """Cross-check hal_seo: restituisce la keyphrase top (o '')."""
     args = json.dumps({"text": text[:1800], "top_n": 1})
     try:
-        r = subprocess.run(["python3", "/var/www/hal_gateway/mcp_registry.py", "call", "hal_seo",
-                            "keyterm_extract", args, "--purpose",
-                            "cross-check keyphrase per nome file pannello articolo"],
-                           capture_output=True, text=True, env=gateway_env(),
-                           cwd="/var/www/hal_gateway", timeout=120)
+        r = subprocess.run(
+            [
+                "python3",
+                "/var/www/hal_gateway/mcp_registry.py",
+                "call",
+                "hal_seo",
+                "keyterm_extract",
+                args,
+                "--purpose",
+                "cross-check keyphrase per nome file pannello articolo",
+            ],
+            capture_output=True,
+            text=True,
+            env=gateway_env(),
+            cwd="/var/www/hal_gateway",
+            timeout=120,
+            check=False,
+        )
         d = json.loads(r.stdout)
-        kps = d.get("payload", d).get("keyphrases", [])
-        return kps[0]["phrase"] if kps else ""
-    except Exception:
+        d = d.get("payload", d)
+        if not isinstance(d, dict):
+            return ""
+        kps = d.get("keyphrases", [])
+        if kps and isinstance(kps[0], dict):
+            return kps[0].get("phrase", "")
+        return ""
+    except (OSError, subprocess.SubprocessError, ValueError):
         return ""
 
 
@@ -112,18 +171,26 @@ def call_image(prompt, model=None):
     e perde l'URL immagine della forma nativa lane; qui serve il payload crudo.
     qwen-image su lane vuole content a blocchi e nient'altro (body nudo 400)."""
     full = f"{prompt}. {STYLE}"
-    body = json.dumps({"model": model or MODEL,
-                       "messages": [{"role": "user",
-                                     "content": [{"type": "text", "text": full}]}],
-                       "stream": False}).encode()
+    body = json.dumps(
+        {
+            "model": model or MODEL,
+            "messages": [{"role": "user", "content": [{"type": "text", "text": full}]}],
+            "stream": False,
+        }
+    ).encode()
     last = ""
     for attempt in range(3):
         req = urllib.request.Request(
-            GATEWAY_URL + "/v1/chat/completions", data=body, method="POST",
-            headers={"Content-Type": "application/json",
-                     "Authorization": "Bearer " + gateway_env().get("SYSTEM2_API_KEY", ""),
-                     "X-HAL-Caller": "carlogandolfo-pannelli",
-                     "X-HAL-Purpose": "pannelli cartapesta pagine articolo (serie immagini sito)"})
+            GATEWAY_URL + "/v1/chat/completions",
+            data=body,
+            method="POST",
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + gateway_env().get("SYSTEM2_API_KEY", ""),
+                "X-HAL-Caller": "carlogandolfo-pannelli",
+                "X-HAL-Purpose": "pannelli cartapesta pagine articolo (serie immagini sito)",
+            },
+        )
         try:
             with urllib.request.urlopen(req, timeout=240) as resp:
                 payload = json.loads(resp.read().decode())
@@ -133,18 +200,25 @@ def call_image(prompt, model=None):
                 time.sleep(6)
                 continue
             return None, last
-        except Exception as exc:
+        except (urllib.error.URLError, OSError, ValueError) as exc:
             last = str(exc)[:160]
             if attempt < 2:
                 time.sleep(6)
                 continue
             return None, last
         # forma OpenAI (harness-image/Imagen): data: URI base64 nel payload
-        m = re.search(r'data:image/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', json.dumps(payload))
+        m = re.search(
+            r"data:image/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)",
+            json.dumps(payload),
+        )
         if m:
             return base64.b64decode(m.group(2)), None
         # forma nativa lane (qwen-image): output.choices[].message.content[] -> URL OSS
-        root = payload.get("output") if isinstance(payload.get("output"), dict) else payload
+        root = (
+            payload.get("output")
+            if isinstance(payload.get("output"), dict)
+            else payload
+        )
         urls = []
         for ch in (root or {}).get("choices", []) if isinstance(root, dict) else []:
             parts = (ch.get("message") or {}).get("content") or []
@@ -152,7 +226,11 @@ def call_image(prompt, model=None):
                 parts = [parts]
             for part in parts if isinstance(parts, list) else []:
                 if isinstance(part, dict):
-                    u = part.get("image") or (part.get("image_url") or {}).get("url") or ""
+                    u = (
+                        part.get("image")
+                        or (part.get("image_url") or {}).get("url")
+                        or ""
+                    )
                     if isinstance(u, str) and u.startswith("http"):
                         urls.append(u)
         for u in urls:
@@ -162,9 +240,13 @@ def call_image(prompt, model=None):
                 if len(raw) > 1024:
                     return raw, None
                 last = "risposta vuota"
-            except Exception as exc:
+            except (urllib.error.URLError, OSError) as exc:
                 last = str(exc)[:120]
-        last = last or (json.dumps(payload, ensure_ascii=False)[:160] if isinstance(payload, dict) else "payload vuoto")
+        last = last or (
+            json.dumps(payload, ensure_ascii=False)[:160]
+            if isinstance(payload, dict)
+            else "payload vuoto"
+        )
         if attempt < 2:
             time.sleep(4)
     return None, f"nessuna immagine ({last})"
@@ -177,6 +259,7 @@ def main(argv):
         if a.startswith("--model="):
             MODEL = a.split("=", 1)[1]
     from PIL import Image
+
     print("modello pannelli:", MODEL)
     made, failed = [], []
     for p in sorted((ROOT / "content/articles").glob("*.json")):
@@ -201,16 +284,24 @@ def main(argv):
         w, h = img.size
         target = 860 / 1179
         if (w / h) > target:
-            nw = int(h * target); x = (w - nw) // 2; img = img.crop((x, 0, x + nw, h))
+            nw = int(h * target)
+            x = (w - nw) // 2
+            img = img.crop((x, 0, x + nw, h))
         else:
-            nh = int(w / target); y = max(0, (h - nh) // 2); img = img.crop((0, y, w, y + nh))
+            nh = int(w / target)
+            y = max(0, (h - nh) // 2)
+            img = img.crop((0, y, w, y + nh))
         img = img.resize((860, 1179), Image.LANCZOS)
         img.save(dest, optimize=True)
-        d["meta"]["art"] = {"image": f"/assets/{fname}",
-                            "alt": f"Scultura di cartapesta: {prompt}.",
-                            "caption": "Cartapesta scultorea — serie immagini del sito."}
+        d["meta"]["art"] = {
+            "image": f"/assets/{fname}",
+            "alt": f"Scultura di cartapesta: {prompt}.",
+            "caption": "Cartapesta scultorea — serie immagini del sito.",
+        }
         d["meta"]["og"]["image"] = f"/assets/{fname}"
-        p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        p.write_text(
+            json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         print("generato:", fname)
         made.append(slug)
     print(f"fatte {len(made)}, fallite {len(failed)}")
