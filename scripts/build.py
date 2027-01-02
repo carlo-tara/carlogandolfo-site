@@ -281,15 +281,17 @@ def qa_gate():
         "site_server",
         SITE / "app" / "server.py",
     )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("QA gate: impossibile caricare dist/app/server.py")
     mod = importlib.util.module_from_spec(spec)
     sys.modules["site_server"] = mod
     spec.loader.exec_module(mod)
     site_app = mod.app
     if HAL_SEO not in sys.path:
         sys.path.insert(0, HAL_SEO)
-    from app import (
-        server as seo,
-    )  # hal_seo dispatcher (dopo: niente collisione gia' caricato)
+    # hal_seo dispatcher: import dinamico perche' il pacchetto 'app' vive in
+    # HAL_SEO, aggiunto a sys.path sopra (non e' risolvibile staticamente)
+    seo = importlib.import_module("app.server")
 
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     rows = con.execute(

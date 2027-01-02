@@ -112,7 +112,10 @@ def main():
         h = (S / rel).read_text(encoding="utf-8")
         body = re.search(r"<body([^>]*)>", h)
         body_cls = (attrs_of(body.group(0))("class") or "") if body else ""
-        main_seg = re.search(r"<main.*?</main>", h, re.DOTALL).group(0)
+        main_m = re.search(r"<main.*?</main>", h, re.DOTALL)
+        if not main_m:
+            raise ValueError(f"{slug}: <main> non trovato in {rel}")
+        main_seg = main_m.group(0)
         blocks = []
         for m in re.finditer(r"<section\b[^>]*>", main_seg):
             end = block_end(main_seg, m.start(), "section")

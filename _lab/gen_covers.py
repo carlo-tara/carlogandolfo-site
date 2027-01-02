@@ -5,6 +5,7 @@ Rastertizzazione attiva via use case image-gen (lane Token Plan media,
 allow-list del gate T1-01,vedi gen_article_panels.py); l'SVG resta la variante
 'modello brandizzato' deterministica e il fallback offline del sito.
 """
+import itertools
 import math
 import pathlib
 import random
@@ -60,7 +61,7 @@ def sheet(x, y, w, h, wob, seed):
     edge(x, y + h, x, y, 7)
     pts.append(pts[0])
     d = f"M {pts[0][0]:.1f},{pts[0][1]:.1f} "
-    for p, c in zip(pts, pts[1:]):
+    for p, c in itertools.pairwise(pts):
         mx, my = (p[0] + c[0]) / 2 + (rnd.random() - 0.5) * wob, (p[1] + c[1]) / 2 + (
             rnd.random() - 0.5
         ) * wob
@@ -170,7 +171,7 @@ def cover_diagnosi():
             )
     # strato superiore che si "alza" come una pagina girata
     s += f'<path d="{sheet(215, 300, 430, 108, 5, 61)}" fill="{SAND_BG}" stroke="{INK}" stroke-width="2.6" transform="rotate(-4 430 354)" filter="url(#rel)"/>'
-    s += f'<path d="M 260,352 Q 350,332 430,348 T 600,340" fill="none" stroke="#7A5B44" stroke-opacity="0.4" stroke-width="2.6" stroke-dasharray="14 9"/>'
+    s += '<path d="M 260,352 Q 350,332 430,348 T 600,340" fill="none" stroke="#7A5B44" stroke-opacity="0.4" stroke-width="2.6" stroke-dasharray="14 9"/>'
     # — lente di carta —
     s += (
         f'<g transform="translate(492 268) rotate(30)">'
@@ -183,7 +184,7 @@ def cover_diagnosi():
         f'<circle cx="430" cy="190" r="132" fill="none" stroke="{AQUA_D}" stroke-width="15"/>'
     )
     s += f'<path d="{blob(432, 186, 128, 128, 0.05, 71)}" fill="none" stroke="{INK}" stroke-opacity="0.35" stroke-width="2"/>'
-    s += f'<path d="M 366,120 Q 412,86 464,104" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="12" stroke-linecap="round"/>'
+    s += '<path d="M 366,120 Q 412,86 464,104" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="12" stroke-linecap="round"/>'
     # "punto critico" rilevato sotto la lente
     s += f'<circle cx="432" cy="196" r="27" fill="#B85C4A" opacity="0.9" stroke="{INK}" stroke-width="2.6" filter="url(#grain)"/>'
     s += f'<path d="M 420,184 L 444,208 M 444,184 L 420,208" stroke="{PAPER_2}" stroke-width="4" stroke-linecap="round"/>'

@@ -1,3 +1,4 @@
+import pathlib
 import re
 
 k1 = "carlogandolfo_it/_lab/approfondimento-strategia-non-slogan.html"
@@ -5,12 +6,12 @@ k2 = "carlogandolfo_it/_lab/approfondimento-diagnosi-prima-di-roadmap.html"
 
 
 def apply(path, reps):
-    s = open(path, encoding="utf-8").read()
+    s = pathlib.Path(path).read_text(encoding="utf-8")
     for a, b in reps:
         if a not in s:
             print("MISS", path, "::", a[:60])
         s = s.replace(a, b)
-    open(path, "w", encoding="utf-8").write(s)
+    pathlib.Path(path).write_text(s, encoding="utf-8")
 
 
 r1 = (
@@ -79,7 +80,9 @@ n2d = (
 apply(k2, [(r2a, n2a), (r2b, n2b), (r2c, n2c), (r2d, n2d)])
 
 for p in (k1, k2):
-    t = re.sub(r"<!--.*?-->", "", open(p, encoding="utf-8").read(), flags=re.S)
+    t = re.sub(
+        r"<!--.*?-->", "", pathlib.Path(p).read_text(encoding="utf-8"), flags=re.DOTALL
+    )
     t = re.sub(r"<[^>]+>", "", t)
     t = re.sub(r"\s+", " ", t).replace("&laquo;", "«").replace("&raquo;", "»").strip()
     print(p.split("/")[-1], "→", len(t), "caratteri visibili")

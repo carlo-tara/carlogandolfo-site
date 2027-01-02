@@ -258,7 +258,17 @@ def main(argv):
     for a in argv:
         if a.startswith("--model="):
             MODEL = a.split("=", 1)[1]
-    from PIL import Image
+    import importlib
+
+    try:
+        # import dinamico: Pillow e' dipendenza opzionale di questo script (non
+        # del sito); il type-checker non la risolve staticamente in tutti gli
+        # ambienti — a runtime il comportamento e' identico a from PIL import Image
+        Image = importlib.import_module("PIL.Image")
+    except ImportError as exc:
+        raise SystemExit(
+            "Pillow non installato nel venv: .venv/bin/pip install Pillow"
+        ) from exc
 
     print("modello pannelli:", MODEL)
     made, failed = [], []

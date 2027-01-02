@@ -5,6 +5,7 @@ Uso: python3 scripts/seo_audit.py          → tabella verdict per pagina
 
 Le keyword qui migrate → docs.meta.keyword nel DB (progetto dinamico).
 """
+import importlib
 import json
 import re
 import sys
@@ -12,7 +13,7 @@ from pathlib import Path
 
 HAL_SEO = "/var/www/hal_seo"
 sys.path.insert(0, HAL_SEO)
-from app import server
+server = importlib.import_module("app.server")  # pacchetto in HAL_SEO
 
 # ── focus keyword per pagina: UNICA FONTE, migrerà in docs.meta.keyword ──
 KEYWORDS = {
